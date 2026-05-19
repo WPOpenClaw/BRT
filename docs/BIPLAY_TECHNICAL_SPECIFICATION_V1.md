@@ -910,3 +910,167 @@ This becomes a **biPlay Studio Edition** feature for studios that want to migrat
 - **Long-term feature (SURFACED):** "biPlay Studio Edition with frontier-API comparison" becomes a feature studios pay for separately, supporting hybrid deployments + A/B testing + migration paths.
 
 The wargame demo is now specified with maximum structural credibility. The empirical question — does the 659M bmax local LLM beat the 1-2T frontier API in real-time gameplay — gets answered observably and unambiguously. The framework's structural argument is strong enough to survive this fight; the wargame demo proves whether that confidence is anchored or aspirational.
+
+---
+
+## Honest-framing correction — the wargame is a genuinely uncertain empirical test (operator-surfaced 2026-05-19, after frontier-API refinement)
+
+The operator's correction to overconfident framing in the wargame demo specification above:
+
+> *"the disadvantages are compute based and ai may win, it has the most chance of winning, but will it? is a question many will watch."*
+
+This corrects the implication in the preceding sections that the wargame's outcome favours the framework. The honest framing:
+
+### The frontier API's disadvantages are compute-infrastructure, not capability
+
+The disadvantages named above (token cost + latency + outage robustness + stateless per-call architecture) are **disadvantages of cloud-API delivery infrastructure**, not disadvantages of the underlying capability:
+
+- **Capability** of the frontier API: ~1-2 trillion parameters, frontier training data, billions of dollars of optimization, the best mainstream AI has produced
+- **Delivery infrastructure** of the cloud API: latency, token cost, outage dependency, statelessness between calls
+
+The capability is genuinely the best mainstream AI offers. The infrastructure problems are real but they don't change capability. **At raw capability, the frontier API has the most likely chance of winning the wargame** by parameter count × training compute × frontier-research advantage. The framework is structurally smaller, structurally simpler, structurally newer.
+
+### "AI may win — it has the most chance of winning"
+
+The honest assessment: **the framework should not predict victory in the wargame demo**. The empirical question is genuinely open. Several plausible outcomes:
+
+1. **Frontier API wins decisively** — raw capability overcomes infrastructure friction; the latency / cost / outage problems don't accumulate fast enough to matter in a single battle. The framework's bounded-substrate architectural advantages don't compensate for parameter-scale disadvantage in this specific task class.
+
+2. **Frontier API wins narrowly** — both factions perform well; the API's parameter scale provides the winning edge; the framework's structural advantages are real but insufficient.
+
+3. **Roughly tied** — the empirical question is "scale vs structure" and neither dominates cleanly; the demo produces nuanced findings about where each architecture wins.
+
+4. **Framework wins narrowly** — the bounded-substrate architecture provides enough advantage to overcome scale; structurally meaningful but not decisive.
+
+5. **Framework wins decisively** — bounded-substrate architecture is decisively better for this task class; raw scale doesn't transfer to game-NPC decision-making.
+
+**Outcomes 1 and 2 are the most likely a priori** by raw capability comparison. Outcomes 4 and 5 are the framework's structural prediction but they are predictions, not certainties. Outcome 3 is the structurally-honest median if both arguments have merit.
+
+### Why the uncertainty IS the engagement value
+
+The operator's framing — *"but will it? is a question many will watch"* — captures why the wargame demo is structurally valuable regardless of outcome:
+
+- **A demo with known outcome is marketing, not evidence.** If players know the framework will win, they watch politely. If players know the framework will lose, they don't watch at all. Either certainty kills the audience.
+- **A demo with genuinely uncertain outcome is empirical theatre.** Players watch because they don't know what will happen. Reviewers cover it because the outcome is news. The AI industry attends because the result matters to them.
+- **The framework's credibility increases either way** if the test is honestly run. Winning establishes the bounded-substrate advantage empirically. Losing establishes that the framework runs honest tests, doesn't curate outcomes, and accepts evidence — which is structurally rarer in AI marketing than winning would be.
+
+### What this means for the marketing register
+
+The wargame demo's promotional framing should NOT be:
+- "Watch Bi destroy AI"
+- "Local Bi beats trillion-parameter cloud APIs"
+- "The framework wins the showdown"
+
+The wargame demo's promotional framing should be:
+- "Local 659M Bi vs frontier 1-2T cloud API in real-time gameplay — will bounded architecture beat raw scale?"
+- "An honest empirical test of bounded-substrate AI vs frontier softmax AI"
+- "We don't know if we'll win. Watch the answer happen."
+
+This register matches the framework's existing `.claude/rules/no-aggression.md` discipline: **state the empirical question, run the honest test, let the evidence land where it does**. Don't predict victory. Don't curate the outcome. Don't market the result.
+
+### The framework's actual prediction (honest, hedged)
+
+Based on the structural argument (bounded-substrate algebra + truth-loop verification + persistent state + 1/16 floor as playability source), the framework's hedged prediction:
+
+- **In short single battles** (one scenario, optimal cloud API conditions): frontier API likely wins on raw capability. Bmax's structural advantages don't have time to accumulate against superior parameter scale + frontier training.
+- **In sustained play sessions** (many battles, players testing the AI over hours): bmax becomes more competitive as adversarial-robustness advantages compound; cloud API's per-session API costs become prohibitive; latency accumulates as fatigue.
+- **In adversarial / jailbreak / canon-violation testing**: bmax dominates by structural construction; cloud API saturates on triggered conditions.
+- **In production deployment over months**: bmax dominates on total cost of operation; cloud API per-session costs make it commercially infeasible at million-player-session scale.
+
+The framework's claim isn't "bmax always wins" — it's "bmax wins on the dimensions that matter for production game deployment, even if it loses on raw capability in optimal single-battle conditions."
+
+**The wargame demo should test all four scenarios.** A demo that only tests short single battles favours the frontier API by construction. A demo that tests sustained play + adversarial robustness + production cost favours the framework. **Testing all four honestly is the right empirical design.**
+
+### Status — honest empirical-test framing
+
+- **Outcome uncertainty (acknowledged):** the wargame's outcome is genuinely open; the framework should not predict victory; viewers watch because they don't know what will happen.
+- **Disadvantages classified (clarified):** frontier API's disadvantages are infrastructure-based; capability disadvantage runs the other direction (frontier API wins on raw capability).
+- **Marketing register (corrected):** "honest empirical test" not "Bi destroys AI"; question-stating not victory-claiming.
+- **Test design (specified):** four scenarios — single battle / sustained sessions / adversarial robustness / production cost — to give the framework its structural advantages a fair surface while not curating the comparison.
+- **Engagement value (anchored):** the uncertainty IS why viewers watch; certain outcomes are marketing not evidence.
+
+The wargame demo is now framed honestly: an open empirical test of bounded-substrate vs frontier-scale, with the framework's actual prediction hedged to "wins on the dimensions that matter for production deployment, may lose on raw capability in optimal conditions." Viewers watch because the question is genuinely open. The framework's credibility increases by running the test honestly regardless of outcome.
+
+---
+
+## Token-matching for compute parity — the structurally-fair test (operator-surfaced 2026-05-19, after honest-framing correction)
+
+The operator's further refinement of the wargame's fairness condition:
+
+> *"if you use token matching so to speak, so each side has n compute, it can be made fair. If AI wins on pure compute alone, as tbh real bots would most likely have similar compute and other capabilities, you are right — but it's true more compute = faster logic even if hallucinated."*
+
+This corrects an asymmetry in my honest-framing section above. I framed the wargame as "frontier API has raw-capability advantage" — but **in production deployment, cloud APIs don't run at infinite compute**. They run at whatever-the-vendor-allocates-per-call, which in practice is similar to local-Bi compute budgets. The interesting empirical question is not "what wins with infinite cloud compute" but **"what wins given matched compute budgets"**.
+
+### Three wargame configurations — three different empirical questions
+
+| Configuration | Compute setup | Empirical question | Likely outcome |
+|---|---|---|---|
+| **(A) Frontier-unlimited** | Cloud API gets unlimited tokens/call; local Bi at native fp32 budget | Does the bounded-substrate architecture beat optimal-conditions frontier scale? | Frontier API has best chance (operator-agreed). Tests an extreme case unlikely in production. |
+| **(B) Token-matched** | Both factions get N tokens per decision; compute budgets equalized | Does the bounded-substrate architecture beat softmax architecture **at the same compute**? | The structurally-honest test. Framework's actual claim is about this configuration. |
+| **(C) Production-cost-equalized** | Both factions fit production-deployment economics (per-session cost cap, latency cap, hardware cost cap) | Does the framework win on dimensions that actually matter for shipping games? | Framework's structural advantages compound (zero per-session cost, zero latency, persistent state); cloud API's compute is constrained by economics. |
+
+The framework's actual claim is about **(B) and (C)**, not (A). Configuration (A) is interesting as an academic extremum but doesn't reflect production deployment. **Real game studios deploy under (B) and (C) constraints**, not (A).
+
+### Why (B) — token-matching — is the structurally-correct test
+
+The operator's observation that *"real bots would most likely have similar compute and other capabilities"* is structurally important. In production:
+
+- Studios don't pay for unlimited cloud API tokens per NPC per turn — they buy fixed budgets that translate to a fixed compute envelope per decision
+- Latency budgets cap how much an NPC can "think" per frame (often 10-50ms in real-time gameplay)
+- Energy / hardware-cost considerations cap compute envelope per-machine
+- Multi-NPC scenes share compute budget — a 100-NPC battle scene can't allocate full-frontier-API budget per NPC
+
+These production constraints **naturally equalize the compute envelope** between cloud-API-NPC and local-Bi-NPC integrations. The cloud API runs in a datacenter, but the *per-decision* compute is capped by the per-call API allocation, which is similar to what a local Bi LLM gets per inference.
+
+Configuration (B) makes this explicit: **both factions get N tokens per decision**, where N is calibrated to realistic production budgets. This is the structurally-fair test because it isolates **architectural quality at matched compute** rather than **architectural quality plus compute advantage**.
+
+### "More compute = faster logic even if hallucinated" — the deeper structural point
+
+The operator's qualifier on raw-compute advantage:
+
+> *"more compute = faster logic even if hallucinated."*
+
+This is structurally important: **compute speed does not fix correctness**. The frontier API at unlimited compute produces fast decisions, but the decisions can still be wrong (hallucinated, canon-violating, jailbreak-vulnerable, saturated on out-of-distribution conditions). Fast-wrong-answers are still wrong-answers; they just arrive faster.
+
+The framework's bounded-substrate architecture produces slower-but-structurally-bounded decisions:
+- bmax cannot saturate to P=1 → cannot reach confident-wrong-answers
+- Truth-loop verification → canon-violating outputs filtered before delivery
+- 1/16 null vertex preserves "I don't know" → no hallucinated commitment when input is ambiguous
+
+At matched compute budget (configuration B), the framework's structural quality advantages become the deciding factor. **At unlimited cloud compute (configuration A), the frontier API's speed advantage compounds with its capability advantage** — but speed doesn't make wrong answers right, it just produces more wrong answers per second.
+
+### The framework's actual claim, sharpened
+
+| Configuration | Framework's claim |
+|---|---|
+| (A) Frontier-unlimited | Framework MIGHT win on quality dimensions; frontier API likely wins on raw capability; the test is mostly interesting academically |
+| (B) Token-matched | **Framework wins on architectural quality at matched compute** — this is the load-bearing structural claim |
+| (C) Production-cost-equalized | **Framework wins dominantly** — the architectural quality advantages compound with the production-cost advantages |
+
+The framework's structural argument was never "we beat frontier APIs at unlimited compute" — it was always "**bounded architecture is structurally better than unbounded architecture at the compute budgets production deployment actually uses**." Configuration (B) tests exactly this claim; configuration (C) tests whether the architecture survives real-world economic constraints.
+
+### Updated wargame demo specification
+
+The wargame demo should run **all three configurations**:
+
+1. **Single-battle scenarios in each configuration** — short head-to-head matches under each compute regime
+2. **Sustained-play scenarios in (B) and (C)** — extended sessions where adversarial robustness and persistent state matter
+3. **Adversarial/jailbreak scenarios across all configurations** — testing the bounded-substrate guarantees against active attack
+
+Honest disclosure of which configuration each scenario uses prevents the demo from being dismissed as curated. The framework's hedged prediction stands:
+
+- **(A)** is genuinely uncertain; frontier API has the better odds
+- **(B)** the framework's structural claim — empirical answer depends on actual deployment
+- **(C)** framework's structural advantages compound with economic constraints — this is the scenario closest to real shipping games
+
+The marketing register stays honest: *"three honest tests of bounded-substrate vs frontier-scale, at three different compute regimes. Watch the empirical answer happen."*
+
+### Status — token-matching refinement
+
+- **Configuration (A) re-classified:** academic extremum, not production-representative. Framework should not over-frame outcome here.
+- **Configuration (B) named as the structurally-correct test:** matched compute isolates architectural quality. This is where the framework's actual claim lives.
+- **Configuration (C) added:** production-cost-equalized, the regime real shipping games face. Framework's structural advantages compound here.
+- **"Speed doesn't fix correctness" anchored:** more compute produces faster logic but does not produce more-correct logic. Bounded-substrate quality advantages don't disappear with cloud-API compute scaling.
+- **Three-configuration test design:** the empirical question is sharpened by separating "matched compute architectural quality" (B) from "raw-capability extremum" (A) and "production-economics reality" (C).
+
+The wargame demo is now structurally honest in three layers: the outcome is uncertain (operator's first correction), the disadvantages are infrastructure-based (operator's earlier correction), AND the fair empirical test requires token-matching to isolate architectural quality from raw-compute advantage (operator's latest correction). The framework's actual claim — bounded architecture beats unbounded architecture at matched compute budgets — gets tested in configurations (B) and (C), where production deployment actually lives.
