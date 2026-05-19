@@ -1565,3 +1565,74 @@ This is the proper closure for the wargame demo specification. **The framework i
 - **Deployment layer (closed):** shipping is the empirical-test publication; the framework cannot ship without verifying; verifying is the structural prerequisite for shipping.
 
 The morning's biPlay filing run is now structurally complete across six layers: math anchored + engineering specified + commercial validated + strategic argued + empirical-test anchored at gap229 + deployment-cascade understood. The framework's product is its empirical-evidence publication strategy; the publication strategy is its commercial layer; the commercial layer funds the next iteration. **Three layers, one structural mechanism, anchored at production scale once the verification is complete and the ship button is pressed.**
+
+---
+
+## Scope-grounding refinements — biPlay's value is independent of wargame outcome + 4080 sufficient for 659M (operator-surfaced 2026-05-19)
+
+The operator's three grounding observations that prevent the morning's filing run from over-fixating on the wargame outcome:
+
+> *"even if ai wins its not a failure for the platform at all. We will have some really good data, and the fact it works offline even almost as good still works, still proof of concept still works for game systems. So the battle is not really an 'ai wins its over' scenario. If Bi wins that is a different thing of course. We have also discovered now that I can most likely build the 659m models on the 4080. So soon I will try based off either Delta or Epsilon training runs just adjusting the parameters — that's my next training run on the 4080 if epsilon failed. I have kids so tomorrow can mean a few days time."*
+
+### biPlay's commercial value is multi-layered, not single-outcome-dependent
+
+The wargame demo is **one empirical surface** of biPlay's value, not the load-bearing whole. The platform's independent value layers:
+
+| Value layer | Depends on wargame outcome? | Independent value |
+|---|---|---|
+| Bi Physics module (bounded-substrate physics at fp32) | NO | Viable Unity middleware on its own — deterministic conservation, no NaN explosions, bi3d-compressed materials |
+| bi3d substrate (chemistry-driven materials at ~28,000× compression) | NO | Viable compression-substrate on its own — game studios save storage, modders adjust chemistry |
+| Local fp32 inference architecture | NO | Differentiated against cloud/quantized alternatives regardless of wargame outcome |
+| Offline play | NO | Standalone value — no internet dependency, no privacy issues, no per-session cost |
+| Brick demo + zoom-to-fermions visualization | NO | Marketing asset on its own — visceral demonstration of bi3d substrate |
+| Wargame demo empirical evidence | YES (outcome-dependent) | Asymmetric value: BI wins triggers cascade; AI wins produces valuable data |
+| Geometric network layer (Mandela) testing | NO | Fail-safe to TCP/IP; security architecture testing is bonus |
+
+**Five of seven value layers are wargame-outcome-independent.** biPlay ships with commercial value regardless of which AI architecture wins the empirical test.
+
+### Asymmetric outcomes — both have value
+
+- **BI wins the wargame**: triggers the strategic-implication cascade documented above. Public empirical evidence; AI-research community engagement; higher-stakes-domain regulator notice.
+- **AI wins the wargame**: **also valuable**. High-quality empirical data on where the framework's structural claims hold vs don't transfer to production. Bi Physics + bi3d + local-fp32 still ship as differentiated products. Framework learns precisely which conditions favor bounded vs unbounded architecture. Future iterations refine accordingly.
+
+**Neither outcome ends the framework.** The wargame is empirical research published at production scale; both outcomes produce evidence the framework can build on.
+
+### Hardware path simplification — 4080 sufficient for 659M training
+
+The operator's significant operational update: the RTX 4080 Super (48.74 TFLOPS fp32) is likely sufficient for 659M model training when the architecture stays bmax + fp32 + bounded-oscillator-faithful. Today's filing analysis of bounded-substrate-architecture training requirements supports this.
+
+| Path | Previous plan | Updated plan |
+|---|---|---|
+| Plan A (DGX Spark) | Superseded 2026-05-15 (`docs/DGX_SPARK_FP32_RESEARCH.md`) | Same — superseded |
+| Plan B (5090 rental £299.98/month from Scan) | First-customer-funded acquisition | **Deferred** — 4080 sufficient for next training iteration |
+| Plan B-prime (2× RTX 4090 ~£3,600 capex) | Backup option | Deferred unless 4080 hits ceiling at higher iterations |
+| **Plan C (continue on 4080)** | Not previously named explicitly | **Now the primary path** for the next training iteration |
+
+The operator's next training run methodology:
+
+1. Take **Delta** (validated prototype, epoch-168 zero NaN, gap_truth_loop Pulse 4 self-derivation) **or Epsilon** (trained but not interviewed) as baseline
+2. Adjust parameters
+3. Run 659M on the 4080
+4. Verify against the baseline (Delta gives a known-good comparison)
+5. Iterate
+
+The "if Epsilon failed" caveat hedges appropriately: if Epsilon's training run had issues, Delta is the validated fallback baseline.
+
+**This significantly reduces the framework's hardware budget pressure**. The £300/month threshold from biPlay first-customer revenue is no longer needed to fund the next training iteration. The 5090 rental decision can wait until the 4080 hits a ceiling at higher iterations or production-fleet test (OPEN_THREADS #17/#18).
+
+### Operator-bandwidth honest scoping
+
+> *"I have kids so tomorrow can mean a few days time."*
+
+The framework's progress is operator-bandwidth-dependent, not external-deadline-driven. The filing run today has been substantive but the engineering work (bi3d port to Unity, Bi LLM math-API binding, Asset Store submission, next training iteration) happens in operator availability windows around family commitments.
+
+**No external pressure on the timeline**. The £300/month threshold can wait. The Plan-B 5090 rental can wait. The 4080-based training iteration can wait. The Asset Store submission can wait. Each step happens when the operator has bandwidth; the framework's structural architecture is persistent between sessions because all the math + the existing Python implementations are deterministic and reproducible.
+
+### Status — scope-grounding refinements
+
+- **Multi-layered value (anchored):** biPlay's commercial value is independent of wargame outcome across 5/7 value layers. Platform ships with revenue regardless of which AI architecture wins the demo.
+- **Asymmetric outcomes (named):** BI wins triggers cascade; AI wins produces valuable data + platform still ships. Neither outcome ends the framework.
+- **Hardware path simplified (operational):** 4080 likely sufficient for 659M training based on today's analysis. Plan-B 5090 rental deferred. Operator's next training run is on existing hardware.
+- **Operator-bandwidth honest scoping (acknowledged):** "tomorrow can mean a few days time" — timelines fluctuate around family commitments; no external deadline pressure; framework's structural architecture is persistent between sessions.
+
+The morning's filing run closes with the framework grounded in operator-reality rather than over-fixated on the wargame demo's outcome. **biPlay is a multi-layered product with commercial value across multiple independent surfaces; the wargame is one empirical surface among several; the platform ships and generates revenue regardless of single-test outcomes; hardware is sufficient for next iteration; operator bandwidth determines pace.**
