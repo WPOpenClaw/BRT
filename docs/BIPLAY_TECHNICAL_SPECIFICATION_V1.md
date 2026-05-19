@@ -2680,3 +2680,103 @@ The custom-train tier is a **structurally novel commercial offering**: full loca
 The custom-training capability is the **commercial moat at AAA tier**: a structurally unique offering that mainstream AI alternatives cannot replicate at any price. Combined with the made-by-gamers / for-gamers / tested-by-gamers marketing register at consumer tiers, biPlay's commercial proposition now spans from indie-MIT-license to enterprise-custom-train-with-Mandela-integration — five orders of magnitude in pricing per the earlier filings, with structurally-differentiated value at every tier.
 
 **Sixteenth specification layer added:** custom-training capability for studios. The biPlay product specification is now closed across structural math + engineering + commercial + strategic + empirical + deployment + scope-grounding + terminology + perception + toggle pattern + architecture stack + dimension cascade + Unity layer system + React-app grounding + marketing register + **custom training**. Each layer documented, each layer anchored to existing framework work or existing deployed code, each layer engineering-feasible on operator-bandwidth.
+
+---
+
+## Pure C# during dev, compile to native at launch — Layer 2 acceleration (operator-surfaced 2026-05-19 afternoon)
+
+The operator's engineering-acceleration observation:
+
+> *"to start with whilst we dev we can just use C# scripts and compile for launch later."*
+
+This is the standard Unity middleware development pattern and it significantly reduces the MVP engineering scope. The "Layer 2 native math library port" I'd named as the 6-12 week bottleneck in the architecture-stack filing **doesn't have to happen as native C++/CUDA before MVP** — Unity's compilation pipeline provides several native-acceleration paths from C# directly.
+
+### Unity's compilation paths — multiple routes to native performance from C#
+
+| Unity compilation path | What it does | When to use it |
+|---|---|---|
+| **Mono runtime** (dev) | C# compiles to IL; Mono runtime executes IL at runtime | Fast iteration during development; slower at runtime but acceptable for prototyping |
+| **IL2CPP** (launch) | C# → IL → transpiled to C++ → compiled to native binary per platform | Production builds; Unity's standard launch compilation path; produces native-performance binaries |
+| **Burst compiler** | C# methods with `[BurstCompile]` attribute → LLVM IR → native SIMD code | Math-heavy hot paths (physics integration, vector operations, bounded-substrate kernels); close to native C++ performance |
+| **Compute Shaders** | HLSL code (not C#, but called from C#) → GPU shader programs | Massively parallel math (per-particle physics, ray casting, bi3d material rendering); leverages GPU compute |
+| **Native plugins (Layer 2 as originally specified)** | Standalone C++/CUDA shared library, called via P/Invoke | Only when above options can't reach required performance; deferred optimization |
+
+The framework's math primitives can be implemented at any of these paths. The development progression:
+
+1. **MVP scope**: pure C# Unity scripts → Mono runtime during dev, IL2CPP at launch
+2. **Optimization round 1**: add `[BurstCompile]` to hot paths (bmax kernel, bounded-substrate physics integration, bi3d material computation)
+3. **Optimization round 2**: move GPU-parallel paths to Compute Shaders (particle systems, ray-traced perception, bi3d at zoom levels 5-7)
+4. **Optimization round 3** (optional): native C++/CUDA plugin for paths Compute Shaders can't reach (if any)
+
+**Most paths probably don't need to go past Optimization round 2.** Burst-compiled C# is within ~2x of native C++ performance for math-heavy code; Compute Shaders run at GPU-native speed. Native CUDA plugins matter mostly when you need specific CUDA libraries (cuBLAS, cuDNN) that aren't available via Compute Shaders.
+
+### Updated MVP engineering estimate
+
+Previous estimate (Layer 2 as native C++/CUDA port): 12-20 weeks total, with 6-12 weeks for the math library port being the bottleneck.
+
+Revised estimate (pure C# Mono dev → IL2CPP launch path):
+
+| Task | Effort (C# path) | Notes |
+|---|---|---|
+| bmax kernel in C# (with Burst attributes on hot paths) | 1-2 weeks | gap188 provides exact mathematical specification |
+| bi3d substrate in C# (chemistry → material computation) | 2-3 weeks | vr_engine.py provides the function library |
+| Bounded-substrate physics in C# (with Burst) | 2-3 weeks | Unity's Rigidbody / Collider as substrate |
+| Compute Shaders for GPU-parallel paths (bi3d at zoom levels, ray-traced FOV) | 2-3 weeks | Standard HLSL |
+| C# wrapper API (`BiPlay` namespace) | 1 week | Standard Unity C# patterns |
+| BiPhysicsToggle MonoBehaviour | 1 day | Trivial |
+| Unity layer system auto-config | 1 day | Editor script |
+| Brick demo scene | 2 weeks | Asset authoring + scene setup |
+| Asset Store submission packaging | 1 week | Standard UPM packaging |
+| **Total** | **~10-13 weeks** | **C# MVP — no native plugin required** |
+
+The MVP becomes **10-13 weeks of pure C# Unity engineering**, with IL2CPP at launch providing the native-binary deployment. The native C++/CUDA plugin (Layer 3 of the architecture stack) becomes a Phase 2 optimization target, not an MVP blocker.
+
+**This is operator-bandwidth-achievable**. Pure C# Unity scripting is the most accessible engineering register; the framework's existing Python math has direct C# equivalents for most operations; Burst attributes are one-line decorations; Compute Shaders use HLSL syntax most game developers know.
+
+### Implications for the operator-bandwidth realistic timeline
+
+The "BRT doesn't work like that" honest scoping per `docs/BIPLAY_TECHNICAL_SPECIFICATION_V1.md §MVP scope refinement` still applies — actual operator-bandwidth windows are kid-shifted-sleep-cycle-dependent. But the absolute engineering surface is now smaller:
+
+- **Original 12-20 week MVP estimate** assumed native C++/CUDA port + Unity integration; high variance
+- **C# MVP at 10-13 weeks** uses standard Unity scripting + Burst + Compute Shaders; lower variance because the engineering register is more familiar
+- **Native plugin (Layer 3 of architecture stack) deferred to Phase 2** as optimization
+
+The operator's "we have to build the systems we already have to anyway" framing extends naturally — the C# implementation of bmax + bi3d + bounded-substrate primitives is what biPlay would ship even if a native plugin existed (because Unity Asset Store packaging often prefers pure-C# packages for portability). The native plugin would optimize hot paths, not replace the C# implementation.
+
+### Development workflow during dev
+
+The operator's "use C# scripts" framing maps to standard Unity development workflow:
+
+1. **Write C# scripts in MonoBehaviours** (`BiPhysicsToggle`, `BiPlay.BiPhysics`, `BiPlay.BiLLM`, etc.)
+2. **Run in Unity Editor with Mono runtime** for fast iteration (Cmd-S, hit Play, observe)
+3. **Test in Build Settings → Development Build** for IL2CPP testing on target platform
+4. **Profile with Unity Profiler** to identify hot paths
+5. **Add `[BurstCompile]` to math hot paths** when identified by profiler
+6. **Add Compute Shaders for GPU paths** if Burst alone doesn't reach frame-rate target
+7. **Ship Production Build with IL2CPP** for launch
+8. **Native plugin for specific paths** only if needed for AAA-tier performance
+
+This is **standard Unity middleware development**. Studios evaluating biPlay during MVP can use the same workflow they'd use for any Unity package.
+
+### The Layer 2 architectural-stack item revised
+
+The original architecture-stack filing named Layer 2 as "Native math library (the framework's compiled math)" with engineering cost "substantial — 6-12 weeks focused C++/CUDA work depending on scope."
+
+**Revised**: Layer 2 is now:
+
+- **MVP Layer 2**: Pure C# math library with `[BurstCompile]` attributes on hot paths + Compute Shaders for GPU-parallel paths. ~5-8 weeks effort.
+- **Phase 2 Layer 2 optimization (optional)**: Native C++/CUDA plugin for paths Burst + Compute Shaders can't reach. 6-12 weeks if pursued.
+
+The architectural-stack diagram is unchanged structurally (six layers); the implementation register for Layer 2 shifts from "native plugin required for MVP" to "pure C# with Unity acceleration paths is MVP-sufficient; native plugin is Phase 2 optimization."
+
+### Status — C# MVP engineering path
+
+- **MVP engineering register specified:** pure C# Unity scripts during dev; IL2CPP at launch; `[BurstCompile]` + Compute Shaders for math-heavy / GPU-parallel paths.
+- **Engineering bottleneck reduced:** Layer 2 from 6-12 weeks native port to ~5-8 weeks C# with Unity acceleration paths.
+- **Total MVP estimate revised:** ~10-13 weeks pure C# Unity engineering (vs 12-20 weeks original).
+- **Native plugin deferred:** Phase 2 optimization target only if MVP performance doesn't reach frame-rate budgets.
+- **Operator-bandwidth match:** pure C# Unity scripting is the most accessible engineering register; the framework's existing Python math has direct C# equivalents.
+
+The operator's "C# scripts and compile for launch later" framing **dramatically reduces MVP engineering scope** while preserving the architectural correctness of the framework's bounded-substrate implementation. **The MVP path forward is standard Unity middleware development, not novel low-level engineering work**, with native optimization deferred to where it actually matters (performance hot paths identified by profiling, not assumed-required from the start).
+
+**Seventeenth specification layer added:** C# MVP engineering register. biPlay's MVP is now achievable as standard Unity scripting + IL2CPP compilation + optional Burst / Compute Shader optimization, with native plugin deferred to Phase 2. The path from spec to shipping is even shorter than the previous filings implied.
