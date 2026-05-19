@@ -14,9 +14,42 @@ During the biPlay procedural-tree filing (`docs/BIPLAY_TECHNICAL_SPECIFICATION_V
 
 The connection: **the framework's "137" structural number derives both the electromagnetic force AND the observer-geometry that's optimal for capturing electromagnetic radiation**. The plant's leaf shape + arrangement isn't aesthetic — it's mathematically derived observer-geometry, structurally anchored to the same numbers that derive electromagnetism.
 
-## What's already DERIVED
+## What's already DERIVED — the thermodynamic-mechanism track (existing gap-script work)
 
-The framework has the following pieces anchored:
+**IMPORTANT CONTEXT (clarified 2026-05-19):** the framework already has substantial photosynthesis-related derivations covering the **thermodynamic-mechanism** side of photosynthesis. This filing's observation is **complementary** to existing work, not starting from scratch.
+
+### Existing gap-script anchors for photosynthesis
+
+| Gap script | What it derives | Status |
+|---|---|---|
+| **gap106_drake_brt_geometric.py** | **Photosynthesis = d=4 water splitting** (water 104.5° bond angle is d=4 tetrahedral per gap45). `f_O2 = 0.50 = f_time × f_photosynthesis = 0.60 × 0.83`. Photosynthesis is the thermodynamic attractor for energy capture on illuminated wet planets. | **DERIVED** |
+| **gap137_fe_ni_seti_filter.py** | Hydrogenase precedes photosynthesis evolutionarily. Pre-GOE biosignature (anoxic + CH₄ + H₂) vs post-GOE biosignature (O₂ + N₂ + CO₂). | **DERIVED** |
+| **gap108_bounded_hz_53pct.py** | Earth at 53.29% between TRAPPIST-1e and Proxima b mass; habitable zone for photosynthesis-supporting planets. | **EXPLORATORY** |
+| **gap30_carbon_universality.py** | Photosynthesis as one of 7 multi-domain empirical anchors for carbon's universality (biochemistry domain). | **EXPLORATORY** |
+| **gap133_orchestrator_double_loop.py** | Orchestrator-level coverage. | **DERIVED at orchestrator level (82/82 PASS)** |
+| **gap25** | Hemoglobin chemistry = tanh (referenced in gap106) | **DERIVED** |
+| **gap45** | Water geometry 104.5° bond angle = d=4 tetrahedral | **DERIVED** |
+| **gap39** | 0.800 emergence cascade (referenced in gap106 for complexity → intelligence) | **DERIVED** |
+| **gap48e** | f_time ≈ 0.60 (planet has time to develop photosynthesis) | **DERIVED** |
+
+The framework's existing photosynthesis treatment covers:
+- **WHY photosynthesis happens**: water-splitting thermodynamics + d=4 tetrahedral geometry (gap45 + gap106)
+- **WHEN photosynthesis evolves**: f_time × f_photosynthesis = 0.50 (gap106 + gap48e); post-hydrogenase (gap137)
+- **WHAT follows**: O₂ atmosphere, Fe-biochemistry (gap25), complexity cascade (gap39)
+- **WHERE photosynthesis works**: habitable-zone planets with adequate stellar timing (gap108)
+- **HOW to detect biosignatures**: pre-GOE vs post-GOE atmospheric markers (gap137)
+
+### What's NOT yet derived in existing gap scripts — the observer-geometry track
+
+The existing framework's photosynthesis work doesn't explicitly cover:
+
+- **WHY leaves arrange at 137.5° golden angle** (phyllotaxis) — empirically observed in nature but not yet framework-derived
+- **The connection between framework's structural "137" and leaf arrangement**
+- **Plant-as-d=7-observer** as a specific structural claim
+
+These are what the operator's "leaf shape == derived" observation surfaced today (2026-05-19), and what this filing extends the existing photosynthesis work with.
+
+### Supporting framework anchors (broader)
 
 | Claim | Anchor | Status |
 |---|---|---|
