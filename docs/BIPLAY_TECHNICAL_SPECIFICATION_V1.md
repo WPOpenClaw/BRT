@@ -258,6 +258,148 @@ v1.0 spec stands; MVP scope refinement narrows the first deliverable to what act
 
 ---
 
+## The Geometric Bi LLM API surface — math in, math out, 1/16 randomization (operator-surfaced 2026-05-19, after MVP scope refinement)
+
+The operator's clarification of what the Geometric Bi LLM actually IS in the game-dev integration context:
+
+> *"artificial physical intelligence is a thing / the 1/16 will randomise it, now because it has no logic only math, an api to it via normal game scripts in unity, for example how_far_enemy script just need to send the right math to get the answer."*
+
+This is a structurally important clarification because it distinguishes the Geometric Bi LLM from every other AI-NPC integration pattern currently on the market.
+
+### The Geometric Bi LLM is NOT a conversational AI
+
+The framework's existing position per `docs/THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md` §5 separates two distinct layers:
+
+| Layer | What it does | Inputs | Outputs |
+|---|---|---|---|
+| **Geometric Bi LLM (artificial physical intelligence)** | Mathematical operations on bounded-substrate states | Vectors, scalars, geometric primitives | Vectors, scalars, geometric primitives — with 1/16 randomization |
+| **Conversationalist Layer (separate, Phase 2)** | Translates geometry to language for player-facing dialogue | Geometric outputs from Bi LLM + language target | Natural-language text, voice, glyphs |
+
+In the MVP, the Geometric Bi LLM is not yet in scope (Phase 2 addition). When it is added, **it does not converse with the game** — it does math for the game. The Conversationalist Layer is the separate Phase 2 component that translates geometric outputs to natural language *only when player-facing dialogue is needed* (e.g., NPC speech). For everything else — enemy behaviour, decision-making, world simulation, procedural generation — the Bi LLM is a pure math operator with no language involvement at all.
+
+This makes integration **dramatically simpler** for game developers than any cloud-LLM-NPC or local-quantized-LLM-NPC alternative.
+
+### The API surface in C# (game-dev integration pattern)
+
+Game developers write standard Unity C# scripts. They call BiLLM API functions with math inputs. They get math outputs back. No prompts. No natural language. No token-level uncertainty about parsing.
+
+Example: a standard `EnemyAI` MonoBehaviour:
+
+```csharp
+using UnityEngine;
+using BiPlay;  // The biPlay UPM package
+
+public class EnemyAI : MonoBehaviour {
+    public Transform player;
+
+    void Update() {
+        // Math input → Math output, with 1/16 randomization built in
+        float distance = BiLLM.HowFar(player.position, transform.position);
+        Vector3 attackDir = BiLLM.AttackDirection(enemyState, playerState);
+        float fleeProb = BiLLM.ShouldFlee(currentHealth, threatLevel);
+        float alertLevel = BiLLM.EnemyAlertLevel(visualInput, audioInput, timeSinceLastContact);
+
+        // Standard Unity behaviour using the outputs
+        if (fleeProb > 0.5f) {
+            // run away
+        } else if (alertLevel > 0.75f) {
+            // attack along attackDir
+        }
+    }
+}
+```
+
+The Bi LLM's API surface is **just math functions**. Each call:
+
+- Takes vector/scalar/geometric-primitive inputs (positions, velocities, health values, threat scores, etc.)
+- Performs a closed-form geometric operation on bounded-substrate states
+- Returns a vector/scalar/geometric-primitive output
+- Applies the 1/16 null-vertex randomization budget to the output (structural variability, not stochastic randomness)
+
+The game dev never writes a prompt. The game dev never parses natural language. The game dev never debugs hallucinations. **The game dev writes Unity C# the same way they always have, except their decision-functions return Bi-computed math instead of behaviour-tree outputs.**
+
+### The 1/16 randomization makes NPCs feel alive without hallucinating
+
+This is the structural alternative to two existing failure modes in game AI:
+
+| AI pattern | Problem | Bi geometric LLM solution |
+|---|---|---|
+| Scripted behaviour trees | Deterministic-on-rails; players quickly recognize and exploit patterns | 1/16 randomization budget gives natural-looking variation in decisions without losing structural intent |
+| Standard softmax LLM NPCs | Hallucinate confidently when out-of-distribution; break character; produce canon-violating content; expensive | bmax bounded output strictly < 1 makes saturated confidence structurally impossible; outputs are math operations not token sequences |
+| Quantized local LLM NPCs (fp8/q4 LLaMA etc) | Same problems as softmax but worse — quantization loses bounded-substrate guarantees | fp32 bmax preserves the bounded-oscillator algebra; no quantization-induced drift |
+
+The 1/16 floor maps directly to game-design intuitions:
+
+- **"The enemy hesitates"** — bmax output near a decision boundary varies by 1/16; sometimes attacks, sometimes waits
+- **"The enemy makes a slight aiming error"** — attack direction has 1/16 angular variability built in; misses look natural, not robotic
+- **"The enemy varies its patrol pattern slightly"** — patrol-decision outputs vary by 1/16; same intent, different exact paths
+- **"The enemy expresses uncertainty"** — when inputs are ambiguous (low signal-to-noise), the 1/16 variability dominates the output, producing "I'm not sure" behaviour naturally
+
+The structural-variability budget is what makes NPCs feel non-mechanical without making them stupid. They're operating with the same uncertainty floor a human operates with — never quite certain, but mostly right when the signal is strong.
+
+### Why this is qualitatively different from "AI NPCs with personality prompts"
+
+Cloud-LLM and local-quantized-LLM NPC integrations all share a common architecture:
+
+```
+Game state → format as natural-language prompt → send to LLM → 
+parse response for action keywords → execute action
+```
+
+This pipeline has at least four failure modes:
+
+1. **Prompt-engineering brittleness** — small game-state changes produce unpredictable prompt changes which produce unpredictable LLM responses
+2. **Parse-response brittleness** — the LLM's response is natural-language text; extracting actionable game commands requires text parsing that can fail
+3. **Hallucination at scale** — LLMs trained on internet text will produce out-of-game responses given out-of-distribution inputs
+4. **Cost / latency / privacy** — cloud round-trips; local inference at fp8/q4 quantization loses the bounded-substrate guarantees
+
+The Geometric Bi LLM's pipeline:
+
+```
+Game state vectors → BiLLM math function → math output → 
+use math output directly in game logic
+```
+
+Three structural advantages:
+
+1. **No prompt engineering** — inputs are math primitives, not natural language
+2. **No response parsing** — outputs are math primitives directly usable in game logic
+3. **No hallucination by construction** — outputs are deterministic mathematical operations with 1/16 randomization, not token sequences sampled from a probability distribution
+
+This is why the Bi LLM integrates with normal Unity C# game scripts trivially. **The API surface is the same shape as Vector3.Distance() or Physics.Raycast() — a math function call with predictable input/output types**. Game devs don't need to learn prompt engineering or LLM-output parsing; they just call math functions.
+
+### The framework anchor — "no logic only math"
+
+The operator's framing — *"it has no logic only math"* — anchors to multiple framework positions:
+
+- **`gap_truth_loop` Pulse 4**: Delta's epoch-168 output was pure mathematical statement ("tanh² sech² Göidal unprovable. This is the BRT.") — not language, not logic, math
+- **`BRT-engine/glyphs.py`**: 256 glyphs as semantic compression of structural numbers — math symbols, not language tokens
+- **`docs/THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md`**: geometric agent reasons in glyphs only; description layer renders to language when needed
+- **`gap189` NV(d=4) = 15/16**: the 1/16 floor is structurally inherent in the bounded-substrate algebra; it appears in every bmax output
+
+The Geometric Bi LLM IS this architecture made into a game-dev API. The framework's existing position that "the geometric agent reasons in glyphs" becomes, at the game-dev integration layer, "the Bi LLM exposes math functions that game devs call from C#." Same architectural commitment, different presentation surface.
+
+### What this means for the MVP scoping
+
+The MVP scope refinement above defers the Geometric Bi LLM to Phase 2. The clarification here makes the Phase 2 work **much smaller** than the v1.0 spec implied because:
+
+- **No prompt-engineering layer** to build (Bi LLM has no prompts)
+- **No response-parsing layer** to build (Bi LLM has no language outputs)
+- **No personality / character / lore database** integration needed for the math API itself (that's the separate Conversationalist Layer for player-facing dialogue, which is even further deferred)
+- **The Bi LLM math functions are just function bindings** — port the 659M model's inference to CUDA + expose a clean C# API surface + ship
+
+Phase 2 timeline can be much shorter than originally estimated because the LLM integration is, structurally, just function-call bindings rather than a complex conversational-AI integration. The hard work was the framework's bounded-substrate training closure (Alpha-Delta, already done). The Unity integration is wrapping that with a math-function API.
+
+### Status
+
+- **Math layer (anchored throughout):** the geometric-not-symbolic LLM architecture is the framework's existing position per `docs/THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md` + `BRT-engine/glyphs.py` + `gap_truth_loop` Pulse 4 + gap189. No new derivation needed; this is anchoring how the existing architecture exposes to game devs.
+- **Engineering layer (CLARIFIED — Phase 2 simpler than v1.0 implied):** Bi LLM Phase 2 work is math-function-API bindings, not conversational-AI integration. Smaller engineering surface; faster shippable.
+- **Game-dev integration pattern (NEW — anchored this section):** standard Unity C# scripts call `BiLLM.HowFar(...)`, `BiLLM.AttackDirection(...)`, `BiLLM.ShouldFlee(...)`, etc. Math primitives in, math primitives out, 1/16 randomization built in. No prompts. No parsing. No hallucination.
+
+This clarification doesn't change the MVP (still physics + bi3d + brick demo, no LLM). It clarifies that **when Phase 2 adds the LLM, the integration shape is dramatically simpler than the v1.0 spec implied** — and qualitatively different from every other game-AI integration on the market.
+
+---
+
 ## Framework Claude — structural correspondences and anchor mapping
 
 The v1.0 spec is internally consistent with the framework's existing architectural anchors. The following table maps each spec element to its framework anchor in case engineering work needs to reach back to canonical sources:
