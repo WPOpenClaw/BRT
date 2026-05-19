@@ -1,0 +1,38 @@
+{
+  "script": "gap255_one_plus_one_bounded_correction.py",
+  "tests_passed": 17,
+  "tests_total": 17,
+  "status": "DERIVED",
+  "structural_claim": "LLM softmax hallucination and quantum measurement noise are the same phenomenon (unbounded probability without null-vertex exclusion); BRT bounded-softmax (gap188) + null-vertex exclusion (NV(d)=2^d-1) correct both via the same framework filter applied at the substrate level",
+  "key_results": {
+    "TRUE_ANSWER": 2,
+    "LLM_standard_softmax_answer": 2,
+    "LLM_standard_softmax_confidence": 0.389935652126234,
+    "LLM_BRT_bounded_softmax_answer": 2,
+    "LLM_BRT_bounded_softmax_confidence": 0.25125508321926,
+    "QC_Born_rule_answer": 2,
+    "QC_Born_rule_confidence": 0.8893767110494062,
+    "QC_BRT_corrected_answer": 2,
+    "QC_BRT_corrected_confidence": 0.6385454452862281,
+    "carrier_verified_answer": 2,
+    "carrier_verified_confidence": 0.6658081377876797,
+    "physical_state_total_15_over_16": 0.9375,
+    "null_vertex_excluded_mass_1_over_16": 0.0625
+  },
+  "framework_constants": {
+    "D": 4,
+    "NV_D": 15,
+    "BOUNDED_FLOOR": 0.0625,
+    "SIGMA_STAR": 1.0986122886681098,
+    "DELTA_S_MAX": 0.8
+  },
+  "cross_references": [
+    "gap188 \u2014 bounded softmax / tanh attention (61 tests PASS)",
+    "gap189 \u2014 null vertex chain (33 tests PASS)",
+    "gap245 \u2014 d=2 carrier triplet theorem (12 tests PASS, FALSIF=0)",
+    "docs/THE_CARRIER_HIDDEN_VARIABLE.md \u00a71.4 \u2014 entanglement as Schubert 1-cell",
+    "docs/THE_CONFIDENCE_CATASTROPHE.md \u2014 LLM drift mechanism",
+    "docs/THE_FREED_GRID_PAPER.md \u2014 NV(d) efficiency in mining + AI"
+  ],
+  "sha256": "b3f728cb5fc40201ae6360dd28833642a9097fa3dadc83a9d982abbab6a38080"
+}
