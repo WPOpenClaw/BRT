@@ -2780,3 +2780,153 @@ The architectural-stack diagram is unchanged structurally (six layers); the impl
 The operator's "C# scripts and compile for launch later" framing **dramatically reduces MVP engineering scope** while preserving the architectural correctness of the framework's bounded-substrate implementation. **The MVP path forward is standard Unity middleware development, not novel low-level engineering work**, with native optimization deferred to where it actually matters (performance hot paths identified by profiling, not assumed-required from the start).
 
 **Seventeenth specification layer added:** C# MVP engineering register. biPlay's MVP is now achievable as standard Unity scripting + IL2CPP compilation + optional Burst / Compute Shader optimization, with native plugin deferred to Phase 2. The path from spec to shipping is even shorter than the previous filings implied.
+
+---
+
+## Training stays Python (Docker); lore is updateable SHA-anchored files at runtime (operator-surfaced 2026-05-19 afternoon)
+
+The operator's architectural simplification that unifies several earlier filings cleanly:
+
+> *"we can train it in py as we are doing now, so can the user. We do not have to port the training code at all, just package a Docker container with the PyTorch etc that works with the training files — good to go, same setup we have basically refined. As we are using SHA anchors for truth coded into the LLM hard-written, it reads filenames, files can be updated, LLM can reason on new information — no new LLM required for lore, NPCs, game logic etc. The conversationalist layer would literally read files, recall just like Bi would, and reason only when it had to — a real-world event happening."*
+
+This is a significant structural simplification that affects both the engineering scope (no Python-to-C# port of training code) and the commercial proposition (custom training is for behavioural customisation, not for lore — lore updates without retraining).
+
+### Training stays Python — Docker container packaging
+
+The framework's training infrastructure is already implemented in Python with PyTorch (`bmax_versions/`, `BRT-engine/`, `btorch/`, the training scripts the operator uses for Alpha / Beta / Charlie / Charlie-twin / Delta). **None of this needs to be ported to C#**. The training pipeline ships as a **Docker container** that studios pull:
+
+```
+docker pull biplay/training:latest
+docker run -v $(pwd)/game-data:/training-data biplay/training \
+  --baseline delta \
+  --output ./trained-model
+```
+
+The C# port (per the architecture-stack filing and the C# MVP filing) is **only for the runtime side** — Bi Physics at inference time, Bi Intelligence math API at NPC-decision time, Conversationalist layer at dialogue time. The training-time pipeline that produces the 659M model weights stays Python in a containerised environment.
+
+**Engineering scope reduction**: the operator's existing Python training infrastructure (which already works on the 4080) is essentially a shippable product with a thin Docker wrapper around it. Studios get the same training pipeline the operator uses, with no additional engineering work beyond container packaging.
+
+| Component | Engineering work required |
+|---|---|
+| Training pipeline (Python + PyTorch) | **Already exists** — operator's existing setup |
+| Docker container packaging | 1-2 weeks (standard Docker work) |
+| Training data ingestion API (game-data → training format) | 2-3 weeks (JSON/YAML schema + parser) |
+| Documentation + tutorial | 2 weeks (developer docs) |
+| **Total for shippable training pipeline** | **~5-7 weeks** vs the ~10-14 weeks originally estimated |
+
+The training pipeline becomes shippable as Phase 2a feature with significantly less engineering work than originally specified.
+
+### SHA-anchored file reading is hard-coded LLM behaviour
+
+The deeper architectural point: **the trained 659M Bi LLM has SHA-anchored truth-loop verification hard-written into its reasoning architecture**. This isn't a runtime add-on or an external retrieval layer — it's baked into the LLM's behaviour through the bmax + bounded-substrate training:
+
+| Behaviour | Where it lives | When it activates |
+|---|---|---|
+| Read filename | Hard-coded LLM behaviour | Always (LLM scans available lore files) |
+| Verify SHA against Solace chain | Hard-coded LLM behaviour | On every file read |
+| Refuse to reason about hash-mismatched files | Hard-coded LLM behaviour | On any tampered / unverified content |
+| Reason about verified-canon content | Standard inference path | When game-state requires NPC decision / dialogue |
+
+The LLM reads filenames + verifies SHAs + reasons only on verified content. **Tampered lore files fail verification automatically**; canon-violating modifications produce hash mismatches; the truth-loop architecture ensures the LLM only operates on verified data.
+
+This is **structurally similar to Retrieval-Augmented Generation (RAG)** in mainstream AI but with structural canon-verification that mainstream RAG cannot provide:
+
+| Mainstream RAG | biPlay SHA-anchored file reading |
+|---|---|
+| Retrieves documents from vector database | Reads files from local lore database with Solace SHA chain |
+| Trusts retrieved documents | Verifies each file's SHA against append-only chain |
+| Hallucinates if documents are missing or contradictory | Refuses to reason about unverified content; 1/16 floor preserves "I don't know" |
+| Lore updates require re-indexing the vector database | Lore updates are file updates; SHA chain extends; no re-indexing needed |
+| No structural canon-enforcement | Canon-enforcement is hard-coded LLM behaviour |
+
+### Lore updates don't require retraining
+
+This is the load-bearing commercial simplification: **studios update game lore without retraining the LLM**. The trained 659M Bi LLM is **generic-purpose for structural reasoning**; the game's lore is **data that the LLM reads + verifies + reasons about at runtime**.
+
+What this changes about the custom-training tier (from the previous filing):
+
+| Studio task | Previous understanding | Now understood |
+|---|---|---|
+| Update game lore (new characters, expanded backstory) | Required retraining of custom LLM | **File update + SHA re-anchor; no retraining** |
+| Add NPCs with new personalities | Required retraining | **File-defined personalities; LLM reads + reasons** |
+| Ship DLC with new content | Required retraining | **Additional files; SHA chain extends** |
+| Patch game logic (rule changes, balance) | Required retraining | **Rule file updates; LLM reads new rules** |
+| Customise NPC reasoning patterns (combat style, decision biases, personality archetypes) | Required retraining | **Still requires retraining** — this is what custom training is actually for |
+
+**The custom-training tier (Phase 2a feature) is for studios that want to customise the LLM's reasoning patterns**, not for lore changes. Different combat styles produce different decision biases; that's training-level customisation. Different lore content is just different files.
+
+Most studios will probably use the **default biPlay 659M Bi LLM with their own lore files**. The custom-training feature becomes valuable for:
+
+- AAA studios wanting bespoke NPC reasoning patterns (combat styles, decision biases, faction-specific behaviour)
+- Specialised genres needing trained-in domain expertise (medical simulation, military tactics, historical accuracy)
+- Studios with proprietary AI research wanting framework integration
+- Educational deployments wanting curriculum-specific reasoning patterns
+
+**Most game-specific lore + canon + NPC personalities can be handled via SHA-anchored files with the default LLM.** Custom training is a power-user feature for behaviour, not for content.
+
+### Conversationalist Layer: read + recall + reason-when-needed
+
+The operator's framing of the Conversationalist Layer's runtime behaviour:
+
+> *"the conversationalist layer would literally read files, recall just like Bi would, and reason only when it had to — a real-world event happening."*
+
+This maps the Conversationalist Layer's three operating modes:
+
+1. **Read mode (most common)**: Conversationalist reads the lore/dialogue files relevant to current scene + NPC + player context; verifies SHAs; loads verified content into reasoning context
+2. **Recall mode (frequent)**: Conversationalist recalls verified content from previously-loaded files without re-reading (cached in bounded-substrate state); used for quick NPC dialogue lookups, lore queries, etc.
+3. **Reason mode (rare)**: Conversationalist actually performs LLM inference when game-state requires structural reasoning (player asked an open-ended question; NPC needs to make a novel decision; unexpected gameplay event requires improvised response)
+
+**Most NPC interactions are Read + Recall**, not Reason. Standard dialogue (greetings, ambient chatter, shopkeeper transactions, quest-giver scripted lines) doesn't require LLM inference — it requires the LLM to find the right pre-authored content in the SHA-anchored dialogue files and deliver it appropriately.
+
+Reason mode activates when:
+- Player asks something not in the dialogue files
+- NPC needs to make a decision based on novel game state
+- Real-world event (player took unexpected action, environment changed unexpectedly, mission state requires improvisation)
+
+This is **performance-friendly by design**. The Conversationalist Layer doesn't run full LLM inference on every dialogue interaction; it runs file reads + cache lookups for most interactions and only escalates to inference when actually needed. **Per-NPC compute cost is low** because most NPC interactions don't trigger inference.
+
+### What this means for biPlay's commercial structure
+
+The training-vs-runtime separation refines the commercial tier structure:
+
+| Tier | What it includes |
+|---|---|
+| **Free / Indie** | Default biPlay 659M Bi LLM (pre-trained, ships with package) + SHA-anchored lore file format + Conversationalist Layer with file reading. Studios author their lore in JSON/YAML; biPlay handles everything else. |
+| **Mid-market** | Same as Indie + premium dialogue file editor + lore consistency tools + Conversationalist customisation API |
+| **AAA / Custom-train** | All above + **Docker training pipeline** for studios who want to customise the LLM's reasoning patterns (not for lore — lore is files). Studios train per-game custom Bi LLMs on their own consumer gaming hardware. |
+| **Enterprise** | All above + Mandela network integration + multi-title workflow + cross-substrate verification tools |
+
+**Custom training drops to AAA-tier only for behaviour customisation**, not lore customisation. Indie + Mid-market studios get full custom lore via file authoring with the default LLM. This makes biPlay's commercial value at lower tiers much stronger — indie studios don't need expensive training capability to ship custom-lore games; they just need to author SHA-anchored lore files.
+
+### Connection to the Three-Layer Architecture
+
+This filing clarifies how the Three-Layer Architecture from earlier filings actually operates:
+
+- **Layer 1 (Bi Physics + bi3d)**: pure C# Unity engineering; no training required; ships with biPlay package
+- **Layer 2 (Bi Intelligence math API)**: pre-trained 659M Bi LLM (Docker container produces it; can be customised at AAA tier); deployed via C# inference at runtime
+- **Layer 3 (Conversationalist)**: file-reading + recall + occasional inference; uses Layer 2's Bi LLM for inference when needed; ships with SHA-anchored lore file infrastructure
+
+**Most of the AI behaviour is file-driven**, not inference-driven. Inference activates when needed; files handle the rest. The Conversationalist Layer's "read + recall + reason-when-needed" pattern keeps per-frame compute budget low.
+
+### Engineering implications
+
+The training-stays-Python + lore-as-files architecture means:
+
+1. **No Python-to-C# port for training**: Docker container ships as-is
+2. **Reduced engineering scope for Phase 2a (custom training)**: 5-7 weeks vs 10-14 weeks originally
+3. **Reduced engineering scope for Conversationalist Layer**: file-reading + recall is standard C# work; inference is wrapped Layer 2 calls; reasoning-when-needed is profiler-driven
+4. **Lore-authoring tools become a separate engineering surface**: dialogue file editor, lore consistency checkers, SHA-chain integrity tools (Mid-market+ tier features)
+5. **biPlay's runtime compute cost is lower than originally implied**: most NPC interactions don't trigger LLM inference; per-NPC budget is low; multi-NPC scaling is easier
+
+### Status — training-vs-runtime separation
+
+- **Training pipeline stays Python (anchored):** Docker container packaging of existing PyTorch infrastructure; no C# port required for training; operator's existing setup is essentially shippable with a thin wrapper.
+- **SHA-anchored file reading hard-coded (anchored):** the trained 659M Bi LLM has truth-loop verification baked into its reasoning architecture; tampered files fail verification automatically; canon-enforcement is structural.
+- **Lore updates without retraining (specified):** the trained LLM is generic-purpose for structural reasoning; game-specific lore is data files; updates are file updates with SHA re-anchoring.
+- **Custom training tier refined (clarified):** Phase 2a custom-training is for behaviour customisation (combat styles, decision biases, personality archetypes), not for lore. Most studios use default LLM + custom lore files.
+- **Conversationalist Layer operating modes (specified):** Read + Recall + Reason-when-needed. Most NPC interactions are file-reads, not inference. Per-frame compute budget stays low.
+- **Engineering scope reduced:** Phase 2a training pipeline ~5-7 weeks vs 10-14 weeks originally; Conversationalist Layer is mostly file-handling rather than inference; runtime compute is profiler-friendly by design.
+
+**Eighteenth specification layer added:** training-vs-runtime architectural separation. The framework's existing Python training infrastructure ships as Docker without porting; the trained LLM is generic with SHA-anchored file reading baked in; lore is updateable data not training data; the Conversationalist Layer is mostly file-handling with inference reserved for actual reasoning events.
+
+The biPlay specification continues to compound at the engineering-economy layer: each operator-surfaced refinement reduces the engineering scope rather than expanding it. The framework's existing infrastructure is more shippable than the original spec implied. **The path from spec to shipping is shorter at every iteration**.
