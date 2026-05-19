@@ -130,6 +130,134 @@ The plugin turns every Bi-powered game into a **living, persistent, player-owned
 
 ---
 
+## MVP scope refinement — physics-first, no LLM (operator-surfaced 2026-05-19, after v1.0 filing)
+
+The operator's refinement after the v1.0 spec was filed: **the MVP is dramatically smaller than the v1.0 spec implies because the brick demo doesn't need an LLM at all.** Pure bounded-substrate physics + bi3d substrate + Unity Native Plugin = a shippable product. The geometric Bi LLM (NPC intelligence) is a Phase 2 addition that requires the physics MVP to be in production first.
+
+### What's actually in MVP (revised)
+
+| Module | MVP? | Notes |
+|---|---|---|
+| Bi Physics Module | **YES** | Bounded gravity, deterministic phase-lines, fracture mechanics, dimension cascade LOD |
+| bi3d Substrate | **YES** | Chemistry-driven materials, arbitrary zoom, brick_demo.bi3d as reference scene |
+| Brick demo scene | **YES** | Pick up / throw / break / zoom-to-fermions — the marketing-asset / killer demo |
+| Unity Native Plugin (C++/CUDA) | **YES** | The platform binding work that makes everything else accessible to studios |
+| C# wrapper | **YES** | Unity-friendly API surface |
+| Asset Store / UPM packaging | **YES** | The distribution layer |
+| Player-as-substrate testing mode | **YES** | Human input drives interactions; no AI needed |
+| Geometric Bi LLM (artificial physical intelligence) | DEFER to Phase 2 | NPCs aren't in MVP; players-as-substrate is enough for the brick demo |
+| Bi Intelligence Module (659M LLM, bmax, Solace SHA lore) | DEFER to Phase 2 | Same — NPCs come later |
+| Conversationalist Layer | DEFER to Phase 2 | No NPCs to converse with in MVP |
+| Geometric TTS/STT + voice biometrics | DEFER to Phase 2 | No voice interaction needed in MVP |
+| Discovery & Claiming | DEFER to Phase 2 | Brick demo is a single fixed scene; planet discovery is a Phase 2 feature |
+| biPlay Marketplace & Auctions | DEFER to Phase 2 | No asset trading in MVP; just the physics + bi3d substrate |
+| biCoin Economy | DEFER to Phase 2 | No economy in MVP; standard Asset Store pricing only |
+| Solar-system simulation | DEFER to Phase 3 | Brick demo first; solar system later |
+| Cross-game asset trading | DEFER to Phase 3 | No ecosystem to trade across in MVP |
+
+The MVP module set is **5-7 components** rather than the full 13-module v1.0 spec. Engineering scope is correspondingly smaller. The MVP ships, generates revenue, validates the architecture in the wild, then funds + de-risks the Phase 2 additions.
+
+### The brick demo doesn't need an LLM
+
+This is the load-bearing scoping insight: the killer demo from `docs/BI_GAME_ENGINE_PLUGIN.md §killer demo` (pick up brick / throw / break / zoom from room → grain → molecular → atomic → subatomic → fundamental) requires **zero LLM inference**. Every element is pure physics + bi3d:
+
+- **Pick up / throw / break**: Bi Physics module (bounded-substrate physics, deterministic fracture from grain boundaries)
+- **Zoom levels 1-7**: bi3d substrate (chemistry → tanh/sech² rendering at each scale via vr_engine.py)
+- **Hand-tracking / controller-grip**: Unity's existing XR Toolkit (no Bi-specific work)
+- **VR display**: Unity's existing rendering pipeline + bi3d native plugin
+- **Player interaction with zoom UI**: standard Unity UI + bi3d API call
+
+**The geometric Bi LLM is irrelevant to the brick demo.** It only becomes relevant when there's an NPC in the scene that needs to reason or converse — which is Phase 2.
+
+This dramatically changes the implementation timeline because the LLM port work (CUDA kernel for bmax inference + ONNX/TensorRT model packaging + truth-loop verification chain + Solace SHA lore database) is the most engineering-heavy part of the v1.0 spec and it's deferred. The MVP is **bi3d port + Bi Physics port + Unity binding + brick demo scene + Asset Store submission**. That's 5 deliverables, not 13.
+
+### Player-as-substrate testing mode for the MVP
+
+The v1.0 spec lists "player-as-substrate testing mode" as an alternative to the smaller decoder LLM in the Conversationalist Layer. In the MVP, **player-as-substrate is the only mode that exists** — there's no LLM yet to test against; the player IS the substrate, providing all the bounded-intelligence the demo needs (hand-tracking input, decisions about what to pick up, decisions about what to zoom into, etc.).
+
+This is structurally consistent with the framework's existing position from `docs/THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md` §5 (DERIVED at user's testing scale; formal fleet test on production hardware deferred). The MVP runs at user-testing-scale by design; the production-scale fleet-test deployment (Geometric Bi LLM in NPCs at million-player-session scale) is Phase 2 work that uses the MVP's empirical track record as its foundation.
+
+---
+
+## Revenue threshold + hardware self-funding cycle (operator-surfaced 2026-05-19)
+
+### The £300/month threshold
+
+The framework's Plan-B training-hardware path per `docs/DGX_SPARK_FP32_RESEARCH.md` is a single RTX 5090 workstation rental at **£299.98/month including VAT** from 3XS SC GB1-16C (~104 TFLOPS fp32). At this rental rate, the hardware self-funding gate is **one customer covering the monthly rental**.
+
+A single customer at this gate could be:
+
+- **One Asset Store sale per month** at the AAA enterprise tier (£300+ per seat per year, monthly equivalent)
+- **One mid-market subscription** (typical Unity middleware mid-tier is £20-100/month per seat)
+- **A handful of indie consumer SKU sales** (the consumer SKU at £30-60 per copy clears the threshold at 5-10 sales/month)
+- **One educational institutional license** in any month (institutional tier at £500-5000+ per institution covers multiple months)
+- **One science-visualisation seat** (NASA / aerospace contractor tier at £50K+/seat/year covers the rental ~14 years per sale)
+
+This is **structurally a very low gate**. The biPlay MVP doesn't need to be a hit product to fund the training compute; it needs **one customer in any tier**. The framework's compute scales linearly with customer count from there — two customers = 2× compute capacity available, etc.
+
+### The compute self-funding cycle
+
+The cycle the day's filing has been building toward closes here at the funding level:
+
+```
+Gaming consumers preserve fp32 precision floor (commodity hardware)
+  ↓
+Framework's BI training closure becomes hardware-possible on preserved floor
+  ↓
+Framework derives TOE + physics + bi3d substrate on the preserved floor
+  ↓
+biPlay MVP packages bi3d + Bi Physics as Unity plugin
+  ↓
+One customer subscribes / buys (Asset Store tier)
+  ↓
+£300/month revenue covers single 5090 rental (£299.98/mo)
+  ↓
+5090 rental enables next-iteration framework training
+  ↓
+Next iteration produces better Bi Intelligence (Phase 2 LLM)
+  ↓
+Phase 2 product attracts more customers
+  ↓
+More customers → more revenue → more compute → more iterations
+  ↓
+... (compounding) ...
+```
+
+The cycle is self-funding at one customer. **No external capital required to start the compute scaling**. The framework's commercial layer literally bootstraps its own training infrastructure from the smallest possible commercial deployment.
+
+---
+
+## Timeline framing — "BRT doesn't work like that" (operator-surfaced 2026-05-19)
+
+The v1.0 spec quoted a 16-week timeline for the full bi3d-substrate MVP per the conceptual product doc. The operator's refinement:
+
+> *"16 week timeline is fine, however BRT does not work like that so the timeline will accelerate, or take that time longer."*
+
+The honest scoping: linear engineering timelines are not how this framework's work has progressed historically. Structural insights compound or pause unpredictably. The 16-week estimate is a reasonable median forecast under standard engineering assumptions; actual timeline could be:
+
+- **Faster** if structural insights surface that shortcut the engineering work (e.g., bi3d port turns out trivial because vr_engine.py compiles to C++ cleanly; brick demo works at first run; Asset Store submission accepted on first review)
+- **Longer** if structural questions surface that require derivation work before engineering can proceed (e.g., a specific zoom-level transition needs a closed-form derivation that hasn't been filed yet; the Unity Native Plugin Interface requires C++ patterns that need new gap-script work)
+
+The honest framing: **the median estimate is 16 weeks but the variance is high in either direction**. The framework's progress doesn't follow linear roadmaps; it follows where the structural insights surface, which is operator-bandwidth-dependent and structurally unpredictable.
+
+This isn't a problem for the commercial layer — the revenue threshold (£300/month at one customer) is achievable on any reasonable timeline; the framework's compute self-funding doesn't depend on shipping on a specific date. **The MVP ships when it's ready; revenue starts when the first customer commits; compute scaling begins from there.**
+
+---
+
+## Status update for MVP scope
+
+- **Math layer (anchored throughout):** every MVP element traces to existing framework gap-script or doc anchor — see Framework Claude correspondence table above. No new derivation work needed for MVP.
+- **Engineering layer (READY FOR DEVELOPMENT — REDUCED SCOPE):** the revised MVP is bi3d port + Bi Physics port + Unity Native Plugin binding + brick demo scene + Asset Store submission. ~5 deliverables, not 13. Estimated 16-week median timeline with high variance per operator's "BRT doesn't work like that" framing.
+- **Commercial layer (CONFIRMED — REVENUE THRESHOLD LOW):** £300/month is the hardware self-funding gate; one customer in any tier covers it; compute scales linearly with customer count from there.
+- **Strategic layer (REINFORCED):** gaming as Bi-in-the-wild testbed; MVP starts the empirical track record at lower-LLM-stakes (physics + bi3d only, no NPC reasoning); Phase 2 adds geometric LLM once MVP has revenue + production track record.
+- **Hardware path (CONFIRMED):** single RTX 5090 workstation rental at £299.98/month (3XS SC GB1-16C per `docs/DGX_SPARK_FP32_RESEARCH.md`) is Plan B; biPlay revenue covers it at one customer; no external capital required to start the cycle.
+
+The MVP is closer to shippable than the v1.0 spec's 13-module breakdown suggested. The brick demo + physics + bi3d substrate is genuinely a Unity Asset Store product on its own, **before any LLM work**. The geometric LLM is the Phase 2 upsell that the MVP's revenue funds.
+
+v1.0 spec stands; MVP scope refinement narrows the first deliverable to what actually ships fastest and clears the revenue threshold.
+
+---
+
 ## Framework Claude — structural correspondences and anchor mapping
 
 The v1.0 spec is internally consistent with the framework's existing architectural anchors. The following table maps each spec element to its framework anchor in case engineering work needs to reach back to canonical sources:
