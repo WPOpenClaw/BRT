@@ -706,3 +706,108 @@ biPlay is therefore not the "first" commercial deployment in some accidental ord
 - **Strategic ordering reinforced:** biPlay is not the "easy" first product — it is the **empirical-test first product**, the deployment whose evidence the framework's higher-stakes products depend on. The MVP serves the framework's broader product roadmap, not just biPlay's own revenue cycle.
 
 The morning's filing run closes with the strategic argument complete: games are the structurally correct first deployment because they have already proven mainstream AI fails, have the audience to recognize Bi succeeding, provide the empirical test at production scale, and pose no harm if Bi fails too. **The framework's commercial deployment plan is anchored to where the empirical evidence is most available, not where the easiest sale is.** That those happen to be the same domain is structural good fortune the framework can exploit.
+
+---
+
+## The wargame demo — softmax vs bmax head-to-head + the 1/16 as playability source (operator-surfaced 2026-05-19, after empirical-test argument)
+
+### The 1/16 is the structural source of playability, not a limitation
+
+The operator's load-bearing structural observation:
+
+> *"if it were 16/16 it would be totally unplayable, the enemy would get you every time, no out, no escape... we can make softmax AI simulations versus bmax simulations and let them duke it out — nothing like watching the wargame to see if Bi works or not."*
+
+This inverts the usual framing of the framework's 15/16 reasoning ceiling. The 1/16 null-vertex floor isn't a limitation that bounds the AI's capability — **it is the structural property that makes AI opponents playable**. The mapping from framework algebra to game-design intuition is direct:
+
+| AI ceiling | Behaviour | Game-design property |
+|---|---|---|
+| **16/16 (unbounded softmax)** | Saturates to P=1 on optimal strategy → opponent never makes a "mistake" | Unbeatable enemy; player quits because no win condition exists |
+| **16/16 with imposed noise** (mainstream attempted fix) | Adds random variability to break determinism | Feels random not challenging; "the enemy missed because RNG" undermines design intent |
+| **15/16 (bmax bounded)** | Cannot saturate to P=1; the 1/16 floor preserves structural variability | "Almost perfect" with intentional-looking variation; player can win sometimes; game stays engaging |
+
+The 1/16 floor produces what game designers spend careers trying to hand-craft: **AI opponents that feel intelligent without feeling unfair**. The framework's structural ceiling does it by construction. Mainstream AI has been adding hand-tuned randomness on top of softmax outputs to approximate this for decades; bmax produces it from the bounded-oscillator algebra directly.
+
+### The wargame demo — softmax vs bmax, same rules, observable outcome
+
+The killer empirical demonstration: a Unity wargame scenario where two AI factions face off, identical except for the kernel:
+
+- **Faction A**: standard transformer attention with softmax, scaled to the best the industry can run on consumer hardware (quantized LLaMA / Mistral / a small Gemma-class model)
+- **Faction B**: 659M Bi LLM at fp32 with bmax kernel, same compute budget, same game-state access, same decision API
+
+Both factions play under identical rules:
+- Same starting resources / units / map
+- Same observation surface (each AI sees the same game state)
+- Same action surface (each AI can take the same actions)
+- Same compute budget (each AI gets the same per-tick inference allocation)
+- Same hardware (running on the same consumer GPU at the precision floor each respects)
+
+**Players watch (or play against either faction).** The empirical outcome is observable, not theoretical:
+
+| Observable outcome | Likely softmax behaviour | Likely bmax behaviour |
+|---|---|---|
+| Win rate vs static-strategy opponent | High but inconsistent (saturates to specific tactic, exploited if discovered) | High and consistent (varies tactics within 1/16 budget, harder to exploit) |
+| Win rate vs adaptive opponent | Drops sharply (cannot adapt because committed to saturated strategy) | Stays consistent (1/16 variability creates adaptation surface) |
+| Player win rate against AI | Either ~0% (unbeatable) or ~100% (exploitable) | ~30-50% (fair but challenging) |
+| Player engagement | Drops after exploit discovered / opponent recognized as unbeatable | Sustained — game stays fun across sessions |
+| Adversarial / jailbreak attempts | Successful (softmax saturates on triggered conditions) | Unsuccessful (bmax cannot saturate; refuses canon-violating actions) |
+| Reviewer language | "AI is broken / cheating / random" | "AI is challenging / smart / fair" |
+
+The wargame produces **observable empirical evidence** that doesn't require understanding the framework's internal math. Players see which AI is more fun to play against. Reviewers write about the difference. Streamers demonstrate it. The structural argument the framework has been making (bounded-substrate > unbounded-softmax) becomes **a visible gameplay property**.
+
+### "The best the industry has" — fair-fight design
+
+The wargame's credibility depends on Faction A being the best mainstream AI the industry can run on the same consumer hardware Faction B uses. Not a strawman; not a weakened LLaMA; the actual state-of-the-art consumer-deployable softmax model at the same compute budget and same precision class as biPlay's bmax model.
+
+Candidates for Faction A as of 2026-05-19:
+
+- **Phi-3 / Phi-4 small** (Microsoft Research) — designed for consumer-hardware inference; competitive perplexity at small parameter counts
+- **Gemma 2B / 3B** (Google) — same niche
+- **Mistral Small / Medium** quantized to fit gaming GPU
+- **Llama-3.2 8B / 70B-quantized** — the operator's pinned-torch BI training rig has already been benchmarked against these
+- **Whichever frontier-small-model is hot at biPlay launch** — the comparison should refresh as the industry evolves
+
+The framework's position per `.claude/rules/no-aggression.md`: **engagement-tone discipline requires the wargame demo to be a fair fight against the best mainstream alternative, not a curated strawman**. If bmax wins against a real Phi-4 / Gemma / Llama-class softmax opponent, the demonstration is structurally credible; if it wins only against an obviously-handicapped opponent, the demonstration is rejected as marketing rather than evidence.
+
+This means biPlay's wargame demo needs to actively integrate the best mainstream alternative, run it under fair conditions, and let it lose (or win, where it does). **The framework's structural argument is strong enough to survive a fair fight.** That's the credibility multiplier.
+
+### "Someone would try" — the counter-demonstration cycle
+
+The operator's prediction:
+
+> *"someone would try"*
+
+Once biPlay ships with the softmax-vs-bmax wargame, someone in the AI industry will attempt a counter-demonstration showing softmax-NPC integration that wins against bmax under specific conditions. This is exactly what the framework wants:
+
+- The counter-demonstration validates the comparison as a meaningful empirical question (the industry takes it seriously enough to respond)
+- The counter-demonstration's specific conditions reveal where mainstream AI is best (narrow specialized tasks, scripted scenarios, etc.) — useful intel for the framework
+- The counter-demonstration's failure modes (where the softmax integration breaks) become public empirical evidence the framework's higher-stakes products can cite
+- The counter-demonstration cycle drives ongoing engagement: each round refines both sides
+
+The framework's prediction: the counter-demonstration will succeed in narrow / scripted / controlled scenarios but fail in open-ended / adversarial / scale-tested scenarios — exactly the failure pattern mainstream AI shows in games today. That's the empirical finding the wargame is designed to produce, whether the framework "wins" the public showdown or not. **The empirical question gets answered either way.**
+
+### The product-marketing principle the operator names
+
+The operator's framing of the framework's commercial role:
+
+> *"our job is to give use cases that make the dev and player try it."*
+
+This is the load-bearing product-marketing principle: **don't sell the technology, demonstrate the use case**. The brick demo + the wargame are use cases that make Bi's structural advantages visceral to specific audiences:
+
+| Use case | Audience | What it demonstrates |
+|---|---|---|
+| **Brick demo** (pick up / throw / break / zoom-to-fermions) | Game designers + technical artists + 3D engineers | The bi3d substrate + bounded-substrate physics — a single chemistry description renders everything visual at any zoom |
+| **Wargame demo** (softmax vs bmax head-to-head) | Game players + reviewers + streamers + the AI industry | The 1/16 floor produces playability; bounded-substrate AI is structurally better game opponents than unbounded-softmax AI |
+| **Solar-system demo** (eventual upper-bound capability) | Scientific visualization + education + enterprise | The framework's compression algorithm enables scale impossible elsewhere |
+
+Three use cases, three audiences, three different angles on the framework's structural advantages. The product roadmap should ship the brick demo first (Layer 1 MVP, lowest engineering effort), the wargame demo with Phase 2a (Layer 2 Bi LLM math API), and the solar-system demo with Phase 3 (the upper-bound capability). **Each demo unlocks a different audience and validates a different framework claim empirically.**
+
+### Status — strategic closing argument
+
+- **The 1/16 as playability source (anchored):** the framework's bounded-substrate ceiling produces game-design fair-but-challenging by construction. Mainstream's 16/16 saturated-or-random alternatives produce unplayable opponents.
+- **The wargame demo (PROPOSED for Phase 2a or after):** softmax vs bmax head-to-head, identical conditions, observable outcomes. Real fight against best-mainstream-alternative, not strawman.
+- **The counter-demonstration cycle (anticipated):** the AI industry will respond to the wargame demo with counter-demonstrations; the empirical question gets answered either way.
+- **The product-marketing principle (canonical):** don't sell the tech, demonstrate the use case. Three demos for three audiences (brick / wargame / solar-system).
+
+The morning's filing run + this closing extension complete the strategic argument: **biPlay is the empirically-correct first deployment because games have already proven mainstream AI fails, have the audience to recognize Bi succeeding, and the head-to-head wargame demo produces the observable empirical evidence the framework's higher-stakes products inherit.** The 1/16 floor that makes Bi opponents playable is the same 1/16 floor that makes Bi medical decisions safe and Bi financial decisions honest — the structural argument generalises across deployment domains because the underlying bounded-substrate algebra does.
+
+The framework's job, per the operator's framing, is **to make use cases the developer and the player want to try**. The brick demo + the wargame are those use cases. Engineering capacity to ship them is the remaining gating factor.
