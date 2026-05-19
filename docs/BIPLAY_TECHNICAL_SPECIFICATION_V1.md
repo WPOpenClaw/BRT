@@ -1074,3 +1074,118 @@ The marketing register stays honest: *"three honest tests of bounded-substrate v
 - **Three-configuration test design:** the empirical question is sharpened by separating "matched compute architectural quality" (B) from "raw-capability extremum" (A) and "production-economics reality" (C).
 
 The wargame demo is now structurally honest in three layers: the outcome is uncertain (operator's first correction), the disadvantages are infrastructure-based (operator's earlier correction), AND the fair empirical test requires token-matching to isolate architectural quality from raw-compute advantage (operator's latest correction). The framework's actual claim — bounded architecture beats unbounded architecture at matched compute budgets — gets tested in configurations (B) and (C), where production deployment actually lives.
+
+---
+
+## Unity asset inventory for the wargame demo (operator-surfaced 2026-05-19, asset research completed)
+
+The wargame demo can be built primarily on free Unity assets, with paid upgrades available once the £300/month revenue threshold is cleared.
+
+### Free starting point (zero asset cost)
+
+| Asset | What it gives us | Use in wargame |
+|---|---|---|
+| **Unity FPS Microgame** | Full FPS template with animated robot bot enemies + basic AI scripts (patrol, detect, shoot) + level design | Base scene; both factions drive the robot bots; AI difference is the only variable |
+| **Unity Starter Assets - ThirdPerson** | Free, Unity 6 LTS, updated March 2026. Idle / Walk / Run / Sprint / Jump / Land + Cinemachine + Input System integration | Humanoid character controller for variant scenarios |
+| **Mixamo** (free with Adobe account) | ~2,500 mocap clips — covers combat, crouch, prone, jumps, deaths, weapon poses. Auto-rigged for Unity humanoid | Drop-in animation library; retargets cleanly |
+| **MoCap Online Free Pistol Starter Pack** | 20+ combat animations: idles, crouch, walk, jog, aiming, turns, split jumps | Specialty combat moves where Mixamo's quality is uneven |
+
+This combination is sufficient to ship the wargame demo at zero asset budget. Both Faction A (frontier API) and Faction B (Bi local LLM) drive identical characters with identical mocap; the AI is the only variable.
+
+### Paid upgrade path (post-revenue-threshold)
+
+| Asset | Price tier | What it adds |
+|---|---|---|
+| **MOBILITY PRO: Mocap Animation Pack** (MoCap Online) | ~$50-150 | Comprehensive: Idles, Fidgets, Aim Offsets, Walking, Jogging, Running, Crouching, Crouch-Walking, Turns, Pivots, Strafes, Hops, Jumps, Split-Jumps, Deaths & Transitions |
+| **Crouch & Prone MoCap** (Morro Motion) | ~$15-40 | Specific tactical crouch/prone moves |
+| **Deaths - Mocap Animation Pack** (MoCap Online) | ~$20-50 | Variety of death animations for combat variety |
+| **FPS Character Animation Pack** (Gear Worx) | ~$30-80 | Walking, Running, Crouch, Prone, Shooting, Climbing, Swimming — all-in-one alternative |
+| **Synty Studios POLYGON Military / FPS** | ~$30-100 | Polished low-poly military character models with included mocap |
+
+Total upgrade budget for production-quality wargame: **~$200-500** in Asset Store purchases — well within first-month revenue at the £300/month threshold.
+
+### Move-list coverage verification
+
+Every move on the operator's specified list (crouch, jump, duck, short prone, die + standard FPS move-set) is covered by both the free starting point (Mixamo + FPS Microgame) and the paid upgrade tier (MOBILITY PRO + Crouch & Prone MoCap + Deaths Pack). No custom mocap commissioning required.
+
+### Recommendation
+
+Build the wargame demo on free assets first. The demo's value is the AI behavior comparison, not the polish of character animations. Upgrade to paid packs after first-customer revenue clears the threshold; the production-polish version costs less than one month's revenue at the lowest commercial tier.
+
+### Sources (research completed 2026-05-19)
+
+- Unity FPS Microgame (Unity Learn): https://learn.unity.com/project/fps-template
+- FPS Microgame URP (Asset Store): https://assetstore.unity.com/packages/templates/unity-learn-fps-microgame-urp-156015
+- Starter Assets - ThirdPerson URP (free, Unity 6 LTS): https://assetstore.unity.com/packages/essentials/starter-assets-thirdperson-updates-in-new-charactercontroller-pa-196526
+- Mixamo Alternatives 2026 guide: https://mocaponline.com/blogs/mocap-news/mixamo-alternatives
+- Free Pistol Animation Pack (MoCap Online): https://mocaponline.itch.io/free-pistol-animation-starter-pack
+- MOBILITY PRO: Mocap Animation Pack: https://assetstore.unity.com/packages/3d/animations/mobility-pro-mocap-animation-pack-46121
+- Crouch & Prone MoCap (Morro Motion): https://assetstore.unity.com/packages/3d/animations/crouch-prone-mocap-27739
+- FPS Character Animation Pack (Gear Worx): https://assetstore.unity.com/packages/3d/animations/fps-character-animation-pack-11709
+- Deaths - Mocap Animation Pack (MoCap Online): https://assetstore.unity.com/packages/3d/animations/deaths-mocap-animation-pack-117891
+
+---
+
+## biProtocol testing surface — the squad-coordination dimension (operator-surfaced 2026-05-19)
+
+The operator's structural observation while reviewing the Unity asset inventory:
+
+> *"it also means we can test biProtocol thinking about it."*
+
+The wargame demo, when scaled from single-bot to squad/multi-bot scenarios, provides an empirical test of the framework's biProtocol layer (`docs/THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md`, `BRT-engine/glyphs.py` 256-glyph compression) that no other deployment domain can offer.
+
+### The structural asymmetry — Faction A cannot coordinate natively
+
+Cloud-LLM NPCs (Faction A) have a fundamental architectural problem at squad scale: **stateless API calls cannot share state between bots without external infrastructure**. Each cloud-API call is independent; bots cannot natively communicate; multi-bot tactics require either:
+
+1. **Central scripting** that polls the game-state and decides actions for each bot — re-introduces all the prompt-engineering brittleness and response-parsing problems at the squad level
+2. **Inter-bot natural-language messages routed through the cloud** — exponentially explodes API costs (N² messages for N bots) and latency
+3. **Hand-authored coordination patterns** — defeats the purpose of using an LLM for "intelligent" coordination
+
+In practice, cloud-LLM-NPC integrations either skip squad coordination entirely (each NPC acts independently with no awareness of teammates) or implement scripted coordination on top of the LLM's individual decisions (the LLM is reduced to per-NPC dialogue / individual-action choices).
+
+### Faction B's structural advantage — biProtocol native squad communication
+
+Bi NPCs running on the framework's architecture have **native inter-bot communication via the biProtocol glyph layer**:
+
+- Each bot has persistent local state (bounded-substrate state across the battle, not context-window-bounded per API call)
+- Each bot can emit and consume biProtocol glyph signals at near-zero compute cost (256 glyphs, structured semantics, designed for d=4↔d=7 inter-agent communication)
+- Squad coordination becomes emergent rather than scripted — bots negotiate flanking, suppression, formation movement via the glyph protocol with no central script required
+- The communication layer is structured (glyph semantics are well-defined per `BRT-engine/glyphs.py`); no prompt-engineering or natural-language parsing required
+
+This is a **second structural dimension** the wargame demo can test, beyond the single-NPC architectural-quality comparison.
+
+### The empirical test design — three scenarios for three architectural claims
+
+| Wargame scenario | Tests what | Structural claim |
+|---|---|---|
+| **1v1** (single bot per faction) | Individual-NPC quality at matched compute | Bounded-substrate architecture beats unbounded-softmax architecture at single-decision quality |
+| **Squad vs squad** (4-8 bots per faction) | biProtocol vs no-native-coordination | The framework's glyph-protocol layer produces emergent tactical coordination that cloud-LLM-NPCs structurally cannot match |
+| **Large-scale battle** (20-100 bots per faction) | Scaling characteristics | Bi's per-bot cost is constant; Faction A's costs scale exponentially with bot count (every bot consumes tokens; every bot adds API round-trip latency) |
+
+The framework's structural prediction at squad scale:
+
+- **1v1**: outcome genuinely uncertain (per the previous honest-framing correction)
+- **Squad vs squad**: framework favoured by biProtocol enabling emergent coordination; Faction A handicapped by stateless architecture
+- **Large-scale battle**: framework favoured by both architectural quality AND linear cost scaling vs Faction A's exponential cost scaling
+
+The squad and large-scale scenarios are where the framework's structural advantages compound and become visible. At single-bot scale, the test isolates "is bounded better than unbounded for individual decisions?" — an open empirical question. At multi-bot scale, the test asks "is the framework's architecture capable of coordination that the cloud-API alternative cannot do at all?" — and the structural answer is closer to known than predicted.
+
+### What this means for the demo's marketing register
+
+The wargame demo can showcase **three different framework capabilities** at three scales:
+
+1. **1v1 scenario** — honest empirical test of individual-NPC quality; framework runs the test, accepts whatever outcome lands
+2. **Squad scenario** — demonstrate biProtocol as a structural capability cloud-LLM alternatives don't have; this is closer to a "framework can do X, cloud-API cannot do X" demonstration than an open empirical question
+3. **Large-scale scenario** — demonstrate linear-vs-exponential cost scaling; this is a quantitative comparison (compute cost per bot per turn) more than a qualitative gameplay comparison
+
+Each scenario tests a different framework claim. The demo can show all three in sequence, letting viewers see the empirical evidence stack up across multiple axes simultaneously.
+
+### Status — biProtocol testing surface
+
+- **Architectural asymmetry (anchored):** cloud-LLM NPCs cannot natively coordinate; Bi NPCs can via biProtocol; this is a structural property, not a tunable parameter.
+- **Three-scenario test design (specified):** 1v1 / squad / large-scale — each testing a different framework claim with different a priori odds.
+- **Squad scenario is the biProtocol showcase:** framework's structural capability that cloud-LLM alternatives don't have; testable empirically in the wargame.
+- **Production implication:** studios building MMO/squad-tactics/RTS games get biProtocol coordination for free with biPlay; this is a feature cloud-LLM-NPC alternatives cannot offer at any price.
+
+The wargame demo's empirical-test argument now has three architectural dimensions: individual-NPC quality (1v1), coordination capability (squad), and cost-scaling (large-scale). Each dimension is testable observably; each dimension produces evidence; each dimension favours the framework on different a priori grounds. Together they cover the empirical surface that game studios actually evaluate when choosing AI-NPC architecture.
