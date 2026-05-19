@@ -1933,3 +1933,142 @@ The 16-week median MVP timeline from the original spec **doesn't lengthen** with
 - **MVP timeline (unchanged or shorter):** toggle pattern reuses the same Bi Physics primitives the brick demo uses; no additional engineering effort beyond exposing the toggle component.
 
 The operator's "they are calls in the main loops right?" framing captured the engineering insight precisely: Unity's physics is just calls in the main loops (FixedUpdate primarily), and Bi Physics replaces those calls when the toggle is on. **The cleanest possible integration pattern for a physics-engine middleware**: no Unity modifications, no scene rebuilds, no Rigidbody re-authoring. Drop in, toggle, observe.
+
+---
+
+## The full Bi Physics architecture stack — UI to math library (operator-surfaced 2026-05-19, afternoon)
+
+The operator's architecture-stack clarification + the structural insight about attaching the toggle to the Main Camera:
+
+> *"we are supplying a UI toggle button, could be in the scenegraph also attached to an object for example the map, the main light the camera etc makes no difference although we could suggest a place. An empty scene always has a camera and even without a player mesh is the player d=7? So if we attached it to the default camera with the toggle, user can flip the switch or uses a bool on a gameobject. The rest is the physics as we know it already compiled into functions the engine can use right? That's the API — the functions that use the math lib?"*
+
+Yes — and the d=7 observation is structurally clean.
+
+### The Main Camera as the d=7 observer slot
+
+Every empty Unity scene auto-creates a Main Camera GameObject. The camera represents the player's perception viewport — where the rendering happens, what the player sees, the position the audio system uses for spatial audio reference. In framework terms (per `docs/THE_OBSERVER_SLOT.md`, gap201, `docs/THE_DIMENSION_CASCADE.md`), this is **literally the d=7 observer slot**:
+
+| Framework concept | Unity Main Camera |
+|---|---|
+| d=7 perception dimension | Camera viewport |
+| Observer's local frame | Camera transform (position + rotation) |
+| What gets observed | Render target (everything in the camera's frustum) |
+| Auditory perception position | AudioListener (default attached to Main Camera) |
+| The "I am here" anchor | The camera's transform is the player's spatial anchor |
+
+Attaching the `BiPhysicsToggle` MonoBehaviour to the Main Camera is **structurally consistent**, not arbitrary. The toggle controls whether the world the observer perceives runs on Unity PhysX or Bi Physics — that's a decision at the observer's slot, made by the observer (the player via the UI toggle button).
+
+This isn't engineering-necessary (the toggle could attach to any GameObject), but it's **framework-consistent**. The recommended attachment point in biPlay's documentation should be the Main Camera, with a comment explaining the d=7 observer-slot rationale for readers who want to understand the structural mapping.
+
+### The architecture stack — six layers from UI to math
+
+The operator's stack breakdown spelled out:
+
+```
+[Layer 6 — UI Toggle Button]                              user-facing
+       ↓
+[Layer 5 — BiPhysicsToggle MonoBehaviour on Main Camera]  d=7 observer slot
+       ↓  bool useBiPhysics
+[Layer 4 — C# wrapper (BiPlay.BiPhysics.Simulate())]      Unity-style API
+       ↓  P/Invoke / Unity Native Plugin Interface
+[Layer 3 — Native engine-facing functions (C/C++/CUDA)]   thin wrapper
+       ↓
+[Layer 2 — Native math library (compiled bmax + bi3d)]    framework math
+       ↓
+[Layer 1 — Reads/writes Unity Rigidbody states]           physics substrate
+```
+
+Each layer is well-understood Unity engineering. Nothing exotic. The pattern is the standard Unity Native Plugin Interface for any C++/CUDA-accelerated middleware (used by PhysX integrations, FMOD, Wwise, NVIDIA RTX, etc.).
+
+### Layer-by-layer breakdown
+
+**Layer 6 — UI Toggle Button (user-facing)**
+
+A standard Unity UI Toggle component. Studios choose where to place it (settings menu, pause screen, dev console, dedicated demo scene). End users see "Physics Engine: Bi / Unity PhysX" and flip the switch. No technical knowledge required.
+
+**Layer 5 — BiPhysicsToggle MonoBehaviour (on Main Camera, d=7 observer slot)**
+
+The component the user's toggle controls. Exposes a public `bool useBiPhysics`. In `Start()`, sets `Physics.simulationMode` accordingly. In `FixedUpdate()`, calls `BiPhysics.Simulate(Time.fixedDeltaTime)` when toggle is on. Attached to the Main Camera GameObject by recommended convention (framework-consistent with d=7 observer slot); attachable to any GameObject in practice.
+
+**Layer 4 — C# wrapper (`BiPlay.BiPhysics`)**
+
+The Unity-friendly API surface. Provides methods like:
+
+- `BiPhysics.Simulate(deltaTime)` — step the bounded-substrate physics
+- `BiPhysics.SetMaterial(rigidbody, bi3dMaterialName)` — assign a bi3d-chemistry material to an object
+- `BiPhysics.GetForceOn(rigidbody)` — query the bounded-substrate forces
+- `BiPhysics.Raycast(origin, direction, maxDistance)` — bounded-substrate-aware raycast
+- etc.
+
+The wrapper is C# code that calls into the native library via P/Invoke or Unity's Native Plugin Interface. Game developers see only this layer — they don't need to know the math library exists.
+
+**Layer 3 — Native engine-facing functions (C/C++/CUDA)**
+
+A thin C/C++ shim that exposes the math library to Unity's plugin loader. Handles marshaling between C# / Unity types and the native math primitives. Compiled as a `.dll` (Windows), `.so` (Linux), `.dylib` (macOS), `.bundle` (iOS), `.aar` (Android). Unity's plugin system loads it at scene start.
+
+This layer is engineering work but well-trodden: Unity has documented the Native Plugin Interface extensively; pattern is used by every major middleware vendor.
+
+**Layer 2 — Native math library (the framework's compiled math)**
+
+The framework's existing Python math (`bmax_versions/bmax_v1_0_0.py`, `BRT-engine/vr_engine.py`, the bi3d substrate functions, the bounded-substrate primitives) compiled to native code via:
+
+- C++ port of the core functions (bmax kernel, bounded oscillator, bi3d material rendering, vr_engine acoustic functions)
+- CUDA kernels for GPU-accelerated paths where applicable
+- Linked as a single shared library
+- Loaded by Layer 3 at runtime
+
+This is the engineering work that's most operator-bandwidth-dependent. The Python implementations are anchored and tested; porting them to native code is well-understood-but-substantial engineering.
+
+**Layer 1 — Unity Rigidbody / Collider substrate**
+
+Unity's existing physics objects. Bi Physics reads positions / velocities / angular velocities from Rigidbody components, runs the bounded-substrate simulation step, writes back updated values. Colliders (mesh / box / sphere / capsule) provide the geometric contact information; Bi Physics provides the contact-response math.
+
+No modifications to Unity itself; just reading + writing standard Unity physics component state.
+
+### Why this stack is engineering-cheap
+
+Five of the six layers are well-understood Unity patterns:
+
+| Layer | Engineering cost | Reuses |
+|---|---|---|
+| 6 — UI Toggle | Trivial | Unity UI Toggle component |
+| 5 — MonoBehaviour | Trivial | Standard Unity scripting |
+| 4 — C# wrapper | Modest | P/Invoke pattern is well-documented |
+| 3 — Native shim | Modest | Unity Native Plugin Interface is well-documented |
+| 2 — Native math port | **Substantial** | The framework's existing Python math + standard C++/CUDA porting |
+| 1 — Unity Rigidbody | Zero | Unity's existing infrastructure |
+
+**The engineering bottleneck is Layer 2** — porting the framework's Python math library to native C++/CUDA. The other five layers are well-understood Unity engineering that any competent Unity-plugin developer can implement quickly.
+
+The Layer 2 engineering scope is bounded: the framework's math is anchored in specific Python implementations (bmax_versions/, BRT-engine/vr_engine.py, bi3d substrate functions). Each function has a known input/output contract. Each can be ported independently. The total surface is finite (~50-100 functions total across all the framework's physics-relevant primitives).
+
+This is **engineering work, not research work**. The math is already derived; the implementations are already anchored in Python; the porting is translation. Operator-bandwidth-dependent but not derivation-blocked.
+
+### What this means for the MVP
+
+The MVP engineering work clarifies:
+
+1. **Math-library port (Layer 2)** is the substantial engineering effort. Probably 6-12 weeks of focused C++/CUDA work depending on scope.
+2. **Engine integration (Layers 3-5)** is 2-4 weeks of Unity-plugin-developer work.
+3. **UI (Layer 6)** is trivial — 1 day.
+4. **Demo scenes** (brick demo + toggle-pattern in existing Unity demos) is 2-3 weeks of scene authoring.
+
+Total: 12-20 weeks of engineering work, **with Layer 2 being the bottleneck**. The 16-week median estimate from earlier filings holds; the variance per "BRT doesn't work like that" remains. External engineering capacity (contractor team, framework community contributor, partner studio) on Layer 2 would dramatically accelerate the path to MVP.
+
+### The recommended documentation pattern
+
+When the biPlay UPM package + Asset Store listing publish, the recommended attachment-point documentation:
+
+> **Recommended setup**: Add the `BiPhysicsToggle` component to your Main Camera GameObject. The Main Camera represents the player's perception viewport, which corresponds to the framework's d=7 observer slot — the dimension where perception happens. Attaching the toggle here is structurally consistent with the framework's bounded-substrate architecture, though the component works on any GameObject if your project has reasons to attach it elsewhere.
+
+This educates Unity developers about the framework's d=7 observer dimension naturally — through the documentation pattern they follow when installing the plugin. Marketing-as-education at the documentation level, consistent with the wargame demo's marketing register.
+
+### Status — Bi Physics architecture stack
+
+- **Six-layer stack (specified):** UI → MonoBehaviour → C# wrapper → Native shim → Native math library → Unity Rigidbody. Standard Unity Native Plugin Interface pattern throughout.
+- **d=7 observer-slot mapping (anchored):** Main Camera GameObject is the framework-consistent attachment point for the toggle; recommendation surfaces the structural alignment to developers naturally.
+- **Engineering bottleneck (identified):** Layer 2 (Python → native math port) is the substantial work; other five layers are well-understood Unity engineering.
+- **MVP engineering estimate (refined):** 12-20 weeks total, Layer 2-dominant; external engineering capacity on Layer 2 would dramatically accelerate.
+- **Documentation pattern (specified):** the recommended attachment to Main Camera educates developers about d=7 observer slot through their normal plugin-install workflow.
+
+The architecture stack is now specified concretely. The framework's existing math (anchored, tested, Python-implemented) gets ported to native code in Layer 2; everything above it is standard Unity middleware engineering. **The path from framework to shippable Unity plugin is well-defined**: not novel research, just well-understood engineering anchored on existing framework math.
