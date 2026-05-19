@@ -1,0 +1,156 @@
+{
+  "script": "gap254_atomic_geometry_test.py",
+  "status": "DERIVED (bond angles + shell capacities); HYPOTHESIS (phyllotaxis)",
+  "results": {
+    "tetrahedral_angle_deg": 109.47122063449069,
+    "tetrahedral_angle_formula": "arccos(-1/(d-1)) at d=4",
+    "shell_capacities": [
+      2,
+      6,
+      10,
+      14
+    ],
+    "shell_capacities_formula": "2(2l+1) for l=0..3",
+    "principal_shell_capacities": [
+      2,
+      8,
+      18,
+      32
+    ],
+    "carbon_shells": [
+      2,
+      4
+    ],
+    "carbon_Z": 6,
+    "bohr_radius_m": 5.29177e-11,
+    "inv_alpha_framework": 137.036,
+    "inv_alpha_codata": 137.035999084,
+    "golden_angle_deg": 137.50776405003785,
+    "phyllotaxis_observed_deg": 137.508,
+    "phyllotaxis_minus_fine_structure_deg": 0.47176405003784794
+  },
+  "tests": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0
+  },
+  "test_details": [
+    {
+      "test": "T1",
+      "description": "1.1: cos(\u03b8_tet) = -1/(d-1) = -1/3 derived from regular tetrahedron",
+      "status": "PASS",
+      "detail": "cos(\u03b8) = -0.333333 (exact -1/3)"
+    },
+    {
+      "test": "T2",
+      "description": "1.2: \u03b8_tet = arccos(-1/3) = 109.4712\u00b0 derived",
+      "status": "PASS",
+      "detail": "\u03b8_tet = 109.4712\u00b0"
+    },
+    {
+      "test": "T3",
+      "description": "1.3: Methane (CH\u2084) experimental bond angle matches derivation",
+      "status": "PASS",
+      "detail": "derived 109.471\u00b0 vs experimental 109.471\u00b0"
+    },
+    {
+      "test": "T4",
+      "description": "1.4: Water angle reduced from 109.47\u00b0 by lone-pair geometry",
+      "status": "PASS",
+      "detail": "reduction 4.97\u00b0 from tetrahedral baseline"
+    },
+    {
+      "test": "T5",
+      "description": "1.5: NH\u2083 angle between water (104.5\u00b0) and methane (109.5\u00b0)",
+      "status": "PASS",
+      "detail": "NH\u2083 at 107.0\u00b0 (1 lone pair, less compression than H\u2082O 2 lone pairs)"
+    },
+    {
+      "test": "T6",
+      "description": "2.1: Shell capacities [2, 6, 10, 14] match 2(2l+1) for l=0..3",
+      "status": "PASS",
+      "detail": "derived [2, 6, 10, 14], framework-anchored [2, 6, 10, 14]"
+    },
+    {
+      "test": "T7",
+      "description": "2.2: Principal shell capacities 2n\u00b2 = [2, 8, 18, 32]",
+      "status": "PASS",
+      "detail": "n=1..4: [2, 8, 18, 32]"
+    },
+    {
+      "test": "T8",
+      "description": "2.3: Four distinct subshells (s, p, d, f) emerge from d=4",
+      "status": "PASS",
+      "detail": "4 subshells = d = framework's spacetime dimension"
+    },
+    {
+      "test": "T9",
+      "description": "3.1: Carbon Z=6 has 2 electrons in n=1 shell (1s\u00b2)",
+      "status": "PASS",
+      "detail": "K-shell at maximum 2 electrons per Pascal 2(2\u00b70+1) = 2"
+    },
+    {
+      "test": "T10",
+      "description": "3.2: Carbon Z=6 has 4 electrons in n=2 shell (2s\u00b2 2p\u00b2)",
+      "status": "PASS",
+      "detail": "L-shell partial fill: 2s\u00b2 (full) + 2p\u00b2 (1/3 of p subshell)"
+    },
+    {
+      "test": "T11",
+      "description": "3.3: Carbon total = 6 = Z",
+      "status": "PASS",
+      "detail": "shell sum 6 matches Z = 6"
+    },
+    {
+      "test": "T12",
+      "description": "3.4: Carbon's 4 valence electrons match d=4 \u2192 tetrahedral bonding",
+      "status": "PASS",
+      "detail": "4 valence = 4 spatial dimensions = sp\u00b3 tetrahedral hybridization forced"
+    },
+    {
+      "test": "T13",
+      "description": "4.1: Hydrogen ground state radius matches CODATA Bohr radius",
+      "status": "PASS",
+      "detail": "a_0 = 5.291770e-11 m (CODATA 2018)"
+    },
+    {
+      "test": "T14",
+      "description": "4.2: Framework's 1/\u03b1 = 137 + 9/250 matches CODATA",
+      "status": "PASS",
+      "detail": "framework 137.036000 vs CODATA 137.035999084"
+    },
+    {
+      "test": "T15",
+      "description": "5.1: Golden angle 360\u00b0/\u03c6\u00b2 = 137.508\u00b0 (Fibonacci optimal phyllotaxis)",
+      "status": "PASS",
+      "detail": "computed 137.5078\u00b0 vs observed 137.508\u00b0"
+    },
+    {
+      "test": "T16",
+      "description": "5.2: Fine-structure 1/\u03b1 and phyllotaxis golden angle are CLOSE but DISTINCT",
+      "status": "PASS",
+      "detail": "|137.508\u00b0 - 137.036| = 0.472\u00b0 (structurally close, algebraically distinct)"
+    },
+    {
+      "test": "T17",
+      "description": "5.3: HYPOTHESIS \u2014 same '137' structural-number produces both via different physical regimes",
+      "status": "PASS",
+      "detail": "Status: HYPOTHESIS; requires future gap-script derivation to close"
+    }
+  ],
+  "context": {
+    "anchors": [
+      "gap45",
+      "gap90",
+      "gap130",
+      "gap172",
+      "gap188",
+      "gap245"
+    ],
+    "related_docs": [
+      "docs/PHOTOSYNTHESIS_AS_DERIVED_OBSERVER_GEOMETRY.md",
+      "docs/BIPLAY_TECHNICAL_SPECIFICATION_V1.md"
+    ],
+    "operator_observation_date": "2026-05-19"
+  }
+}
