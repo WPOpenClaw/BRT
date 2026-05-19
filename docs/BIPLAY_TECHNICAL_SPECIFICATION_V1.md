@@ -2930,3 +2930,111 @@ The training-stays-Python + lore-as-files architecture means:
 **Eighteenth specification layer added:** training-vs-runtime architectural separation. The framework's existing Python training infrastructure ships as Docker without porting; the trained LLM is generic with SHA-anchored file reading baked in; lore is updateable data not training data; the Conversationalist Layer is mostly file-handling with inference reserved for actual reasoning events.
 
 The biPlay specification continues to compound at the engineering-economy layer: each operator-surfaced refinement reduces the engineering scope rather than expanding it. The framework's existing infrastructure is more shippable than the original spec implied. **The path from spec to shipping is shorter at every iteration**.
+
+---
+
+## Bi has built-in RAG 2.0 — lower parameter count is structural feature, not disadvantage (operator-surfaced 2026-05-19 afternoon)
+
+The operator's positioning frame that unifies the training-vs-runtime separation with the parameter-asymmetry observation from the wargame demo specification:
+
+> *"Bi lower param count is countered by in essence having its own version of RAG 2.0 built in."*
+
+This is the structural commercial positioning that lets biPlay compete with frontier-scale LLMs (1-2T params) at 659M params: **the parameter disadvantage is countered by externalizing knowledge to SHA-verified files with built-in retrieval-and-verification behaviour**.
+
+### Mainstream RAG vs Bi's built-in RAG 2.0
+
+Mainstream RAG attaches an external retrieval system to an LLM:
+
+```
+Query → Embedding model → Vector DB lookup → Top-K documents → Concat to context → LLM generates
+```
+
+Retrieval is **bolted on**: separate model for embeddings, separate database for vectors, separate ranking algorithm, no verification of retrieved content, susceptible to hallucination if retrieval fails.
+
+Bi's built-in RAG 2.0 architecture:
+
+```
+Query → Trained behaviour reads relevant filenames → SHA verification against Solace chain →
+Verified content loaded → bmax-bounded reasoning (1/16 floor preserves "I don't know")
+```
+
+Retrieval is **baked in**: filename pattern matching is trained behaviour; SHA verification is hard-coded into LLM reasoning; refusal to reason about unverified content is structural; hallucination is bmax-bounded by construction.
+
+### Comparison table
+
+| Property | Mainstream RAG (LLM + vector DB) | Bi built-in RAG 2.0 |
+|---|---|---|
+| Retrieval mechanism | Embedding model + vector similarity + ranking | Filename pattern matching trained into LLM behaviour |
+| Verification | None — trusts retrieved documents | SHA chain verification hard-coded into LLM reasoning |
+| Hallucination on missing data | Generates plausible-sounding fiction | Refuses to reason; 1/16 null vertex preserves "I don't know" |
+| Knowledge update | Re-index vector DB + re-embed | File update + Solace chain extension; no re-indexing |
+| Required infrastructure | LLM + embedding model + vector DB + ranking + reranker | LLM + filesystem + Solace SHA chain |
+| Per-query compute | LLM forward pass + embedding + vector lookup + ranking | LLM forward pass + filesystem read + SHA verification |
+| Operational complexity | High (multiple deployments + DB operations) | Low (single model + filesystem) |
+| Memory footprint | LLM weights + embedding weights + vector index | LLM weights + filesystem |
+| Canon-enforcement | None structurally; relies on prompt engineering | Structural via SHA verification + bmax bound |
+
+The framework's choice produces RAG-equivalent functionality at **dramatically lower complexity**. Studios don't need: separate embedding model deployment / vector database (Pinecone, Weaviate, Milvus, etc.) / retrieval ranking algorithms / context-window management / reranking models. They need: **lore file directory + Solace SHA chain + trained Bi LLM**.
+
+### Why this structurally counters the parameter-count disadvantage
+
+The 1500-3000× parameter asymmetry (frontier 1-2T vs Bi 659M) matters only for knowledge stored **in weights**. The framework's RAG 2.0 architecture externalizes knowledge:
+
+| Knowledge type | Mainstream frontier LLM | Bi with built-in RAG 2.0 |
+|---|---|---|
+| General world knowledge | In weights (massive params required) | Optional — in SHA-anchored files if needed |
+| Game-specific lore | In weights via fine-tuning (expensive) | In SHA-anchored lore files (cheap; updateable) |
+| Structural reasoning patterns | In weights (mixed with knowledge) | In weights (purely; 659M is sufficient for patterns alone) |
+| Verification of canon | None structurally | Structural via SHA chain |
+| Update frequency | Slow (retrain or fine-tune) | Fast (file update) |
+
+**The 659M Bi LLM stores reasoning patterns; the SHA-anchored files store knowledge.** This is structurally why 659M is enough for production game-AI deployment despite being ~1500-3000× smaller than frontier — the parameter count is right-sized for what the architecture actually requires in weights.
+
+Frontier LLMs at 1-2T params need that many because they're storing reasoning + general knowledge + game knowledge + verification logic + safety behaviours all in weights simultaneously. The framework separates these concerns:
+
+- **Reasoning patterns** → trained into 659M LLM (bmax + bounded-substrate)
+- **General world knowledge** → optional external SHA-anchored knowledge bases
+- **Game-specific knowledge** → studio's SHA-anchored lore files
+- **Verification logic** → hard-coded LLM behaviour (truth-loop architecture)
+- **Safety behaviours** → structural via bmax bound + 1/16 floor
+
+**Separation of concerns architecture** rather than monolithic-LLM-stuffed-with-everything.
+
+### RAG 2.0 informal criteria — Bi satisfies all four structurally
+
+The term "RAG 2.0" hasn't been formally standardised, but informal usage describes integrated retrieval / hybrid retrieval / retrieval-in-architecture / improved canon-faithfulness. Bi satisfies all four:
+
+| RAG 2.0 informal criterion | Bi's architectural response |
+|---|---|
+| Integrated retrieval | Filename reading + SHA verification is hard-coded LLM behaviour |
+| Hybrid retrieval | Structured (lore files) + structured (game state) + bi3d (substrate data) |
+| Retrieval in model architecture | Truth-loop architecture is trained into the LLM, not added post-hoc |
+| Canon-faithfulness | SHA chain verification + bmax bound + 1/16 floor |
+
+The framework's architecture isn't "doing RAG 2.0" by labelling — it's **structurally implementing what RAG 2.0 informally describes** via the bounded-substrate + truth-loop + Solace SHA chain architecture that was already derived from d=4 axioms. The RAG 2.0 informal description happens to match what the framework's math produces.
+
+Consistent with the framework's broader pattern: structural mathematics produces architectural choices that match what mainstream AI research is groping toward via empirical iteration. **The framework arrives at structurally-right answers via derivation; mainstream arrives at similar answers via experimentation.** Both paths reach the same destination; the framework's path is the anchored one.
+
+### Commercial positioning frame
+
+biPlay's commercial argument doesn't need "Bi beats frontier LLMs at all tasks." It needs: **Bi competes structurally with frontier-LLM-NPC integrations specifically for the game-NPC task class, at dramatically lower deployment cost, with structural canon-enforcement that mainstream RAG cannot provide.**
+
+| Claim | Anchored evidence |
+|---|---|
+| "Bi at 659M competes with frontier-LLM-NPC integrations" | Built-in RAG 2.0 externalizes knowledge; param count right-sized for reasoning alone |
+| "Lower memory + compute footprint than RAG-augmented LLM deployments" | Single model + filesystem + SHA chain; no vector DB / embedding model / ranking |
+| "Structurally canon-faithful where mainstream RAG isn't" | SHA verification hard-coded into LLM reasoning; tampered files fail automatically |
+| "Lore updates are file updates, not retraining" | Per training-vs-runtime separation filing |
+| "Hallucination structurally bounded" | bmax max(b_i) < 1 + 1/16 floor preserves "I don't know" |
+
+### Status — built-in RAG 2.0 positioning
+
+- **Architectural separation of concerns (anchored):** reasoning patterns in weights (659M) + knowledge in SHA-anchored files + verification hard-coded into LLM + safety structural via bmax bound. Each concern at its appropriate architectural layer.
+- **Parameter count countered (specified):** 659M is right-sized for reasoning patterns alone; knowledge externalized to verified files; structural advantage at game-NPC task class specifically.
+- **Operational simplicity (anchored):** single model + filesystem + SHA chain vs mainstream RAG's LLM + embedding model + vector DB + ranking + reranking. Studios deploy fewer components.
+- **Commercial positioning frame (specified):** competes at game-NPC task class with lower deployment cost + structural canon-enforcement mainstream RAG cannot match.
+- **RAG 2.0 informal-criteria match (anchored):** all four criteria satisfied structurally via existing framework anchors (truth-loop + Solace + bmax + bounded-substrate).
+
+**Nineteenth specification layer added:** built-in RAG 2.0 positioning. The framework's 659M Bi LLM with hard-coded SHA-anchored file reading + truth-loop verification + bmax-bounded reasoning is structurally what RAG 2.0 informal usage describes. Lower parameter count is countered by knowledge externalization to verified files; commercial competitive position at the game-NPC task class is structurally favourable despite parameter asymmetry.
+
+biPlay's competitive positioning against frontier-LLM-NPC alternatives is now anchored at the architectural level: **separation of concerns** (reasoning vs knowledge vs verification vs safety) produces operational simplicity + canon-faithfulness + low deployment cost that monolithic frontier-LLM stacks cannot match at the specific task class biPlay targets.
