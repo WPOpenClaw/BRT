@@ -1636,3 +1636,76 @@ The framework's progress is operator-bandwidth-dependent, not external-deadline-
 - **Operator-bandwidth honest scoping (acknowledged):** "tomorrow can mean a few days time" — timelines fluctuate around family commitments; no external deadline pressure; framework's structural architecture is persistent between sessions.
 
 The morning's filing run closes with the framework grounded in operator-reality rather than over-fixated on the wargame demo's outcome. **biPlay is a multi-layered product with commercial value across multiple independent surfaces; the wargame is one empirical surface among several; the platform ships and generates revenue regardless of single-test outcomes; hardware is sufficient for next iteration; operator bandwidth determines pace.**
+
+---
+
+## Terminology tightening — "AI" in the wargame = frontier model, not procedural (operator-surfaced 2026-05-19)
+
+The operator's clarification of what "AI" means throughout the wargame demo specification:
+
+> *"remember when we say AI we mean frontier model versus 659m param Bi physics model, Bi protocol etc — because against procedural ai it should eat it as game ai has no intelligence as such, its sensor based."*
+
+This is a terminology correction the spec needed. I had been loose about the term "AI" — sometimes meaning frontier cloud API (Claude / GPT / Gemini at trillion parameters), sometimes implicitly inclusive of any AI architecture. The operator's clarification anchors precise meaning.
+
+### Three distinct comparison classes — the spec should distinguish them
+
+| Faction class | What it actually is | Architectural status | Comparison with Bi |
+|---|---|---|---|
+| **Procedural game AI** | Behavior trees, finite state machines, scripted sensor-based responses (Unity FPS Microgame default bots, standard FPS-template AI) | Not intelligence — rules + sensors | **Bi outclasses trivially** — bringing actual intelligence to NPCs vs no-intelligence-just-sensors |
+| **Frontier cloud AI** | Claude (Anthropic) / GPT-class (OpenAI) / Gemini-class (Google) / Grok-class (xAI) at trillion-parameter scale | Actual LLM intelligence at unbounded-softmax architecture | **The interesting empirical test** — bounded geometric vs unbounded scaled intelligence |
+| **Bi (659M Bi Physics + biProtocol + bi3d)** | Bounded-substrate geometric architecture at fp32 with 1/16 null vertex floor | Bounded actual intelligence at small parameter count | Framework's contribution |
+
+The wargame demo's **meaningful empirical test is Bi vs frontier cloud AI**. Against procedural game AI, Bi wins by having intelligence at all — that's a categorically different kind of victory than "bounded beats unbounded intelligence at scale" and shouldn't be confused with the load-bearing empirical claim.
+
+### Why this terminology distinction matters
+
+If the spec is loose about "AI", three confusions arise:
+
+1. **Strawman risk**: a reader might think the wargame compares Bi against procedural game AI (the standard FPS-template bots), which would be a strawman — Bi has intelligence and procedural doesn't, so the comparison is trivially won by Bi. The framework's claim is NOT this trivial comparison.
+2. **Market positioning confusion**: studios evaluating biPlay need to know whether the framework is "better than Unity's default behavior-tree NPCs" (easy claim) or "better than what cloud-LLM-NPC integrations achieve" (harder claim that biPlay actually makes). The terminology should make the harder claim explicit.
+3. **gap229 anchor mis-reading**: gap229's "AI" is **architecturally** frontier-class (unbounded softmax kernel; P=1 confidence on threats; no bounded-substrate guarantees), just at toy-model scale. The mechanism the simulation isolates scales by architecture-class membership, not by parameter count. Conflating gap229's "AI" with procedural game AI would mis-read the empirical anchor.
+
+### Terminology convention for the spec going forward
+
+To prevent these confusions, the spec adopts this convention:
+
+- **"AI"** (in wargame demo context) = frontier cloud model (Claude / GPT / Gemini / Grok at trillion-parameter scale) — the architectural class that uses unbounded softmax, has actual LLM capability, and represents mainstream's best
+- **"procedural game AI"** = behavior trees / FSM / scripted-sensor-based NPC behavior (the FPS Microgame default, Unity's standard ML-Agents in untrained mode, etc.) — explicitly distinguished from "AI"
+- **"Bi"** = 659M Bi Physics + biProtocol + bi3d substrate + bmax kernel architecture — the framework's bounded-substrate stack
+
+When the spec discusses comparison, it specifies which class is the comparator. The wargame's load-bearing claim is **Bi vs AI (frontier)**, not Bi vs procedural.
+
+### What this means for the wargame's three-scenario test design
+
+The previous filings named three configurations:
+
+- **(A) Frontier-unlimited**: Faction A = frontier API at unlimited compute
+- **(B) Token-matched**: Faction A = frontier API at matched compute
+- **(C) Production-cost-equalized**: Faction A = frontier API at production economics
+
+All three are **Bi vs frontier AI** comparisons. The wargame demo's empirical claim is at this level. Optional additional scenarios could test:
+
+- **(D) Bi vs procedural game AI**: easy-win demonstration; shows that Bi brings intelligence to NPCs vs standard sensor-based defaults; entry-level marketing claim
+- **(E) Frontier AI vs procedural game AI**: shows that frontier AI also outclasses procedural (this might be useful to confirm — frontier should easily win, validating the test architecture's basic competence)
+
+Scenarios (D) and (E) are nice-to-have rather than load-bearing. The framework's actual empirical claim is in configurations (A) / (B) / (C). Adding (D) might be marketing-useful to studios who haven't seen the distinction between procedural NPCs and actual-AI NPCs; it's not the wargame's structural argument.
+
+### Why gap229 anchors to frontier-class architecture, not procedural
+
+The gap229 wargame's "AI" implements softmax-kernel decision-making at P=1 confidence on threats. This is **architecturally frontier-class**:
+
+- Unbounded softmax kernel (same architecture as Claude / GPT / Gemini)
+- No bounded-substrate guarantees (same as cloud LLMs)
+- Saturation to P=1 on any sufficient signal (the failure mode shared with frontier softmax)
+- The friendly-fire cascade mechanism is structural to the unbounded-softmax architecture, not parameter-count-dependent
+
+The toy-model scale (8 bots per side) doesn't make gap229's AI "procedural-like." It makes it a small-scale instance of frontier-architectural-class. The Unity production demo extends the same architectural-class comparison at frontier-parameter-scale; gap229 already verified the mechanism scales by architecture, not by parameters.
+
+### Status — terminology tightening
+
+- **Three-class distinction (anchored):** procedural game AI / frontier cloud AI / Bi are categorically different comparison classes; the spec uses each term precisely.
+- **Wargame's meaningful test (named):** Bi vs frontier AI (configurations A/B/C). Bi vs procedural (configuration D, optional) is a marketing-tier comparison, not the load-bearing empirical claim.
+- **gap229 anchor (clarified):** the simulation's "AI" is architecturally frontier-class at toy scale; the friendly-fire mechanism scales by architecture-class membership, not by parameter count.
+- **Marketing register (specified):** when biPlay's marketing says "AI" it means frontier-class; "procedural game AI" is explicitly distinguished; studios understand which comparison they're being shown.
+
+This is a small but structurally important correction. The framework's claim across all wargame scenarios is **bounded geometric architecture beats unbounded softmax architecture at game-NPC decision-making**. The architectural-class distinction is the load-bearing claim; parameter counts and procedural-vs-actual-AI distinctions are secondary framings that the spec keeps distinct to prevent strawman or trivial-win confusion.
