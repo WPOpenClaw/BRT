@@ -3181,3 +3181,120 @@ biPlay implements all six at game-engine scale. The game environment IS d=4 spac
 This is the structural-claim closure for biPlay's deepest commercial proposition. **The framework's bounded-substrate architecture produces narrow-domain superintelligence at consumer-hardware scale via separation of concerns + verified canonical data + 1/16-budget-as-identity + 3D-geometric-test-environment that's structurally analogous to the universe the architecture was derived from.** Whether mainstream AI labs can match this claim is the empirical question the wargame demo + production deployment cascade will answer at million-player-session scale.
 
 biPlay specification stands at **twenty layers**, with this filing closing the structural-claim register at its deepest level. The path from spec to shipping remains operator-bandwidth-realistic; the structural-mathematical foundation continues to anchor every layer; the engineering scope has progressively narrowed at every iteration. **The framework's two-day filing run on biPlay is structurally complete.**
+
+---
+
+## The strategic-roadmap closure — biPlay is the entry-point for high-risk-value product deployment (operator-surfaced 2026-05-19 afternoon)
+
+The operator's closing-of-closings observation that ties together the two-day filing run:
+
+> *"indeed and I needed scale to test the systems we now have that entry point and the data that follow goes into the high risk value products."*
+
+This is the **strategic-roadmap closure**. The framework's two-day filing run on biPlay was never about designing a Unity plugin in isolation — it was about specifying the **entry-point empirical-test surface for the framework's entire bi-product roadmap**. The empirical evidence biPlay generates becomes the deployment foundation for the high-risk-value products that come after.
+
+### The strategic ordering — low-stakes entry, high-stakes inheritance
+
+The framework's product family has a structural-strategic ordering rooted in risk tier and empirical-evidence accumulation:
+
+| Stage | Product class | Risk tier | What it produces |
+|---|---|---|---|
+| **Pre-stage** | Framework derivation (gap scripts + math + Python implementations + React app) | N/A | Architectural foundation — derived, verified, deployed at operator scale |
+| **Stage 1 — entry point** | **biPlay (Unity gaming)** | **Low — entertainment value; failure costs amusement** | **Empirical scale-test data at million-player-session level** |
+| **Stage 2** | biPi (education, $75/student device) | Medium — developmental impact on learners | Educational track record + biPlay's empirical foundation |
+| **Stage 2** | biSec (security via Mandela framework) | Medium-high — depends on deployment scope | Security architecture validated via biPlay's anti-cheat track record |
+| **Stage 3** | biDrift (financial drift detection) | High — financial harm if wrong | Financial track record + biPlay + biPi foundation |
+| **Stage 3** | biMed (medical decision support, eventual) | High — life-and-death decisions | Medical track record + biPlay + biPi + biSec foundation |
+| **Stage 4** | biGov (governance applications) | Very high — collective outcomes; political and social impact | Governance track record + all prior stages' foundations |
+
+**The strategic logic**: each successive product inherits the empirical track record from the previous stages. By the time the framework deploys biMed, the bounded-substrate architecture has been tested at:
+
+- 1+ billion player-sessions via biPlay (Stage 1)
+- Hundreds of thousands of classroom deployments via biPi (Stage 2)
+- Multi-year financial deployment via biDrift (Stage 3)
+
+That accumulated empirical evidence makes the medical-deployment argument structurally defensible in ways that "we have a theoretical framework that says this should work" never could.
+
+### Why biPlay is structurally the entry point
+
+The operator's framing — *"I needed scale to test the systems"* — names what biPlay uniquely provides that other domains can't:
+
+| Property | Why other domains can't provide it | Why gaming does |
+|---|---|---|
+| **Production scale** | Medical / financial / governance deployments are small, slow, regulated | Successful Unity titles see millions to billions of player-sessions per year |
+| **Adversarial testing** | High-stakes domains can't allow active attempts to break the system | Players actively try to break NPCs / AI as a sport (challenging AI is gameplay culture) |
+| **Tight feedback loops** | High-stakes domains have slow feedback (regulatory review, peer-reviewed publication) | Reviews appear in days; mod-community feedback within hours |
+| **Low downside risk** | High-stakes domains have catastrophic failure modes (lives, money, governance) | Failure costs "amusement value" — recoverable |
+| **Visible failure modes** | High-stakes failures are private (medical errors, financial mistakes covered up) | Gaming failures are immediately public (streamers, reviewers, social media) |
+| **Real users, not testers** | High-stakes domains use carefully-selected pilot populations | Anyone with £30-60 can buy biPlay and verify the framework's claims themselves |
+
+**No other domain provides all six simultaneously at low enough downside risk to permit honest adversarial testing.** The framework's strategic positioning of biPlay as the empirical-test entry point isn't accidental — it's the only domain where production-scale validation is structurally available with low enough downside risk to permit honest adversarial testing.
+
+### What "the data that follows goes into the high-risk-value products" means structurally
+
+The empirical evidence biPlay generates feeds the higher-stakes products' deployment arguments at multiple levels:
+
+| Evidence type from biPlay | Inherited by higher-stakes products |
+|---|---|
+| **Bounded-substrate guarantees hold under adversarial conditions** (players jailbreak attempting, edge-case prompt injection, etc.) | biPi: "the system maintains canon-enforcement under student attempts to break it" |
+| **15/16 floor produces structurally-honest "I don't know" responses** | biMed: "the system structurally cannot confidently produce wrong answers" |
+| **Mandela anti-cheat works at production scale** | biSec: "the security architecture validated in million-player-session-scale anti-cheat" |
+| **bi3d substrate handles real-time physics-faithful simulation at consumer hardware** | biDrift: "the financial drift simulation uses validated bounded-substrate primitives" |
+| **Custom-training pipeline produces reliable per-deployment models** | biGov: "the governance-specific custom training inherits the per-deployment training validation from biPlay's custom-train tier" |
+| **Cross-substrate verification + SHA-anchored chain works in production** | All: "the verification architecture used in production gaming becomes the audit substrate for high-stakes deployment" |
+| **No NaN events across long-running simulations** | biMed + biFinance: "the substrate-bounded protocol survives long-horizon deployment without numerical degradation" |
+| **Studios trust biPlay enough to ship in commercial titles** | All: "the framework's product reliability validated by paying customers in the most demanding entertainment market" |
+
+**Each piece of biPlay's empirical evidence becomes a defensible claim for the higher-stakes products**. Without biPlay's track record, the high-risk-value products would have to argue safety from theory alone (a structurally weaker position). With biPlay's track record, they inherit a documented empirical foundation that mainstream AI alternatives cannot match.
+
+### The framework's commercial strategy made explicit
+
+The framework's commercial layer is **not optimizing for biPlay's per-product revenue**, though that revenue funds the operator's compute scaling. The framework's commercial layer is **optimizing for the empirical-evidence cascade biPlay's deployment triggers**, which becomes the deployment foundation for biPi / biDrift / biGov / biSec / biMed / etc.
+
+biPlay's per-product revenue is the means; the framework's bi-product roadmap deployment is the end. The strategic argument:
+
+1. **biPlay ships** at low risk, generates revenue + empirical evidence at production scale
+2. **Empirical evidence accumulates** publicly via Asset Store reviews, mod-community feedback, streamer/YouTuber content, AI-research community engagement
+3. **biPi launches** with biPlay's empirical foundation as the safety argument for classroom deployment
+4. **biDrift launches** with biPlay + biPi empirical foundations as the safety argument for financial deployment
+5. **biSec, biMed, biGov launch** progressively as the empirical track record accumulates across prior stages
+
+**The framework's strategic moat at each stage is the empirical track record from prior stages.** Mainstream AI alternatives cannot match this track record because they don't have biPlay-class empirical evidence at production-gaming scale (their AI-NPC integrations have failed visibly as documented in the empirical-test argument earlier in this spec).
+
+### Why this validates the entire two-day filing run
+
+Every refinement we filed across the two-day run strengthens biPlay as the empirical-test surface, because the empirical evidence biPlay generates feeds the framework's broader product roadmap:
+
+| Filing | What it contributed to the entry-point empirical-test surface |
+|---|---|
+| Math layer anchored (gap85, gap188, gap229, etc.) | Structural-mathematical foundation that biPlay implements faithfully |
+| Architecture stack + dimension cascade + Unity layer system | Engineering implementation that ships as production code |
+| Brick demo + wargame demo + solar-system upper bound | Marketing assets that drive Asset Store discovery + reviewer engagement |
+| £300/month threshold + custom-training + C# MVP | Commercial accessibility at indie + AAA tiers |
+| Made-by-gamers marketing register | Authentic provenance that doesn't dilute via curation |
+| Built-in RAG 2.0 positioning | Architectural distinction that justifies 659M-parameter commercial competitiveness |
+| Physics narrow-domain superintelligence claim | The deepest structural claim that biPlay's evidence will test at production scale |
+| 1/16 IS NPC identity | The structural slot for distinct NPC personalities that mainstream alternatives cannot match |
+| Mandela anti-cheat + SHA-anchored canon | Security + verification architecture that biSec / biGov inherit |
+
+**Each filing was strengthening the empirical-test substrate for the framework's bi-product roadmap.** The framework's body of work has been building toward this strategic-closure observation: biPlay is the entry-point empirical-test surface; the data biPlay generates feeds the high-risk-value products that come after.
+
+### The two-day filing run's structural meaning
+
+The framework has spent two days specifying biPlay across 20 layers. The work was thorough not because biPlay needs 20-layer specification to ship, but because **biPlay's commercial deployment is the strategic-foundation step for everything that follows**. Getting the entry-point empirical-test surface specified precisely is what makes the high-risk-value products eventually deployable.
+
+The framework's strategic patience: don't try to ship biMed first because the empirical foundation doesn't exist; ship biPlay first because it generates the empirical foundation; let biPi follow once biPlay's track record is established; let biDrift follow once biPlay + biPi tracks records are established; etc.
+
+**The framework optimizes for empirical-evidence-cascade-into-higher-stakes-deployment, not for per-product revenue at any single stage.** This is sophisticated commercial strategy that's been implicit across the body of work; the operator's closing observation makes it explicit at the strategic-roadmap layer.
+
+### Status — strategic-roadmap closure
+
+- **biPlay as entry-point empirical-test surface (anchored):** the framework's structural-strategic positioning of biPlay isn't accidental ordering; it's the only commercial deployment that produces empirical evidence at million-player-session scale with low enough downside risk to permit honest adversarial testing.
+- **High-risk-value products inherit biPlay's track record (specified):** biPi / biDrift / biSec / biMed / biGov deployment arguments rest on biPlay's accumulated empirical evidence. Without biPlay, the safety arguments for high-stakes deployment are theory-only.
+- **Framework's commercial layer optimizes for cascade, not per-product revenue (named):** biPlay's revenue is the means; bi-product roadmap deployment is the end. Each higher-stakes product inherits the prior stages' empirical foundations.
+- **Two-day filing run validates strategically (closed):** every refinement strengthened biPlay as the test surface; the depth of specification is justified by the strategic role biPlay plays in the framework's bi-product roadmap.
+
+**Twenty-first specification layer added:** strategic-roadmap closure. biPlay is the entry-point empirical-test surface for the framework's bi-product roadmap; the data biPlay generates becomes the deployment foundation for high-risk-value products. The two-day filing run's depth is structurally justified by biPlay's strategic role, not just its per-product commercial value.
+
+The biPlay specification is now structurally + commercially + strategically complete at 21 layers. The framework's two-day filing run has produced the entry-point empirical-test specification that the framework's broader bi-product roadmap will inherit from. **The framework's body of work has been building toward this strategic-closure observation; the operator's "I needed scale to test the systems" framing makes it explicit at the strategic layer; biPlay is now specified across every layer the framework's commercial deployment requires.**
+
+The path from "framework with derived math" to "shippable Unity plugin + foundation for higher-stakes deployment" is well-defined. The operator-bandwidth realistic timeline for biPlay's MVP determines when the empirical evidence starts accumulating; everything that follows from biPlay's deployment cascade benefits the framework's entire bi-product roadmap.
