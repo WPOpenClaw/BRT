@@ -2219,3 +2219,158 @@ The framework's structural argument now has its game-engine implementation speci
 - **Dimension cascade mapping** (this section; biPlay IS the framework's dimensional architecture in Unity)
 
 Twelve specification layers, all anchored to existing framework work, all consistent with the framework's structural mathematics, all engineering-feasible on operator-bandwidth with one substantial Layer 2 native-port bottleneck. The biPlay product specification is structurally complete.
+
+---
+
+## Unity's layer system maps onto the dimension cascade trivially (operator-surfaced 2026-05-19, afternoon)
+
+The operator's engineering-economy closing observation:
+
+> *"Unity has layers already built in so mapping the dimensions into the engine mod is trivial."*
+
+Yes — and this is another instance of Unity's existing infrastructure already providing the substrate the framework needs. The framework's dimension cascade maps onto Unity's 32-layer system directly; configuration is GUI work + inspector assignment, not new engineering.
+
+### Unity's existing layer infrastructure
+
+Unity ships with a complete layer system that handles exactly what the dimension cascade requires:
+
+| Unity feature | What it does |
+|---|---|
+| **32 layers** (0-31) | Built-in slots for categorizing GameObjects; first 8 reserved by Unity (Default / TransparentFX / Ignore Raycast / Water / UI / etc.), 24 free for project use |
+| **Layer-to-Layer Collision Matrix** | Project Settings → Physics: GUI checkbox grid controlling which layers physically interact with which other layers |
+| **Camera Culling Mask** | Per-camera bitmask controlling which layers the camera renders |
+| **Audio Listener / Source layer filtering** | Audio sources respect layer-based attenuation |
+| **Raycast LayerMask** | C# `Physics.Raycast(origin, direction, distance, layerMask)` — raycasts only hit specified layers |
+| **GameObject.layer** | Inspector-assignable integer; drag-and-drop GameObject into any layer |
+| **LayerMask struct** | C# helper for combining layers; bitwise operations on layer sets |
+
+**The framework needs nothing more than this** to map the dimension cascade into the engine. Unity has already built the layer-management substrate; biPlay just defines the layer names and configures the interaction matrix.
+
+### Mapping framework dimensions to Unity layers
+
+biPlay's recommended layer configuration:
+
+| Framework dimension | Recommended Unity layer | Layer index (suggested) | What goes there |
+|---|---|---|---|
+| **d=2 (carrier substrate)** | "BiCarrier" | Layer 8 | bi3d substrate primitives, base material instances, photonic-layer objects |
+| **d=4 (environment)** | "BiEnvironment" | Layer 9 | Game-world objects (terrain, walls, props, vehicles, characters' physical bodies) |
+| **d=7 (observer)** | "BiObserver" | Layer 10 | Main Camera, AudioListener, player perception components, player-controlled rigidbodies |
+| **d=10 (action arena)** | "BiAction" | Layer 11 | Network-synchronized components, transient action objects (projectiles, effects), packet-relevant transforms |
+| **d=11 (authority)** | "BiAuthority" | Layer 12 | Bi LLM components, Mandela network verification, Conversationalist, NPC decision-makers, lore database access |
+
+Five framework dimensions → five Unity layers. **24 layers remain available** for studios to assign to their own gameplay concepts (enemies, friends, interactables, triggers, etc.). The dimension-cascade mapping uses 5/24 of the available layer budget — comfortable headroom.
+
+### Configuring the layer-to-layer interaction matrix
+
+Unity's Physics Settings GUI lets each layer's interaction with every other layer be enabled or disabled via checkbox. biPlay's recommended configuration:
+
+| Layer pair | Interaction enabled? | Why |
+|---|---|---|
+| BiCarrier ↔ BiCarrier | Yes | Substrate primitives interact at the carrier level (bi3d material rendering pipeline) |
+| BiCarrier ↔ BiEnvironment | Yes | Substrate provides the physical basis for environmental objects |
+| BiEnvironment ↔ BiEnvironment | Yes | Standard environmental physics (objects collide with each other) |
+| BiEnvironment ↔ BiObserver | Yes | Player physically interacts with the world |
+| BiObserver ↔ BiObserver | No | Players don't collide with their own observer slot (camera passes through their own body for first-person POV) |
+| BiAction ↔ BiEnvironment | Yes | Projectiles + effects hit the world |
+| BiAction ↔ BiObserver | Yes | Projectiles can hit the player |
+| BiAction ↔ BiAction | Selectable | Studios choose if projectiles collide with each other (typically no, for performance) |
+| BiAuthority ↔ * | No | Authority/reasoning layer is non-physical; doesn't collide with anything; Bi LLM + Mandela components are conceptual not physical |
+
+### Camera culling masks per dimension
+
+The Main Camera (at d=7 observer slot) renders specific layers:
+
+| Layer | Render in Main Camera? | Why |
+|---|---|---|
+| BiCarrier | Optional (debug view) | Substrate is invisible by default; visible when developer wants to see the bi3d chemistry rendering |
+| BiEnvironment | YES | The visible world |
+| BiObserver | NO (self-culling) | Player's own first-person body parts (typically a separate "FirstPerson" camera layer); ragdoll body renders only after death |
+| BiAction | YES | Projectiles + effects must be visible |
+| BiAuthority | NO | Conceptual layer; doesn't render at all (Bi LLM components are invisible by design) |
+| Studio-defined layers | Per studio choice | Studios manage their own gameplay-specific layer rendering |
+
+### Raycast LayerMask patterns for NPC perception
+
+NPCs (using the Bi Intelligence math API) perform perception via raycasts. The layer system handles which objects are "visible" to NPC sight:
+
+```csharp
+// NPC sight raycast: only see Environment + Observer (other players/NPCs) + Action (projectiles)
+// Don't see Carrier (substrate) or Authority (conceptual)
+LayerMask npcSightMask =
+    (1 << LayerMask.NameToLayer("BiEnvironment")) |
+    (1 << LayerMask.NameToLayer("BiObserver")) |
+    (1 << LayerMask.NameToLayer("BiAction"));
+
+if (Physics.Raycast(npcEye.position, sightDirection, out hit, sightRange, npcSightMask)) {
+    // Bi Intelligence math API processes what was seen
+    var distance = BiLLM.HowFar(npcEye.position, hit.point);
+    var target = hit.collider.gameObject;
+    // ...
+}
+```
+
+**Standard Unity LayerMask pattern**. Game developers familiar with Unity recognize this immediately. No biPlay-specific API for the sensing infrastructure — it's the same `Physics.Raycast(..., layerMask)` pattern they've been using since Unity 3.
+
+### Engineering cost — trivial
+
+The dimension-as-layer setup has near-zero engineering cost:
+
+| Setup task | Cost | What it requires |
+|---|---|---|
+| Define five layer names in Project Settings | 5 minutes | GUI edit |
+| Configure layer-to-layer interaction matrix | 10 minutes | GUI checkbox grid |
+| Set Main Camera culling mask | 1 minute | Inspector edit |
+| Add LayerMask helper to BiPlay C# API | 1 hour | Helper class that exposes the layer constants and common mask combinations to studios |
+| Document the dimension-as-layer convention | 2 hours | README + example scene |
+| Auto-configure on biPlay import | 1 day | Editor script that sets up layers when biPlay UPM package is added to a project |
+| **Total** | **~1.5 days of work** | Standard Unity package conventions |
+
+This is **engineering-trivial** compared to Layer 2 (the native math-library port). Studios get the layer infrastructure auto-configured when they import the biPlay UPM package; they don't have to manually set up anything; the layers work the way Unity-developers expect.
+
+### Auto-configuration on package import
+
+The biPlay UPM package should include an Editor script that auto-configures the layer system when imported:
+
+```csharp
+// Editor-time auto-configuration; runs once on package import
+[InitializeOnLoad]
+public static class BiPlayLayerSetup {
+    static BiPlayLayerSetup() {
+        EnsureLayer(8, "BiCarrier");
+        EnsureLayer(9, "BiEnvironment");
+        EnsureLayer(10, "BiObserver");
+        EnsureLayer(11, "BiAction");
+        EnsureLayer(12, "BiAuthority");
+        ConfigureInteractionMatrix();
+    }
+    // ... implementation details ...
+}
+```
+
+Studios import biPlay, the layers appear in their project, the interaction matrix is configured correctly. **Zero manual setup**. The framework's dimension cascade becomes a Unity convention they don't have to think about.
+
+### What this completes
+
+The dimension-cascade mapping to Unity layers is the **engineering-economic closure** of the architecture mapping. Each previous layer in the spec had a structural mapping to the framework; this filing makes the **implementation** trivial by leveraging Unity's existing layer infrastructure:
+
+| Architecture mapping | Engineering implementation |
+|---|---|
+| d=2 carrier → bi3d substrate | "BiCarrier" Unity layer; bi3d materials assigned automatically |
+| d=4 environment → game world | "BiEnvironment" Unity layer; default for new GameObjects |
+| d=7 observer → Main Camera | "BiObserver" Unity layer; auto-assigned to Main Camera by BiPlay editor script |
+| d=10 action arena → networking | "BiAction" Unity layer; network-synchronized components |
+| d=11 authority → Bi LLM + Mandela | "BiAuthority" Unity layer; non-physical, non-rendering |
+
+**The framework's dimension cascade isn't an extra concept Unity developers have to learn — it becomes the Unity layer system they already use.** Documentation can say "your Main Camera is on the BiObserver layer (Layer 10) — that's the d=7 observer slot the framework's math operates on." Developers see the connection without needing to study the framework's structural mathematics.
+
+This is the cleanest possible engineering-side of the dimension-cascade-IS-biPlay-architecture claim. **Framework dimensions IS Unity layers, with bi3d-substrate + Bi Physics + Bi Intelligence + Mandela + Conversationalist as the components that operate on the respective layer sets**. Engineering-trivial; structurally complete.
+
+### Status — Unity layer system as dimension-cascade implementation
+
+- **Unity's 32-layer system (anchored):** existing infrastructure provides exactly what the dimension cascade needs (32 layers + interaction matrix + culling masks + raycast filters).
+- **Dimension-to-layer mapping (specified):** five framework dimensions map to five named Unity layers (BiCarrier / BiEnvironment / BiObserver / BiAction / BiAuthority); 24 layers remain for studio use.
+- **Interaction matrix (configured):** layer-to-layer collision rules align with framework's dimensional semantics; Authority layer is non-physical.
+- **Engineering cost (trivial):** ~1.5 days of work for full layer setup + auto-configuration on UPM import. Compared to Layer 2's 6-12 weeks, this is a rounding error.
+- **Developer-facing pattern (standard Unity):** raycasts + culling + collision all use Unity's existing LayerMask conventions; studios don't have to learn new patterns.
+
+The biPlay specification is now structurally **and engineering-economically** complete. Every layer of the framework's architecture maps to existing Unity infrastructure (collider system, physics simulation mode, layer system, Main Camera convention, audio system, render pipeline). The framework's contribution is **what the math does on top of Unity's substrate**, not the substrate itself. **Engineering is bounded; structural completeness is anchored; the path from spec to shippable plugin is well-defined.**
