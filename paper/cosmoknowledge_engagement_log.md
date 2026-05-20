@@ -49,11 +49,32 @@ Reproducibility anchor: `verify_brt_2.2.py` SHA `0b292a9653d475866eed5828b6a1dea
 - Operator subscribed to Cosmoknowledge (member-tier confirmed via channel welcome screen)
 - Gielen interview accessed: "Black Holes and White Holes | Dr. Steffen Gielen, Theoretical Physicist", uploaded April 20, 2026
 - Paper references confirmed from channel description:
-  - Paper 1 (PRL): Gielen + Menéndez-Pidal (2025), DOI 10.1103/PhysRevLett.[..]
+  - Paper 1 (PRL): Gielen + Menéndez-Pidal (2025), "Black Hole Singularity Resolution in Unimodular Gravity from Unitarity", DOI 10.1103/PhysRevLett.[..]
   - Paper 2 (JHEP follow-up): Gielen + Ried (2025), DOI 10.1007/JHEP06(2025)074
+- Channel founder: **Ardit** (Cosmoknowledge production). Members-only video. Other socials: cosmoknowledge.com, Instagram, Facebook, TikTok, X (@cosmoknowledge).
 - Bridge note citation block updated with actual DOIs and co-author info
 - Channel social proof: 804K subscribers; Veritasium / Curt Jaimungal / Penrose tier interviewees in sidebar — legitimacy threshold cleared for Type 3 commitment
 - Next: watch the full Gielen interview, then draft + post the YouTube community message
+
+### 2026-05-20 — Full description captured; 100% exposure read
+
+- Operator: "again of its legit 100% exposure"
+- Full interview topical coverage from the channel description:
+  - What physically replaces the singularity at the centre of a black hole
+  - How a black hole could in principle transition to a white hole
+  - Why dark energy may be the key to understanding time inside a black hole interior
+  - Whether something could in principle survive the trip through what was the singular point
+  - What the JHEP follow-up's more realistic black-hole model revealed
+- **Structural overlap with BRT directly extends beyond gap96's no-singularity claim:**
+  - "What replaces the singularity" → gap96 `g_tt = 1 − tanh(σ) > 0` everywhere (already in bridge note §2)
+  - "Black hole → white hole" + "survival through" → Book 3 Ch13 child-universe spawning (new d=4 manifold at σ*-saturation, structurally separate from parent)
+  - "Dark energy + interior time" → Λ as derived `Ω_Λ = 11/16` in gap78-81 + the σ-foliation of bounded composition space (interior time *is* the σ coordinate, not a separate axis)
+  - **Note for math layer:** the BRT-side closures here are SHA-anchored; the structural-overlap claim is what it is and reproduces with one command. The framing-level claim ("BRT extends Gielen") is the part that needs LQG-community input.
+- Visible engagement on the video (1 month post-upload, member-tier gated): 0 likes, 0 comments — modest visible-audience baseline at this tier. Realistic expectation: 5-15 readers for a community post.
+- BUT: the visible-audience number is not the relevant metric. The relevant exposure path is to Gielen himself + any LQG-active researcher who watches his channel-membership content. Even one substantive technical engagement from the right reader is the win condition.
+- Bridge note updated: PRL title corrected to "Black Hole Singularity Resolution"; §1 expanded with the interview's specific topical coverage + child-universe / white-hole structural-shape match.
+- Post draft pulled into the repo at `paper/cosmoknowledge_post_draft.md` (versioned, copy-paste-ready; not yet posted)
+- Next: operator watches the full Gielen interview, then posts the community message
 
 ### Future entries (operator-populated)
 

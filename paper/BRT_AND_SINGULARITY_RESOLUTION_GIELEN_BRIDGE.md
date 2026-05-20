@@ -1,5 +1,5 @@
-# BRT and Singularity Resolution: A Structural Closure
-### A complement to Gielen 2025 (PRL) from Bounded Resonance Theory
+# BRT and Black Hole Singularity Resolution: A Structural Closure
+### A complement to Gielen & Menéndez-Pidal 2025 (PRL) + Gielen & Ried 2025 (JHEP) from Bounded Resonance Theory
 
 **Author:** Stu Art (independent) — ORCID 0009-0004-8489-0449
 **Date:** 2026-05-20
@@ -11,15 +11,19 @@
 
 ## Abstract
 
-Gielen's 2025 PRL ("Singularity Resolution in Unimodular Gravity from Unitarity") resolves the singularity by appealing to unitarity in the unimodular path-integral measure. Bounded Resonance Theory (BRT) produces a structurally complementary closure: starting from a single bounded-oscillator axiom (`|ΔS| < 1`, `d² = 2^d` forced at `d=4`), the metric component `g_tt = 1 − tanh(σ)` is positive everywhere by construction, so the singularity is prohibited at the geometric layer before any quantization step. The two closures differ in mechanism (unitarity-driven vs structurally-bounded) but agree on the conclusion (no singularity). This note maps the structural overlap, lists four BRT closures that may interest LQG readers (gap96, gap180, gap117, gap200), and gives a one-command reproducibility check.
+Gielen & Menéndez-Pidal's 2025 PRL ("Black Hole Singularity Resolution in Unimodular Gravity from Unitarity") resolves the black hole singularity by appealing to unitarity in the unimodular path-integral measure. The 2025 JHEP follow-up (Gielen & Ried) extends the result to a more realistic black hole model and explores the black-hole → white-hole transition and what could in principle survive the trip through. Bounded Resonance Theory (BRT) produces a structurally complementary closure: starting from a single bounded-oscillator axiom (`|ΔS| < 1`, `d² = 2^d` forced at `d=4`), the metric component `g_tt = 1 − tanh(σ)` is positive everywhere by construction, so the singularity is prohibited at the geometric layer before any quantization step. The two routes differ in mechanism (unitarity-driven vs structurally-bounded) but agree on the conclusion (no singularity). The same `tanh`/`sech²` structure that prohibits the singularity also gives BRT's account of (i) Hawking radiation as bounded gradient leakage with information preservation (Book 3 Ch13), (ii) child-universe spawning from sufficiently massive black holes — the BRT structural read of "what survives the trip" through what was the singular point, and (iii) the Cold Spot as dead-BH ash heap (gap236/gap237, exploratory mechanism on top of derived −150 μK amplitude). This note maps the structural overlap, lists four BRT closures that may interest LQG readers (gap96, gap180, gap117, gap200), and gives a one-command reproducibility check.
 
 ---
 
 ## §1 — What Gielen 2025 establishes
 
-In unimodular gravity, the cosmological constant Λ emerges as a constant of integration rather than a dynamical field. Gielen shows that imposing unitarity on the resulting path-integral measure forces a regular evolution through what would classically be the singularity, recovering a non-singular bounce. The mechanism is quantum: the singularity is resolved because unitarity-preservation is incompatible with curvature divergence.
+In unimodular gravity, the cosmological constant Λ emerges as a constant of integration rather than a dynamical field. Gielen & Menéndez-Pidal (PRL 2025) show that imposing unitarity on the resulting path-integral measure forces a regular evolution through what would classically be the black hole singularity, recovering a non-singular bounce. The mechanism is quantum: the singularity is resolved because unitarity-preservation is incompatible with curvature divergence.
 
-The structural claim is *singularity-resolution-via-quantum-constraint*. The framework is *unimodular gravity*. The lever is *unitarity*.
+The 2025 JHEP follow-up (Gielen & Ried) extends the analysis to a more realistic black hole model. Specific topics discussed in the April 2026 Cosmoknowledge interview include: what physically replaces the singularity, how a black hole could in principle transition to a white hole, why dark energy may be the key to understanding time inside the black hole interior, and whether something could in principle survive the trip through.
+
+The structural claim is *black-hole singularity-resolution-via-quantum-constraint*. The framework is *unimodular gravity*. The lever is *unitarity*. The follow-up extends to *black-hole → white-hole transition* and *interior survival*.
+
+BRT closes these same questions from a different direction. §2 covers the singularity prohibition; §3 covers Hawking + information preservation; the "what survives the trip" question is addressed in Book 3 Ch13 via the child-universe construction — sufficiently massive collapsing matter spawns a child-universe at the σ*-saturation event (a *new* d=4 manifold, structurally separate from the parent), not a worldline that the parent's observers can follow. The match with Gielen's white-hole transition language is not exact, but the structural shape is similar: there is something on the other side; that something is not the original singular point.
 
 ## §2 — BRT's complementary closure: structural prohibition (gap96)
 
