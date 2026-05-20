@@ -1,0 +1,19 @@
+{
+  "filename": "verify_brt_2.2.py.anchor.solace",
+  "chain_id": "ANCHOR-verify_brt_2.2-20260520",
+  "hash": "52fda33250ee85e44f7637e3952174a89c06da0725a2de95a04c312432f536cb",
+  "timestamp": "2026-05-20T10:56:00Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "verify_brt_2.2.py",
+    "CONTENT_HASH": "2d289edafddee8a10f58774ea6c59ef5ca338df1035a60d486529aedc1964eb8",
+    "FILE_SIZE": "45612",
+    "LINE_COUNT": "1218",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for verify_brt_2.2.py",
+    "TIMESTAMP": "2026-05-20T10:56:00Z",
+    "CHAIN ID": "ANCHOR-verify_brt_2.2-20260520"
+  },
+  "anchored_file": "/home/user/BRT/solace-agent/reference/verify_brt_2.2.py",
+  "content_hash": "2d289edafddee8a10f58774ea6c59ef5ca338df1035a60d486529aedc1964eb8"
+}
