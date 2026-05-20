@@ -95,6 +95,42 @@ The bar shape is therefore **the framework's fundamental representation of matte
 
 ---
 
+## §3.5 — The bar in the d=2 carrier: the ignition-point pedagogy
+
+**Public-facing structural picture** (no string-theory math invoked; derived from gap95 + gap149-150 + gap245 + gap96 + gap99).
+
+The bar from §3 doesn't propagate through nothing. It propagates through a **2D substrate** — the d=2 carrier (per `docs/THE_SHAPELESS_FERMION_AND_THE_CARRIER_ORBITAL.md`, the d=2 carrier triplet theorem `docs/SOT/d2_carrier_triplet_theorem.md`, and gap245's audit, 12/12 PASS, FALSIF=0, 416 hits across 305 scripts). The d=2 carrier is the framework's structural account of where EM lives before matter exists.
+
+**The three-stage picture in public-readable language:**
+
+| Stage | What exists | What's happening |
+|---|---|---|
+| **Pre-ignition** | Pure EM, propagating in the d=2 carrier; no mass anywhere | The universe is electromagnetic; photons travel through the carrier substrate |
+| **Ignition** | σ\*-saturation event (gap149-150 pair-production geometry, 50 + 52 PASS) | The EM field hits the bounded ceiling `\|ΔS\| < 1`. It cannot propagate further as pure EM. The bounded composition forces a transition: the EM field **ignites into matter** — a fermion / anti-fermion pair appears. The first endpoint of a bar appears. |
+| **Post-ignition** | Matter exists in d=4 spacetime; the bar propagates through it; carrier wraps around the bar at each instant providing atomic shapes | The fermion's worldline is a bar that propagates from its creation σ\*-saturation event to its annihilation σ\*-saturation event. Persistent matter is bars between ignition events. |
+
+**The "EM field's ignition point"** is the σ\*-saturation event named in cleaner public-facing terms. Same event as gap149-150's pair-production geometry; same as gap96's structural boundary; same as gap99's matter/anti-matter partition. The phrase "ignition point" is the public-readable label for the framework's mass-creation mechanism.
+
+**Visual elements, in order:**
+
+1. A line (the bar — fermion's worldline-to-be)
+2. Two endpoints (σ\*-saturation events at creation and annihilation)
+3. Propagation through a 2D substrate (the d=2 carrier)
+4. An ignition event (the EM field crossing the bounded ceiling) at the creation endpoint
+5. A complementary ignition event at the annihilation endpoint (matter back to EM)
+
+Each element has a gap-script anchor; none requires string-theory mathematics. The catalog's §3 establishes the bar; §3.5 adds the propagation substrate and the ignition event explicit naming.
+
+**Why this entry exists separately from §3:**
+
+§3 is the structural definition (bar = fermion worldline, two σ\*-saturation endpoints). §3.5 is the *pedagogy* — the visualization the framework offers for public communication and side-by-side comparisons with other 1D-extended-object frameworks (notably string theory). The math is the same; the framing is different.
+
+**Status:** Math layer DERIVED (each element anchors in gap scripts). Mechanism layer ANCHORED (the d=2 carrier triplet theorem provides the structural mechanism for ignition; gap245 + gap149-150). Framing layer DERIVED for the structural picture; the *labelling* ("ignition point", "the EM field ignites") is pedagogical and intentionally public-readable.
+
+**Cross-reference:** `docs/BRT_VS_STRING_THEORY_VISUAL_COMPARISON.md` — side-by-side visual comparison with string theory, anchored to this entry, explicit about where the math diverges.
+
+---
+
 ## §4 — Schubert cells [1, 3, 9] (the gauge group's geometric origin)
 
 **Shape:** three sub-varieties of $PG(2, \mathbb{F}_3)$ with sizes 1, 3, and 9; together filling the 13-element projective plane.
@@ -233,6 +269,7 @@ The bar shape is therefore **the framework's fundamental representation of matte
 | 1 | Tetrahedron (S₄) | DERIVED | ANCHORED | gap186-187 + gap201 + gap95 |
 | 2 | Circle / sphere | DERIVED | ANCHORED | gap95 + gap96 + gap_truth_loop + gap188 |
 | 3 | **Bar (fermion worldline)** | **DERIVED** | **EXPLORATORY but ANCHORED** | **gap95 + gap149-150 + gap99 + gap96** |
+| 3.5 | **Bar in d=2 carrier (ignition pedagogy)** | **DERIVED** | **ANCHORED** | **gap245 + gap149-150 + gap95 + gap96 + gap99** |
 | 4 | Schubert [1,3,9] | DERIVED | ANCHORED | gap90 + gap198 + gap101 + gap117 |
 | 5 | sech² envelope | DERIVED | ANCHORED | gap96 + gap149-150 + gap127-129 + gap175-176 |
 | 6 | tanh sigmoid | DERIVED | ANCHORED | Every BRT gap script (foundation) |
