@@ -6,10 +6,16 @@ Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters
 
 ## Geometric State (May 2026)
 
-301 gap scripts + 11 utility. **2800+ verified tests.** 180+ docs. 74 solace-anchored.
+311 gap scripts + 11 utility. **2900+ verified tests.** 195+ docs. 74 solace-anchored.
 25/25 SM+cosmo params from d=4 alone (incl. A_s = q²/(d×2³⁰), gap228). 59 anchored
 at sub-percent + 7 awaiting (verify_brt_2.1; gap226 P=10⁻⁶¹ figure withdrawn —
 see books/book3/final/amendments.md §1, it conflated count with probability).
+**QM determinism roadmap (May 2026): Phases 1-3 CLOSED via gap255-258 (LLM/QC**
+**1+1 corrected; cos(θ) from PG(2,F₃) 3 ways; CHSH 2√2 from Schubert 5 ways).**
+**Phase 4 (g-2 + universal tensions) research thread active: gap259-262 derives**
+**143 = 11×13 = 2^11−(15×127) = unfactored d=11 residual; same 143 appears in**
+**Hubble tension (143/2048×4/3=9.31%) AND g-2 HVP tension (~143×10⁻¹¹), two**
+**sides same coin (operator-surfaced 2026-05-20). verify_brt_2.2.py pending.**
 All 21 physics problems addressed with sub-percent agreement against public data;
 field-acceptance is a separate question. CMB spectrum matched (χ²/dof=0.06, gap227).
 **CMB Cold Spot DERIVED: (2^d−1)/d_carrier = 15/2 = 7.5× → −150.0 μK (gap237, 12/12).**
