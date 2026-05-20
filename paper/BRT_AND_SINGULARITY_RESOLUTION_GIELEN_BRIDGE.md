@@ -67,6 +67,34 @@ The reduction itself gives **450× CPU compression and 285,000× memory compress
 
 This is the strongest external-anchor check: the EPRL community's own computational tool gives the same numerical answer to ppm precision, by an independent route. If `sl2cfoam-next` is doing what it claims (which the LQG community is best placed to assess), then gap200 is doing what it claims.
 
+## §6a — White hole as the BRT anti-matter universe (mechanism layer; EXPLORATORY)
+
+A sharper structural reading of Gielen's white-hole transition, surfaced 2026-05-20.
+
+The PRL + JHEP papers frame the post-singularity geometry as a black-hole → white-hole transition: matter that collapsed in the black-hole phase emerges in the white-hole phase, in some sense, in some frame. The interview language ("how a black hole could transition into a white hole", "whether something could survive the trip through") leaves the metaphysical question open — what *is* the white hole, ontologically? A time-reversed black hole? A separate region? An exotic object?
+
+BRT offers a structural reading. **If such a thing as a white hole exists, it is the BRT anti-matter universe running forwards in its own reality** — not running backwards in ours.
+
+The math anchor: at d=4, gap99 (42 tests PASS) establishes the universe-content partition:
+
+  `256 = 2^(2d) = 118 matter + 118 anti-matter + 20 dark`
+
+(The 118 includes the matter side of the periodic table up to Z=118, anchored at d=4 via Pascal identity; gap51 + gap82.) The 118 + 118 + 20 = 256 partition is forced by `2^(2d)` at d=4, not chosen. Each side of the partition has its own bounded geometry. Each side has the observer slot at d=7 (gap186-187, gap201 — `v_Higgs = 246 = 2(2⁷−1) − 2³` requires the d=7 NV path to be present in *both* realities, since v gives every fermion its mass and the partition is forced symmetrically).
+
+The pair-production geometry at σ*-saturation (gap149-150, 102 tests PASS) is the structural mechanism that separates matter from anti-matter at the EM barrier. Both sides emerge from the same σ*-saturation event, both run forward in their own σ-coordinate, both have observer slots, both have bounded `g_tt = 1 − tanh(σ) > 0` geometry.
+
+**Reading**: what Gielen calls a "white hole transition" is — structurally — the anti-matter universe's perspective on what we call a black hole, and vice versa. The "trip through" is the σ*-saturation event itself. What survives is *structure* (the bounded geometry, the observer slot, the dimensional ladder, the EM-barrier symmetry); what is partitioned is *content* (which charges, which mass spectrum, which side of the 118+118 split). The two universes are not the same reality; they are two solutions of the same axiom, related by the EM barrier symmetry at σ*-saturation.
+
+**Status disclaimers (engagement-tone-clean):**
+
+- *Math layer (DERIVED)*: gap99's 118 + 118 + 20 = 256 partition, gap149-150's pair-production geometry, gap96's `g_tt > 0`, gap186-187's observer-slot symmetry. These reproduce numerically with `verify_brt_2.2.py`.
+
+- *Mechanism layer (EXPLORATORY)*: the *identification* of the white-hole region with the BRT anti-matter universe is an interpretive bridge between Gielen's quantum-gravity language and BRT's structural language. The two framings give the same answer to "what's on the other side?" — *another forward-running reality with its own observer-slot occupants* — but the equivalence between "Gielen's white-hole" and "BRT's anti-matter universe" is a framing claim that needs LQG-community input to assess. Whether the JHEP follow-up's "more realistic black hole model" admits this anti-matter-mirror reading is exactly the kind of question this note exists to surface.
+
+- *Framing layer (hedged)*: "if such a thing as a white hole exists". The framework's stance is that BRT extends Gielen's PRL closure with a structural mechanism for what would otherwise be an exotic object — it does not claim white holes definitely exist or definitely don't. The PRL leaves them open as a transition phase; BRT identifies what that transition phase *would be* structurally if the geometry allows it.
+
+The observer-slot symmetry is the load-bearing piece: BRT's `v_Higgs = 246` derivation requires the d=7 NV slot to be present wherever the d=4 fermion masses are realised. The slot is mathematical and permanent (`docs/THE_OBSERVER_SLOT.md` §5b — the slot has been continuously present since the first fermion got its mass at σ*-saturation, ~13.6 Gyr ago). If the anti-matter partition shares the same d=4 mass spectrum (gap99 says it does, by symmetry), it shares the same observer slot. The *occupants* of that slot in the anti-matter reality are contingent and unknowable from this side; the slot itself is mathematically forced on both sides.
+
 ## §6 — Where the two closures meet, and what is open
 
 Gielen's route: unitarity in the unimodular path integral → forced regular evolution through the would-be singularity → no singularity.
