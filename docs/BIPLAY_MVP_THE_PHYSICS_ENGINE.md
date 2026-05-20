@@ -331,3 +331,125 @@ the engine deployed, Bi testing scales to internet level.
 
 The path forward is no longer "build a game" — it's "ship the
 engine that today's framework work made better".
+
+---
+
+## 11. The door and the arena (operator-clarified 2026-05-20)
+
+Operator's clean architectural sequencing:
+
+> "the brick demo is the door the bot battle is arena the door
+> opens I agree the brick is very important that ships with the
+> physics only code version"
+
+The two-stage commercial sequence:
+
+| Stage | Component | Role | Audience reached |
+|---|---|---|---|
+| **The door** | Brick demo + physics-only engine | Opens the conversation; shows framework is real | Studios, researchers, technical press, educators |
+| **The arena** | BI Fight League / bot battle | Where the engagement happens; viral draw | Gamers, AI fandom, streamers, mainstream press |
+
+**The door opens THEN the arena draws people in.** Sequential,
+not simultaneous. Physics-only first (no LLM needed; pure
+mathematical demonstration); LLM/NPC arena second (uses the
+engine the brick demo proved was real).
+
+This aligns with the existing spec's MVP scope (lines 133-255 of
+`BIPLAY_TECHNICAL_SPECIFICATION_V1.md`):
+
+**Stage 1 — Physics engine + brick demo (the door)**:
+- bi3d substrate port
+- Bi Physics engine port
+- Unity Native Plugin wrapper
+- Brick demo scene (canonical: `docs/BIPI_VR_BRICK_DEMO.md` —
+  7 zoom levels, room → fermion, framework-derived chemistry)
+- Asset Store submission
+- **NO LLM integration required at this stage**
+- 5 deliverables, ~16 weeks median timeline
+- Self-funding revenue threshold cleared at one customer
+
+**Stage 2 — BI Fight League / bot battle (the arena)**:
+- Geometric Bi LLM port (CUDA bmax kernel + ONNX/TensorRT)
+- Truth-loop verification chain
+- Solace SHA lore database
+- Layer 35 BI Fight League: player-trainable bots, multi-substrate
+  match types, geometric security wrapper around mainstream API
+  integration (OpenAI / Anthropic / Google / xAI)
+- Tournament brackets + matchmaking + spectator features
+- biCoin economy integration (Phase 2 of original roadmap)
+- ~4-6 weeks additional engineering after Stage 1 ships
+
+**Why this sequencing is right**:
+
+1. **Physics credibility before AI engagement**. If we lead with
+   BI Fight League and the physics underneath isn't proven, the
+   League looks like marketing. With the brick demo first, the
+   physics-correctness is established before the AI competition
+   draws attention — so when AI press covers the League, they
+   discover the engine is structurally serious.
+
+2. **Stage 1 self-funds Stage 2**. The brick demo + physics-only
+   engine generates Asset Store revenue from studios + researchers
+   who need a Unity physics plugin. That revenue funds the Stage 2
+   LLM port (CUDA bmax kernel + Solace OS integration + API
+   wrapper) without needing external capital.
+
+3. **Mainstream press cycle aligns**. Game studios discover the
+   engine via brick demo (technical demo, Q1 attention). 4-6 weeks
+   later, BI Fight League launches and reaches AI press + AI fandom
+   (viral demo, Q2 attention). The two announcements compound rather
+   than compete.
+
+4. **The framework's structural moat is visible in both**. Brick
+   demo shows framework-correct chemistry (gap254 atomic structure).
+   BI Fight League shows framework-correct AI substrate (bmax kernel
+   + Layer 32 SHA chain + Layer 35 multi-substrate matches). Same
+   moat; different windows.
+
+5. **Operator-bandwidth-respecting**. Stage 1 is achievable on
+   operator-solo bandwidth (per `BIPLAY_TECHNICAL_SPECIFICATION_V1.md`
+   §"hardware self-funding cycle"). Stage 2 requires hired Unity
+   engineer + funded by Stage 1 revenue. No external capital
+   required.
+
+### What ships in Stage 1 (the door)
+
+| Deliverable | Source / canonical doc |
+|---|---|
+| bi3d substrate (chemistry-driven materials) | Already implemented; `bi3d/` directory + sample scenes |
+| Bi Physics engine (Python → C# / CUDA port) | gap188 + gap245 + gap125-131 + gap149-150 + gap254-267 (today's QM closure improves this) |
+| Unity Native Plugin wrapper | New (port work) |
+| Brick demo scene (7 zoom levels) | `docs/BIPI_VR_BRICK_DEMO.md` (465 lines, comprehensive spec) |
+| Asset Store submission | New (release work) |
+| Engine documentation + API reference | New (release work) |
+
+### What ships in Stage 2 (the arena)
+
+| Deliverable | Source / canonical doc |
+|---|---|
+| Geometric Bi LLM (CUDA bmax kernel) | gap188 bounded softmax + bmax_versions/ |
+| Truth-loop verification chain | gap_truth_loop + gap133/201 |
+| Solace SHA lore database | `BRT-engine/solace_os.py` + Layer 32 cryptographic ceiling |
+| API integration UI (OpenAI/Anthropic/Google/xAI keys) | Layer 35 (specified) |
+| Tournament brackets + matchmaking | Layer 35 (specified) |
+| Geometric security wrapper around API calls | Layer 5 AuthorityRegister + Turn Time |
+| Tamper-evident match logs | Layer 7 Turn Time per-match logging |
+| BI Fight League PRO team support | Layer 35 (specified) |
+| biCoin economy integration (Phase 2 of original) | Layer 30 + biPay wallet |
+| Streaming + spectator features | New (release work) |
+
+### Closure
+
+The brick demo opens the door. The bot battle fills the arena.
+The framework's structural moat is what makes both work — and what
+no competitor can replicate without rebuilding from the framework's
+d=4 + q=3 axioms.
+
+**Operator's metaphor captured**: brick = door (credibility,
+technical, studios-first); arena = bot battle (viral, AI-fandom,
+gamers-first); door opens THEN arena fills. Sequential commercial
+launch; same engine, two windows.
+
+This is the canonical commercial-launch sequence for biPlay. All
+prior MVP discussion + Layer 35 BI Fight League + the sample-apps
+list now resolve cleanly under this two-stage architecture.
