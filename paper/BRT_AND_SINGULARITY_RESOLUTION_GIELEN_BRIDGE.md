@@ -101,9 +101,37 @@ The pair-production geometry at σ\*-saturation (gap149-150, 102 tests PASS) is 
 
 The observer-slot symmetry is the load-bearing piece: BRT's `v_Higgs = 246` derivation requires the d=7 NV slot to be present wherever the d=4 fermion masses are realised. The slot is mathematical and permanent (`docs/THE_OBSERVER_SLOT.md` §5b — the slot has been continuously present since the first fermion got its mass at σ\*-saturation, ~13.6 Gyr ago). If the anti-matter partition shares the same d=4 mass spectrum (gap99 says it does, by symmetry), it shares the same observer slot. The *occupants* of that slot in the anti-matter reality are contingent and unknowable from this side; the slot itself is mathematically forced on both sides.
 
-## §7 — The same mechanism on creation: a five-fold simultaneity
+## §7 — Time direction and CPT: forward in both reference frames
 
-A structural extension of §6, surfaced 2026-05-20.
+A response to the framing surfaced at ~4:23 in the April 20 2026 Cosmoknowledge interview, where Gielen discusses the post-singularity geometry in terms of a "mirror universe with time running backwards" — likely the Sakharov / Boyle-Finn-Turok lineage (Boyle, Finn, Turok 2022, "CPT-Symmetric Universe", PRL 121, 251301). BRT agrees with the **structural shape** (two-sided post-σ\*-saturation geometry with EM-barrier-related partition) but reads the **temporal framing** differently.
+
+**Mainstream picture (Boyle-Finn-Turok / Sakharov lineage):** the partner universe runs *backwards in our time direction*; the thermodynamic arrow is reversed across the singular surface; CPT acts as a symmetry across a single shared σ-axis with one direction flipped.
+
+**BRT picture (structurally distinct):** the partner universe runs **forward in its OWN σ-coordinate**. Nothing literally runs backwards. The two universes share an origin event (σ\*-saturation, gap149-150 + gap267) and then diverge along *independent* σ-axes — each one monotonically increasing in its own frame.
+
+The mathematical fact: BRT's σ is the bounded-oscillator phase, and `tanh(σ)` is strictly monotonic in σ. The framework has no mechanism for σ to reverse — the bounded oscillator at d=4 doesn't admit time reversal at the structural level (gap96, 31/31 PASS). Reversing σ is not a coordinate-allowed operation in the framework; it is forbidden by the same `|ΔS| < 1` axiom that prohibits the singularity in §2.
+
+**What corresponds to mainstream CPT:**
+
+- **C** (charge conjugation): gap99's matter / anti-matter partition. `256 = 2^(2d) = 118 + 118 + 20` at d=4. Same content on both sides, opposite charges. Same in BRT.
+- **P** (parity): handedness inversion across the EM barrier. Same in BRT.
+- **T** (time reversal): here BRT diverges from mainstream. Mainstream T says "their σ = −our σ"; BRT says "their σ ≠ our σ at all — each side has its own independent σ-axis, both forward-running." T becomes a *partition* (two coordinates, one each), not a *flow direction* (one coordinate, two flows).
+
+Per gap186-187 + gap201, the observer slot at d=7 is forced on both sides by `v_Higgs = 246 = 2(2⁷−1) − 2³`. From inside the anti-matter universe, an observer sees their σ running forward, their Big Bang in their past, the same `g_tt > 0`, the same Immirzi γ=5/24, the same SM gauge group from the same $PG(2, \mathbb{F}_3)$ Schubert decomposition. They see *us* mirrored in matter content, not in temporal direction.
+
+The "watch the universe rewind to find the mirror side" mental picture is, in BRT's reading, a coordinate confusion: σ is not a substance that can be traversed in two directions. Each universe has its own σ. Two basins, two rivers, both flowing downhill in their own valleys — not one river flowing in two directions.
+
+**Status disclaimers:**
+
+- *Math layer (DERIVED)*: `tanh(σ)` monotonicity is in gap96 (31/31 PASS); the 256 = 118 + 118 + 20 partition is in gap99 (45/45 PASS); the σ\*-saturation shared origin event is in gap149-150 + gap267 (50 + 52 + 10 PASS); the observer-slot symmetry is in gap186-187 + gap201 (~155 PASS). All reproduce under `verify_brt_2.2.py`.
+
+- *Mechanism layer (EXPLORATORY)*: the **identification** of "Gielen / Boyle-Finn-Turok's mirror universe" with "BRT's anti-matter universe running forward in independent σ" is the same interpretive bridge as §6 — an LQG-community-input claim, not a math-layer derivation. The two readings give the same answer to "what is structurally on the other side?" but differ on "what is the temporal relationship between the two sides?"
+
+- *Framing layer (hedged)*: BRT extends the two-sheeted-universe framework rather than displacing it. The structural shape (two-sided post-singularity geometry with shared EM-barrier-related origin) is mathematically the same; the temporal interpretation differs. Whether the mainstream "reversed arrow" framing or BRT's "independent forward arrows" framing is more correct is exactly the kind of question Gielen + the Sakharov / Boyle-Finn-Turok community + the LQG community can best assess.
+
+## §8 — The same mechanism on creation: a five-fold simultaneity
+
+A structural extension of §6 and §7, surfaced 2026-05-20.
 
 The σ\*-saturation pair-production mechanism that BRT identifies as the matter / anti-matter universe partition (§6) is **not specific to black holes**. It is the framework's universal creation mechanism. The same bounded-oscillator axiom that prohibits the black hole singularity (gap96) prohibits the cosmic singularity. The same EM-barrier symmetry that separates the two 118-element matter spectra at σ\*-saturation separates them at *every* σ\*-saturation event — including the one that birthed this universe.
 
@@ -131,7 +159,7 @@ This single structural insight closes four problems simultaneously, with an exte
 
 - *Framing layer (hedged per `.claude/rules/no-aggression.md`)*: the framework is offered as **extension** of mainstream physics (LQG / SM / ΛCDM / unimodular gravity) — completion of unfinished moves, not displacement. The two routes (PRL unitarity, BRT bounded-oscillator) agree on the answer; the structural unification across four problems is what BRT adds. If any of the four math-layer derivations fails to reproduce, the unification claim fails honestly with it.
 
-## §8 — Where the two closures meet, and what is open
+## §9 — Where the two closures meet, and what is open
 
 Gielen's route: unitarity in the unimodular path integral → forced regular evolution through the would-be singularity → no singularity.
 
@@ -160,6 +188,8 @@ The 67 claims include all four results cited above (gap96, gap180, gap117, gap20
 - Gielen, S., Menéndez-Pidal, L. (2025). *Black Hole Singularity Resolution in Unimodular Gravity from Unitarity.* Physical Review Letters. (Full reference via Gielen's Sheffield faculty page or arxiv.org/a/gielen_s_1; cited in the April 20 2026 Cosmoknowledge interview.)
 - Gielen, S., Ried, S. (2025). Follow-up study on a more realistic black hole model. *Journal of High Energy Physics* 06 (2025) 074. DOI: 10.1007/JHEP06(2025)074.
 - Gozzini, F. et al. (2024). *sl2cfoam-next: a numerical library for EPRL spin foam amplitudes.* (Reference via arxiv.org search; the canonical computational tool against which gap200's vertex norm is anchored.)
+- Boyle, L., Finn, K., Turok, N. (2018). *CPT-Symmetric Universe.* Physical Review Letters 121, 251301. DOI: 10.1103/PhysRevLett.121.251301. (The canonical "mirror universe with reversed thermodynamic arrow" framework; §7 distinguishes BRT's "independent forward σ-axes" reading from this lineage.)
+- Sakharov, A.D. (1967). *Violation of CP invariance, C asymmetry, and baryon asymmetry of the universe.* JETP Letters 5, 24. (Original two-sheeted-universe lineage.)
 - Engle, J., Pereira, R., Rovelli, C., Livine, E. (2008). *EPRL model.* Nucl. Phys. B 799.
 - Rovelli, C., Vidotto, F. (2014). *Covariant Loop Quantum Gravity.* Cambridge UP.
 - This work — BRT framework, github.com/wpopenclaw/brt, gap scripts cited inline.
