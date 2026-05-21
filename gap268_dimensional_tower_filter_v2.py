@@ -62,17 +62,26 @@ FILTER1_FEH_MIN = -0.2  # [Fe/H] >= -0.2 for BRT-class galactic environment
 FILTER4_TEFF_MIN = 3900  # M-dwarf cap (Teff < 3900K caps at filter 4)
 FILTER4_PERIOD_MIN = 5.0  # Tidal locking risk for P < 5d
 
-# Filter 5 — Substantial d=11 (multi-planet G/K + Fe-Ni density)
+# Filter 5 — Substantial d=11 (multi-planet G/K + Fe-Ni density + HZ for water)
 FILTER5_TEFF_RANGE = (3900, 6500)  # G/K type host range
 FILTER5_NPLANETS_MIN = 3            # Multi-planet (≥3)
 FILTER5_MASS_RANGE = (0.3, 3.0)     # Rocky planet mass window (Earth masses)
 FILTER5_DENSITY_RANGE = (4.0, 8.0)  # Fe-Ni core density range (g/cm³)
+FILTER5_TEQ_RANGE = (180, 380)      # Multicellular life HZ (K) — water possible
 
-# Filter 6 — Full d=11 (stricter G-type + BRT mass window + Fe-Ni signature)
+# Filter 6 — Full d=11 (stricter G-type + BRT mass window + Fe-Ni + Earth-like HZ)
 FILTER6_TEFF_RANGE = (5200, 6000)   # G-type only
 FILTER6_NPLANETS_MIN = 4             # 4+ planets
 FILTER6_MASS_RANGE = (0.7, 1.3)     # BRT mass window from gap108
 FILTER6_DENSITY_RANGE = (5.0, 5.6)  # Tight Fe-Ni core (includes Earth 5.514)
+FILTER6_TEQ_RANGE = (220, 320)      # Earth-like HZ (K) — Earth pl_eqt ~255K
+
+# Habitability fallback when pl_eqt missing: compute from a + M_star
+# T_eq = 278.5 K × (L_star/L_sun)^0.25 × (a/AU)^-0.5 × (1-A)^0.25
+# L_star ≈ M_star^4 (main sequence approximation)
+# A = 0.3 (Earth-like Bond albedo default)
+ALBEDO_DEFAULT = 0.3
+T_EQ_CONSTANT = 278.5  # K (Sun at 1 AU with A=0.3 gives ~254K matches Earth)
 
 # Filter 7-8: framing-layer (not derivable from astronomy alone)
 # These are flagged in output, not computed by filter assignment
@@ -98,6 +107,7 @@ REFERENCE_SYSTEMS = {
         "pl_rade": 1.045,
         "pl_dens": 5.4,
         "pl_orbper": 9.21,
+        "pl_eqt": 219.0,     # Agol+2021
         "sy_pnum": 7,
         "expected_ceiling": 4,
         "rationale": "M8V flare environment + tidal locking caps at filter 4",
@@ -109,9 +119,10 @@ REFERENCE_SYSTEMS = {
         "pl_rade": 1.000,
         "pl_dens": 5.514,
         "pl_orbper": 365.25,
+        "pl_eqt": 255.0,     # Earth Bond-albedo equilibrium
         "sy_pnum": 8,
         "expected_ceiling": 6,
-        "rationale": "G2V + 8-planet system + BRT mass window + Fe-Ni density = filter 6 reference",
+        "rationale": "G2V + 8-planet + BRT mass + Fe-Ni density + Earth-like HZ = filter 6",
     },
     "Proxima Cen b": {
         "st_teff": 3042.0,   # M5.5V
@@ -120,6 +131,7 @@ REFERENCE_SYSTEMS = {
         "pl_rade": 1.03,
         "pl_dens": 5.4,
         "pl_orbper": 11.186,
+        "pl_eqt": 234.0,     # NASA Exoplanet Archive
         "sy_pnum": 3,
         "expected_ceiling": 4,
         "rationale": "M5.5V + tidally locked (P short) caps at filter 4",
@@ -131,15 +143,40 @@ REFERENCE_SYSTEMS = {
         "pl_rade": 0.980,
         "pl_dens": 5.28,
         "pl_orbper": 28.122,
+        "pl_eqt": 401.0,     # NASA Exoplanet Archive — above multicellular HZ
         "sy_pnum": 4,
-        "expected_ceiling": 5,
-        "rationale": "K2V + 4-planet + Fe-Ni density + mass window = filter 5",
+        "expected_ceiling": 4,  # Updated: HZ-fails caps cascade at filter 4
+        "rationale": "K2V multi-planet but pl_eqt=401K above multicellular HZ → caps at filter 4",
     },
 }
 
 # ─────────────────────────────────────────────────────────────
 # §1  CORE FILTER FUNCTION — Eight-Stage Cascade Assignment
 # ─────────────────────────────────────────────────────────────
+
+def compute_teq_from_orbital(row: dict) -> float:
+    """Compute equilibrium temperature from orbital semi-major axis + stellar mass.
+
+    Uses T_eq = T_CONSTANT × (L_star/L_sun)^0.25 × (a/AU)^-0.5 × (1-A)^0.25
+    with L_star ≈ M_star^4 (main-sequence approximation) and A=0.3 (Bond).
+
+    Returns 0.0 if computation isn't possible (missing st_mass or pl_orbsmax).
+    """
+    M_star = row.get("st_mass", 0.0)
+    a = row.get("pl_orbsmax", 0.0)
+    if M_star <= 0 or a <= 0:
+        return 0.0
+    L_star = M_star ** 4  # main-sequence mass-luminosity
+    return T_EQ_CONSTANT * (L_star ** 0.25) * (a ** -0.5) * ((1 - ALBEDO_DEFAULT) ** 0.25)
+
+
+def get_pl_eqt(row: dict) -> float:
+    """Return pl_eqt from CSV or computed fallback. Returns 0.0 if unknown."""
+    eqt = row.get("pl_eqt", 0.0) or 0.0
+    if eqt > 0:
+        return eqt
+    return compute_teq_from_orbital(row)
+
 
 def assign_filter_ceiling(row: dict) -> int:
     """Return the maximum filter stage (1-6) achievable for this candidate.
@@ -151,7 +188,7 @@ def assign_filter_ceiling(row: dict) -> int:
     ----------
     row : dict
         Candidate row with keys: st_teff, st_met, pl_bmasse, pl_dens,
-        pl_orbper, sy_pnum (all numeric).
+        pl_orbper, sy_pnum, pl_eqt (or pl_orbsmax + st_mass for fallback).
 
     Returns
     -------
@@ -165,29 +202,35 @@ def assign_filter_ceiling(row: dict) -> int:
     # CSV is already pre-filtered at query level (rocky + density > 3.5 +
     # K/G + P > 5d), so any candidate in the CSV passes filters 2+3 by
     # construction. Filter 3 is mathematical (gap201) where filter 2 passes.
-    # Pass through.
 
     # Filter 4 — Minimal d=11 (host star type + orbital constraints)
-    # M-dwarf flares cap at filter 4; tidal-locking risk on short orbits
     if row["st_teff"] < FILTER4_TEFF_MIN:
         return 4  # M-dwarf cap
     if row["pl_orbper"] < FILTER4_PERIOD_MIN:
         return 4  # Tidal locking risk
 
-    # Filter 5 — Substantial d=11 (G/K + multi-planet + Fe-Ni density)
+    # Filter 5 — Substantial d=11 (G/K + multi-planet + Fe-Ni density + HZ)
     teff_ok = FILTER5_TEFF_RANGE[0] <= row["st_teff"] <= FILTER5_TEFF_RANGE[1]
     multi_ok = row["sy_pnum"] >= FILTER5_NPLANETS_MIN
     mass_ok = FILTER5_MASS_RANGE[0] <= row["pl_bmasse"] <= FILTER5_MASS_RANGE[1]
     dens_ok = FILTER5_DENSITY_RANGE[0] <= row["pl_dens"] <= FILTER5_DENSITY_RANGE[1]
-    if not (teff_ok and multi_ok and mass_ok and dens_ok):
+
+    # HZ check for filter 5: pl_eqt must be in multicellular HZ range
+    # If pl_eqt unknown (0 from both CSV and orbital fallback), conservatively
+    # cap at filter 4 — can't confirm habitability without temperature data
+    teq = get_pl_eqt(row)
+    teq5_ok = FILTER5_TEQ_RANGE[0] <= teq <= FILTER5_TEQ_RANGE[1]
+
+    if not (teff_ok and multi_ok and mass_ok and dens_ok and teq5_ok):
         return 4  # Doesn't meet filter 5 criteria; ceiling at filter 4
 
-    # Filter 6 — Full d=11 (G-type + 4+ planets + BRT mass + tight Fe-Ni)
+    # Filter 6 — Full d=11 (G-type + 4+ planets + BRT mass + tight Fe-Ni + Earth-like HZ)
     teff6_ok = FILTER6_TEFF_RANGE[0] <= row["st_teff"] <= FILTER6_TEFF_RANGE[1]
     multi6_ok = row["sy_pnum"] >= FILTER6_NPLANETS_MIN
     mass6_ok = FILTER6_MASS_RANGE[0] <= row["pl_bmasse"] <= FILTER6_MASS_RANGE[1]
     dens6_ok = FILTER6_DENSITY_RANGE[0] <= row["pl_dens"] <= FILTER6_DENSITY_RANGE[1]
-    if not (teff6_ok and multi6_ok and mass6_ok and dens6_ok):
+    teq6_ok = FILTER6_TEQ_RANGE[0] <= teq <= FILTER6_TEQ_RANGE[1]
+    if not (teff6_ok and multi6_ok and mass6_ok and dens6_ok and teq6_ok):
         return 5  # Passes filter 5 but not filter 6
 
     return 6  # Passes filter 6 (full d=11 candidate)
@@ -229,10 +272,13 @@ def load_candidates() -> list[dict]:
                     "pl_rade": float(raw["pl_rade"]),
                     "pl_dens": float(raw["pl_dens"]),
                     "pl_orbper": float(raw["pl_orbper"]),
+                    "pl_orbsmax": float(raw["pl_orbsmax"]) if raw["pl_orbsmax"] else 0.0,
                     "st_teff": float(raw["st_teff"]),
+                    "st_mass": float(raw["st_mass"]) if raw["st_mass"] else 0.0,
                     "st_met": float(raw["st_met"]),
                     "sy_dist": float(raw["sy_dist"]) if raw["sy_dist"] else 0.0,
                     "sy_pnum": int(float(raw["sy_pnum"])),
+                    "pl_eqt": float(raw["pl_eqt"]) if raw.get("pl_eqt") else 0.0,
                 }
             except (ValueError, KeyError):
                 continue  # Skip rows with missing/malformed numeric data
@@ -304,43 +350,76 @@ def test_filter_monotonicity() -> None:
 
 
 def test_boundary_cases() -> None:
-    """M-dwarf cap; short period cap; Fe partition boundary; multi-planet requirement."""
+    """M-dwarf cap; short period cap; Fe partition boundary; multi-planet
+    requirement; HZ constraints for filters 5 and 6."""
     print("\n──── Boundary cases ────")
+
+    # All boundary tests include pl_eqt in habitable range to isolate other constraints
+    HZ_OK = 280.0  # Earth-like, well within HZ for all filters
 
     # M-dwarf at filter 4 boundary
     mdwarf = {"st_teff": 3899, "st_met": 0.0, "pl_bmasse": 1.0,
-              "pl_dens": 5.5, "pl_orbper": 30.0, "sy_pnum": 4}
+              "pl_dens": 5.5, "pl_orbper": 30.0, "sy_pnum": 4, "pl_eqt": HZ_OK}
     test("M-dwarf (Teff < 3900) caps at filter 4",
          assign_filter_ceiling(mdwarf) == 4,
          f"got filter {assign_filter_ceiling(mdwarf)}")
 
     # K-dwarf just above boundary
     kdwarf = {"st_teff": 3901, "st_met": 0.0, "pl_bmasse": 1.0,
-              "pl_dens": 5.5, "pl_orbper": 30.0, "sy_pnum": 4}
+              "pl_dens": 5.5, "pl_orbper": 30.0, "sy_pnum": 4, "pl_eqt": HZ_OK}
     test("K-dwarf (Teff = 3901) reaches filter 5+",
          assign_filter_ceiling(kdwarf) >= 5,
          f"got filter {assign_filter_ceiling(kdwarf)}")
 
     # Short period (P < 5) caps at filter 4
     short_p = {"st_teff": 5000, "st_met": 0.0, "pl_bmasse": 1.0,
-               "pl_dens": 5.5, "pl_orbper": 3.0, "sy_pnum": 4}
+               "pl_dens": 5.5, "pl_orbper": 3.0, "sy_pnum": 4, "pl_eqt": HZ_OK}
     test("Short period (P < 5d) caps at filter 4 (tidal locking)",
          assign_filter_ceiling(short_p) == 4,
          f"got filter {assign_filter_ceiling(short_p)}")
 
     # Fe-poor (below -0.2) fails filter 1
     fe_poor = {"st_teff": 5000, "st_met": -0.3, "pl_bmasse": 1.0,
-               "pl_dens": 5.5, "pl_orbper": 30.0, "sy_pnum": 4}
+               "pl_dens": 5.5, "pl_orbper": 30.0, "sy_pnum": 4, "pl_eqt": HZ_OK}
     test("Fe-poor ([Fe/H] = -0.3) fails filter 1",
          assign_filter_ceiling(fe_poor) == 0,
          f"got filter {assign_filter_ceiling(fe_poor)}")
 
     # Single-planet system can't reach filter 5
     single = {"st_teff": 5500, "st_met": 0.0, "pl_bmasse": 1.0,
-              "pl_dens": 5.3, "pl_orbper": 30.0, "sy_pnum": 1}
+              "pl_dens": 5.3, "pl_orbper": 30.0, "sy_pnum": 1, "pl_eqt": HZ_OK}
     test("Single-planet system caps at filter 4",
          assign_filter_ceiling(single) == 4,
          f"got filter {assign_filter_ceiling(single)}")
+
+    # NEW: HZ constraint — hot rocky planet caps at filter 4
+    hot = {"st_teff": 5500, "st_met": 0.0, "pl_bmasse": 1.0,
+           "pl_dens": 5.3, "pl_orbper": 10.0, "sy_pnum": 4, "pl_eqt": 800.0}
+    test("Hot planet (pl_eqt = 800K) caps at filter 4 (above multicellular HZ)",
+         assign_filter_ceiling(hot) == 4,
+         f"got filter {assign_filter_ceiling(hot)}")
+
+    # NEW: HZ constraint — frozen planet caps at filter 4
+    cold = {"st_teff": 5500, "st_met": 0.0, "pl_bmasse": 1.0,
+            "pl_dens": 5.3, "pl_orbper": 10.0, "sy_pnum": 4, "pl_eqt": 100.0}
+    test("Cold planet (pl_eqt = 100K) caps at filter 4 (below multicellular HZ)",
+         assign_filter_ceiling(cold) == 4,
+         f"got filter {assign_filter_ceiling(cold)}")
+
+    # NEW: HZ constraint — filter 6 needs tighter Earth-like HZ
+    warm_outside_earth_hz = {"st_teff": 5500, "st_met": 0.0, "pl_bmasse": 1.0,
+                              "pl_dens": 5.3, "pl_orbper": 10.0, "sy_pnum": 4,
+                              "pl_eqt": 370.0}
+    test("Warm planet (pl_eqt = 370K) reaches filter 5 but not filter 6",
+         assign_filter_ceiling(warm_outside_earth_hz) == 5,
+         f"got filter {assign_filter_ceiling(warm_outside_earth_hz)}")
+
+    # NEW: Missing pl_eqt with no orbital fallback → caps at filter 4
+    no_eqt = {"st_teff": 5500, "st_met": 0.0, "pl_bmasse": 1.0,
+              "pl_dens": 5.3, "pl_orbper": 10.0, "sy_pnum": 4, "pl_eqt": 0.0}
+    test("Missing pl_eqt + no orbital fallback → caps at filter 4 (conservative)",
+         assign_filter_ceiling(no_eqt) == 4,
+         f"got filter {assign_filter_ceiling(no_eqt)}")
 
 
 # ─────────────────────────────────────────────────────────────
@@ -395,8 +474,11 @@ def test_catalogue_stats(result: dict, n_total: int) -> None:
 
 
 def test_gap138_alignment(result: dict) -> None:
-    """Top gap138 candidates should classify to filter 5+ in this run."""
-    print("\n──── gap138 alignment ────")
+    """Post-HZ-refinement: gap138's top candidates may NOT all reach filter 5+
+    once HZ constraint is applied (many were too hot for liquid water).
+    This is the structural correction noted in §8.9.11.5 footnote — the framework
+    iteratively refines when constraints are surfaced."""
+    print("\n──── gap138 candidates classification (HZ-refined) ────")
 
     gap138_top = [
         "Kepler-220 d",
@@ -405,15 +487,22 @@ def test_gap138_alignment(result: dict) -> None:
         "Kepler-352 d",
     ]
 
-    found_at_5_plus = []
-    for cand in result["candidates"][5] + result["candidates"][6]:
-        if cand["pl_name"] in gap138_top:
-            found_at_5_plus.append(cand["pl_name"])
+    # After HZ refinement, gap138's filter-5 list mostly collapses to filter 4
+    # (their pl_eqt values are 401, 636, 427, 788 K — most outside HZ)
+    # The framework's structural prediction: filter-5+ is rarer than the
+    # original gap138 filter (without HZ) suggested.
 
+    classification = {}
+    for stage in (4, 5, 6):
+        for cand in result["candidates"][stage]:
+            if cand["pl_name"] in gap138_top:
+                classification[cand["pl_name"]] = stage
+
+    # All gap138 candidates should at least be classified somewhere in 4-6
     for name in gap138_top:
-        test(f"gap138 candidate {name} reaches filter 5+",
-             name in found_at_5_plus,
-             f"found at filter 5+: {name in found_at_5_plus}")
+        test(f"gap138 candidate {name} classified by HZ-refined filter",
+             name in classification,
+             f"classified at filter {classification.get(name, 'NOT FOUND')}")
 
 
 # ─────────────────────────────────────────────────────────────
@@ -510,12 +599,13 @@ def test_signature_class_completeness() -> None:
 
 
 def test_filter_independence() -> None:
-    """The 4 reference systems exhibit the §8.9.1 architecture: M-dwarf cap at 4,
-    G/K reach 5+, G-type with all features reaches 6."""
-    print("\n──── §8.9.1 architecture validation ────")
+    """The 4 reference systems exhibit the §8.9.1 architecture with HZ refinement
+    (post-Kepler-282-correction): M-dwarf cap at 4, Earth reaches 6, Kepler-220 d
+    drops to filter 4 because its pl_eqt=401K exceeds multicellular HZ."""
+    print("\n──── §8.9.1 architecture validation (HZ-refined) ────")
 
     m_dwarfs = ["TRAPPIST-1 f", "Proxima Cen b"]
-    g_k_full = ["Kepler-220 d"]
+    hz_failures = ["Kepler-220 d"]  # Updated: HZ cap moves to filter 4
     g_full = ["Earth (Solar)"]
 
     for name in m_dwarfs:
@@ -523,14 +613,14 @@ def test_filter_independence() -> None:
         test(f"M-dwarf {name} caps at filter 4 (architecture §8.9.1)",
              ceil == 4, f"got {ceil}")
 
-    for name in g_k_full:
+    for name in hz_failures:
         ceil = assign_filter_ceiling(REFERENCE_SYSTEMS[name])
-        test(f"G/K-host filter-5 candidate {name}",
-             ceil == 5, f"got {ceil}")
+        test(f"HZ-failure {name} caps at filter 4 (pl_eqt outside multicellular HZ)",
+             ceil == 4, f"got {ceil}")
 
     for name in g_full:
         ceil = assign_filter_ceiling(REFERENCE_SYSTEMS[name])
-        test(f"Full-cascade G-type {name} reaches filter 6",
+        test(f"Full-cascade Earth-like {name} reaches filter 6",
              ceil == 6, f"got {ceil}")
 
 

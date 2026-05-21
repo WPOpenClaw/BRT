@@ -21,9 +21,9 @@
     "1": 0,
     "2": 0,
     "3": 0,
-    "4": 476,
-    "5": 69,
-    "6": 1
+    "4": 545,
+    "5": 1,
+    "6": 0
   },
   "stage_signature_class": {
     "1": "Fe-environment confirmed (no biosignature implication)",
@@ -48,7 +48,7 @@
       "expected_ceiling": 6,
       "computed_ceiling": 6,
       "match": true,
-      "rationale": "G2V + 8-planet system + BRT mass window + Fe-Ni density = filter 6 reference"
+      "rationale": "G2V + 8-planet + BRT mass + Fe-Ni density + Earth-like HZ = filter 6"
     },
     {
       "name": "Proxima Cen b",
@@ -59,10 +59,10 @@
     },
     {
       "name": "Kepler-220 d",
-      "expected_ceiling": 5,
-      "computed_ceiling": 5,
+      "expected_ceiling": 4,
+      "computed_ceiling": 4,
       "match": true,
-      "rationale": "K2V + 4-planet + Fe-Ni density + mass window = filter 5"
+      "rationale": "K2V multi-planet but pl_eqt=401K above multicellular HZ \u2192 caps at filter 4"
     }
   ],
   "top_candidates_per_stage_by_distance": {
@@ -73,10 +73,13 @@
         "pl_rade": 1.55,
         "pl_dens": 4.47,
         "pl_orbper": 11.4407,
+        "pl_orbsmax": 0.072,
         "st_teff": 3607.0,
+        "st_mass": 0.38,
         "st_met": -0.34,
         "sy_dist": 3.56228,
         "sy_pnum": 2,
+        "pl_eqt": 550.0,
         "filter_ceiling": 0,
         "predicted_signatures": "none"
       },
@@ -86,10 +89,13 @@
         "pl_rade": 1.45,
         "pl_dens": 4.85,
         "pl_orbper": 12.9394,
+        "pl_orbsmax": 0.07879,
         "st_teff": 3719.0,
+        "st_mass": 0.3899,
         "st_met": -0.3621,
         "sy_dist": 5.675773,
         "sy_pnum": 2,
+        "pl_eqt": 349.83,
         "filter_ceiling": 0,
         "predicted_signatures": "none"
       },
@@ -99,10 +105,13 @@
         "pl_rade": 1.45,
         "pl_dens": 4.87,
         "pl_orbper": 18.314,
+        "pl_orbsmax": 0.1257,
         "st_teff": 5368.0,
+        "st_mass": 0.79,
         "st_met": -0.42,
         "sy_dist": 6.00278,
         "sy_pnum": 4,
+        "pl_eqt": 660.0,
         "filter_ceiling": 0,
         "predicted_signatures": "none"
       },
@@ -112,10 +121,13 @@
         "pl_rade": 1.34,
         "pl_dens": 6.2,
         "pl_orbper": 5.3587635,
+        "pl_orbsmax": 0.0381,
         "st_teff": 3562.0,
+        "st_mass": 0.257,
         "st_met": -0.34,
         "sy_dist": 6.86929,
         "sy_pnum": 2,
+        "pl_eqt": 431.0,
         "filter_ceiling": 0,
         "predicted_signatures": "none"
       },
@@ -125,10 +137,13 @@
         "pl_rade": 1.533,
         "pl_dens": 4.7,
         "pl_orbper": 5.70588,
+        "pl_orbsmax": 0.04749,
         "st_teff": 3803.0,
+        "st_mass": 0.439,
         "st_met": -0.43,
         "sy_dist": 10.0055,
         "sy_pnum": 2,
+        "pl_eqt": 557.0,
         "filter_ceiling": 0,
         "predicted_signatures": "none"
       }
@@ -140,10 +155,13 @@
         "pl_rade": 1.66301611,
         "pl_dens": 4.06,
         "pl_orbper": 13.36019993,
+        "pl_orbsmax": 0.1002,
         "st_teff": 4500.0,
+        "st_mass": 0.768,
         "st_met": 0.28,
         "sy_dist": 0.0,
         "sy_pnum": 1,
+        "pl_eqt": 520.0,
         "filter_ceiling": 4,
         "predicted_signatures": "Simple-organism biomarkers (single-cell metabolic chemistry)"
       },
@@ -153,10 +171,13 @@
         "pl_rade": 1.184,
         "pl_dens": 5.89,
         "pl_orbper": 5.688769817,
+        "pl_orbsmax": 0.0536,
         "st_teff": 4234.0,
+        "st_mass": 0.636,
         "st_met": -0.02,
         "sy_dist": 0.0,
         "sy_pnum": 1,
+        "pl_eqt": 645.0,
         "filter_ceiling": 4,
         "predicted_signatures": "Simple-organism biomarkers (single-cell metabolic chemistry)"
       },
@@ -166,10 +187,13 @@
         "pl_rade": 1.289,
         "pl_dens": 5.67,
         "pl_orbper": 6.080039978,
+        "pl_orbsmax": 0.0597,
         "st_teff": 4991.0,
+        "st_mass": 0.767,
         "st_met": 0.04,
         "sy_dist": 0.0,
         "sy_pnum": 1,
+        "pl_eqt": 808.0,
         "filter_ceiling": 4,
         "predicted_signatures": "Simple-organism biomarkers (single-cell metabolic chemistry)"
       },
@@ -179,10 +203,13 @@
         "pl_rade": 1.8,
         "pl_dens": 3.67,
         "pl_orbper": 9.2619,
+        "pl_orbsmax": 0.0683,
         "st_teff": 3688.0,
+        "st_mass": 0.495,
         "st_met": -0.06,
         "sy_dist": 3.28679,
         "sy_pnum": 4,
+        "pl_eqt": 426.0,
         "filter_ceiling": 4,
         "predicted_signatures": "Simple-organism biomarkers (single-cell metabolic chemistry)"
       },
@@ -192,99 +219,38 @@
         "pl_rade": 1.511,
         "pl_dens": 6.95,
         "pl_orbper": 6.76458,
+        "pl_orbsmax": 0.0653,
         "st_teff": 4699.0,
+        "st_mass": 0.81,
         "st_met": 0.11,
         "sy_dist": 6.53127,
         "sy_pnum": 6,
+        "pl_eqt": 782.0,
         "filter_ceiling": 4,
         "predicted_signatures": "Simple-organism biomarkers (single-cell metabolic chemistry)"
       }
     ],
     "5": [
       {
-        "pl_name": "HD 20781 b",
-        "pl_bmasse": 1.93,
-        "pl_rade": 1.21,
-        "pl_dens": 5.99,
-        "pl_orbper": 5.3135,
-        "st_teff": 5256.0,
-        "st_met": -0.11,
-        "sy_dist": 35.9715,
-        "sy_pnum": 5,
-        "filter_ceiling": 5,
-        "predicted_signatures": "Multicellular biosignatures + ecological diversity (vegetation red-edge analogues)"
-      },
-      {
-        "pl_name": "HD 23472 e",
-        "pl_bmasse": 0.72,
-        "pl_rade": 0.818,
-        "pl_dens": 7.5,
-        "pl_orbper": 7.90754,
-        "st_teff": 4684.0,
-        "st_met": -0.2,
-        "sy_dist": 39.0341,
-        "sy_pnum": 5,
-        "filter_ceiling": 5,
-        "predicted_signatures": "Multicellular biosignatures + ecological diversity (vegetation red-edge analogues)"
-      },
-      {
-        "pl_name": "K2-136 d",
-        "pl_bmasse": 3.0,
-        "pl_rade": 1.565,
-        "pl_dens": 4.3,
-        "pl_orbper": 25.575,
-        "st_teff": 4500.0,
-        "st_met": -0.02,
-        "sy_dist": 59.2474,
-        "sy_pnum": 3,
-        "filter_ceiling": 5,
-        "predicted_signatures": "Multicellular biosignatures + ecological diversity (vegetation red-edge analogues)"
-      },
-      {
-        "pl_name": "Kepler-68 c",
-        "pl_bmasse": 1.3,
-        "pl_rade": 0.979,
-        "pl_dens": 7.5,
-        "pl_orbper": 9.605027,
-        "st_teff": 5847.0,
-        "st_met": 0.11,
-        "sy_dist": 144.166,
-        "sy_pnum": 4,
-        "filter_ceiling": 5,
-        "predicted_signatures": "Multicellular biosignatures + ecological diversity (vegetation red-edge analogues)"
-      },
-      {
-        "pl_name": "Kepler-220 d",
-        "pl_bmasse": 0.904,
-        "pl_rade": 0.98,
-        "pl_dens": 5.28,
-        "pl_orbper": 28.122397,
+        "pl_name": "Kepler-220 e",
+        "pl_bmasse": 2.33,
+        "pl_rade": 1.33,
+        "pl_dens": 5.44,
+        "pl_orbper": 45.902733,
+        "pl_orbsmax": 0.226,
         "st_teff": 4632.0,
+        "st_mass": 0.729,
         "st_met": -0.1738,
         "sy_dist": 171.109,
         "sy_pnum": 4,
+        "pl_eqt": 341.0,
         "filter_ceiling": 5,
         "predicted_signatures": "Multicellular biosignatures + ecological diversity (vegetation red-edge analogues)"
       }
-    ],
-    "6": [
-      {
-        "pl_name": "Kepler-282 b",
-        "pl_bmasse": 1.01,
-        "pl_rade": 1.01,
-        "pl_dens": 5.39,
-        "pl_orbper": 9.220524,
-        "st_teff": 5602.0,
-        "st_met": -0.2,
-        "sy_dist": 1337.61,
-        "sy_pnum": 4,
-        "filter_ceiling": 6,
-        "predicted_signatures": "Full-cascade biosphere (stable mature ecosystem markers)"
-      }
     ]
   },
-  "prediction_hash_sha256": "cb00f51fdeb0b300ad4dcd8b180ad4111257bbc8a0bea21daced38056c6ab6f7",
+  "prediction_hash_sha256": "1a63b015b828327565324ba3b63eca67b01b3ed423eff15a43660d0251b847ed",
   "falsifiability": "Per-stage candidate lists hashed. If future observational data places a reference system at a different filter ceiling than predicted, OR if a filter-5+ candidate shows biosignatures below filter 4 OR if a filter-4-capped system shows filter-5 signatures, the framework's specific filter assignment fails.",
-  "tests_pass": 42,
+  "tests_pass": 46,
   "tests_fail": 0
 }
