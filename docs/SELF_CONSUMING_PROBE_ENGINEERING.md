@@ -398,6 +398,34 @@ of magnitude beyond existing laboratory tests**. In one specific
 outcome, it would provide **direct empirical confirmation** of BRT's
 specific vacuum-scale claims.
 
+### §14.0. The three layered empirical claims (operator-clarified 2026-05-21)
+
+Operator's structural correction:
+
+> *"and if pair production happens qm is right"*
+
+This is precise discipline. The probe test addresses **three separate
+empirical claims**, not one combined claim. Each has different framework
+implications:
+
+| Claim | What confirms if positive | What it means if negative |
+|---|---|---|
+| **(A) Vacuum pair production happens at all** | **QM is confirmed at the field-theoretic level**: vacuum is a genuine quantum field with virtual pairs that can become real. This is QM's prediction; BRT inherits it. | QM's vacuum-quantum-field picture would need massive revision; this is unlikely given Casimir, Lamb shift, vacuum polarization all already indirectly anchor it |
+| **(B) Pair production at BRT-predicted LOW fields** (sub-Schwinger) | BRT's topological-threshold argument (gap149-150) extends QM's vacuum-quantum-field framework to lower fields | BRT's threshold-lowering claim is wrong; mainstream Schwinger 10¹⁸ V/m requirement stands |
+| **(C) Consistent (deterministic) outcomes under identical conditions** | BRT's deterministic-substrate extension of QM (gap255-258) holds at vacuum scale | QM orthodox probabilism applies at this scale; gap255-258 bounded to laboratory-scale CHSH / cos(θ) / 1+1 |
+
+**Critical clarification**: Claim (A) is fundamentally a QM confirmation
+even if (B) and (C) also fire. BRT does NOT predict pair production
+from nothing — it inherits QM's prediction that vacuum-quantum-field
+contains virtual pairs that can become real. BRT's specific additions
+are:
+- The threshold field (topological vs energetic; gap149-150)
+- The emission geometry (CPT-separated directed thrust; gap49)
+- The substrate determinism (gap255-258 vacuum-scale extension)
+
+The framework EXTENDS mainstream physics; it does not DISPLACE it. This
+is the epistemic posture `.claude/rules/no-aggression.md` requires.
+
 ### §14.1. The four possible mission outcomes
 
 | Outcome | Status implication |
@@ -410,24 +438,33 @@ specific vacuum-scale claims.
 **Each outcome is informative.** This is the structure of a properly
 falsifiable test.
 
-### §14.2. Why outcome (1) would be "explicit proof"
+### §14.2. Why outcome (1) would be "explicit proof" of BRT-specific claims
 
-Outcome (1) satisfies the four conditions for empirical confirmation
-in working-physicist sense:
+**Precise statement** (post §14.0 clarification): outcome (1) confirms
+Claim (A) [QM] AND Claim (B) [BRT-specific topological threshold] AND
+Claim (C) [BRT-specific determinism extension]. The QM-confirmation
+part is a byproduct of pair production happening at all; the BRT-
+specific part is the threshold field magnitude and the consistency
+of outcomes.
 
-1. The framework makes a sharp prediction (pair production at
-   topological-threshold field, NOT Schwinger 10¹⁸ V/m)
+The BRT-specific additions satisfy four conditions for empirical
+confirmation in working-physicist sense:
+
+1. BRT makes a sharp prediction (pair production at TOPOLOGICAL-
+   threshold field, sub-Schwinger by orders of magnitude)
 2. The prediction is at extraordinary scale (vacuum-energy-extraction)
-3. Mainstream alternatives predict different behavior (Schwinger
-   formula predicts no pair production at achievable fields)
-4. The experiment yields the framework's specific prediction (cascade
-   ignites at predicted field strength)
+3. Mainstream alternatives predict different behavior — Schwinger's
+   formula predicts pair production exists but at fields ~10¹⁸ V/m
+   not achievable with current technology
+4. The experiment yields BRT's specific prediction (cascade ignites
+   at the topological-threshold field strength, much lower than
+   Schwinger)
 
-This is not "consistent with" — this is **predicted uniquely by
-BRT's framework** with no competing theory making the same prediction.
-Mainstream physics treats vacuum as inert at achievable fields; only
-BRT's topological-pair-production geometry (gap149-150) predicts
-otherwise.
+This is not "consistent with" QM — it confirms QM at the existence
+level AND adds empirically anchored evidence for BRT's specific
+threshold-lowering and emission-geometry claims. The framework
+extends QM with sharper predictions that no competing theory
+currently makes at low fields.
 
 ### §14.3. What gets simultaneously anchored
 
