@@ -1,0 +1,95 @@
+{
+  "script": "gap269_fe_galaxy_clustering_super_void_test_v1.py",
+  "version": "1.0",
+  "status": "DERIVED-with-mechanism-layer-interpretation",
+  "tests_passed": 28,
+  "tests_total": 28,
+  "anchors": {
+    "gap113": "53% Fe-availability partition (32 PASS)",
+    "gap114": "BRT/MOND selection rule (39 PASS)",
+    "gap115_116": "MW Fe filter + n=4 Drake closure (39+37 PASS)",
+    "gap237": "Cold Spot -150 \u03bcK derivation (12 PASS)",
+    "gap242": "Three-epoch Cold Spot synthesis (19 PASS)",
+    "gap243": "Cold Spot amplitude (4/3)^(5/2) from PG(2, F_3) (14 PASS)",
+    "gap_temporal_confusion": "H_0 tension = 143/2048 * 4/3 = 9.31%",
+    "gap268_v1.1": "Dimensional tower filter v1.1 (46/46 PASS)"
+  },
+  "reproducibility": {
+    "verify_brt_2.2_sha": "0b292a9653d475866eed5828b6a1dea9f338ee666a4d8cd63a944a5dd04d6fe7",
+    "n_reference_galaxies": 35,
+    "n_super_voids": 4,
+    "n_lrd_candidates": 6
+  },
+  "filter1": {
+    "threshold_feh": -0.2,
+    "n_brt_class": 13,
+    "n_mond_class": 22,
+    "brt_fraction": 0.37142857142857144
+  },
+  "filter2": {
+    "brt_mean_knn_mpc": 2.700160565214308,
+    "n_mond_satellites": 18,
+    "n_mond_voids": 4,
+    "mond_satellite_mean_host_dist_mpc": 0.4093871929377946,
+    "mond_void_mean_host_dist_mpc": 159.42100976703102,
+    "void_to_satellite_ratio": 389.4137689628573,
+    "interpretation": "Fe-poor dwarf satellites orbit Fe-rich hosts (small host distance); Fe-poor void galaxies are isolated (large host distance). Fe depletion is in the voids themselves, not the satellites."
+  },
+  "filter3": {
+    "n_inside": 4,
+    "n_outside": 31,
+    "mean_feh_inside": -1.2999999999999998,
+    "mean_feh_outside": -0.61,
+    "inside_galaxies": [
+      "Bo\u00f6tes Galaxy 1",
+      "Bo\u00f6tes Galaxy 2",
+      "Eridanus dwarf",
+      "Local Void dwarf"
+    ],
+    "geometric_inside_count": 35,
+    "classification_method": "observational group labels (literature-anchored)"
+  },
+  "filter4": {
+    "n_lrds": 6,
+    "n_near_void": 4,
+    "n_far_void": 2,
+    "fraction_near_void": 0.6666666666666666,
+    "near_void_lrds": [
+      {
+        "name": "JADES-LRD-1",
+        "z": 7.5,
+        "min_sep_deg": 9.536177412833377,
+        "closest_void": "CMB Cold Spot"
+      },
+      {
+        "name": "JADES-LRD-2",
+        "z": 8.2,
+        "min_sep_deg": 9.614090385411567,
+        "closest_void": "CMB Cold Spot"
+      },
+      {
+        "name": "CEERS-LRD-1",
+        "z": 6.8,
+        "min_sep_deg": 3.309560800437438,
+        "closest_void": "Bo\u00f6tes Void"
+      },
+      {
+        "name": "PRIMER-LRD-1",
+        "z": 7.2,
+        "min_sep_deg": 9.800628824828028,
+        "closest_void": "CMB Cold Spot"
+      }
+    ]
+  },
+  "filter5": {
+    "n": 35,
+    "correlation": -0.232026199881054,
+    "mean_dist_lg_mpc": 22.915711523378416,
+    "mean_feh": -0.6888571428571428,
+    "mean_feh_inner_lg": -0.8868181818181817,
+    "mean_feh_outer_lg": -0.3538461538461538,
+    "n_inner_lg": 22,
+    "n_outer_lg": 13
+  },
+  "predictions_sha256": "6fe06c2d74ea688045d7c292e37a648bdcee7fa769cbe0f7f318e1dae7b1df29"
+}
