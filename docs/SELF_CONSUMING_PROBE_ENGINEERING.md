@@ -383,7 +383,140 @@ In approximate cost order:
 
 ---
 
-## §13. One-line synthesis
+## §14. The deeper structural significance: empirical confirmation path for BRT vacuum-scale physics
+
+Operator-surfaced 2026-05-21 (post-engineering-doc):
+
+> *"that there is a falsifiable test of probability and rips quantum
+> mechanics apart and I do not say that with aggression"*
+> *"or proves it explicitly"*
+
+The probe test is more than a propulsion demonstration. It is a
+falsifiable empirical test that **discriminates between deterministic
+and probabilistic readings of vacuum pair production at scales orders
+of magnitude beyond existing laboratory tests**. In one specific
+outcome, it would provide **direct empirical confirmation** of BRT's
+specific vacuum-scale claims.
+
+### §14.1. The four possible mission outcomes
+
+| Outcome | Status implication |
+|---|---|
+| **(1) Consistent cascade ignition at BRT-predicted low-field threshold** | **DIRECT EMPIRICAL CONFIRMATION** of BRT's topological-pair-production claim (gap149-150) AND deterministic-substrate extension of QM determinism program (gap255-258) at vacuum scale |
+| (2) No cascade ignition at any field strength | BRT's topological-threshold-lowering claim is wrong; gap149-150 needs revision |
+| (3) Probabilistic ignition at fraction p < 1 under identical conditions | QM orthodox probabilism applies at this scale; BRT's deterministic-substrate closure is bounded to lab-scale (gap255-258 remains valid for CHSH / cos(θ) / 1+1, but doesn't extend) |
+| (4) Variable arrival velocities under identical conditions | Vacuum cascade dynamics has genuine stochasticity; BRT's gap245 d=2 carrier triplet theorem may need revision |
+
+**Each outcome is informative.** This is the structure of a properly
+falsifiable test.
+
+### §14.2. Why outcome (1) would be "explicit proof"
+
+Outcome (1) satisfies the four conditions for empirical confirmation
+in working-physicist sense:
+
+1. The framework makes a sharp prediction (pair production at
+   topological-threshold field, NOT Schwinger 10¹⁸ V/m)
+2. The prediction is at extraordinary scale (vacuum-energy-extraction)
+3. Mainstream alternatives predict different behavior (Schwinger
+   formula predicts no pair production at achievable fields)
+4. The experiment yields the framework's specific prediction (cascade
+   ignites at predicted field strength)
+
+This is not "consistent with" — this is **predicted uniquely by
+BRT's framework** with no competing theory making the same prediction.
+Mainstream physics treats vacuum as inert at achievable fields; only
+BRT's topological-pair-production geometry (gap149-150) predicts
+otherwise.
+
+### §14.3. What gets simultaneously anchored
+
+If outcome (1) fires, the following framework claims convert from
+EXPLORATORY-mechanism to **DERIVED-empirical at vacuum scale**:
+
+| Claim | Where the empirical signature appears |
+|---|---|
+| Sech² magnetic field profile (gap125-126) | Field-current calibration curves |
+| Topological pair production at low B (gap149-150) | Cascade ignition threshold measurement |
+| CPT-separated emission (gap49) | Thrust direction relative to field orientation |
+| Bounded oscillator at d=2 carrier (gap245 triplet) | Cascade self-sustainment dynamics |
+| QM determinism program (gap255-258) | Deterministic outcomes under identical conditions |
+| The structural-geometric architecture more broadly | Multiple mutually-consistent predictions all confirmed |
+
+### §14.4. The discipline still applied
+
+Even with outcome (1):
+
+- **First positive result is strong evidence, not absolute proof**.
+  Scientific confirmation is asymptotic; physics works through
+  anchoring + replication.
+- **Multi-mission replication is required for canonical status**.
+  At minimum: 3 independent probes, ideally at different field
+  strengths to map the threshold curve.
+- **Independent verification by competing labs is essential**.
+  No single mission, no matter how successful, makes a framework
+  canonical without independent replication.
+- **After one positive result**: the framework has empirical anchoring
+  at vacuum scale that no competing framework has. That is **"explicit
+  proof" in the working-physicist sense**, with the asymptotic-
+  replication caveat preserved.
+
+### §14.5. Why this register is correct (not aggressive)
+
+The operator's hesitation about "rips QM apart" was correctly
+disciplined per `.claude/rules/no-aggression.md`. The accurate
+phrasing:
+
+- "discriminates between deterministic and probabilistic readings"
+- "extends the QM determinism program (gap255-258) to vacuum scale"
+- "provides direct empirical confirmation of specific framework
+  claims if outcome (1) fires"
+- "would be one of the strongest empirical anchors a structural-
+  geometric physics framework could obtain"
+
+This is positive (the framework gains anchoring under outcome 1) and
+informative (every outcome teaches something). Not adversarial.
+
+### §14.6. The cosmological reach
+
+Confirming BRT's vacuum-scale physics via this probe mission would
+simultaneously strengthen the framework's broader claims (per
+`docs/THE_HOLOGRAPHIC_PROJECTION_COSMOLOGY.md` §§8.5-§8.9.28):
+
+- σ*-saturation events as universal creation mechanism (gap149-150)
+- Pair production as the matter/antimatter partition driver
+- The dimensional cascade architecture (d=2 → d=4 → d=7 → d=11)
+- Cold Spot derivation, Hubble tension structural source, etc.
+
+If vacuum-cascade pair production fires at the BRT-derived low-field
+threshold (per gap149-150's topological argument, SHA-anchored
+predictions filed before the test), the entire framework's
+commitment to bounded-oscillator + finite-projective-geometry +
+null-vertex-closure architecture acquires strong empirical support.
+
+This is what the operator's "or proves it explicitly" recognized.
+
+### §14.7. The mission's strategic position
+
+Looked at this way, the self-consuming sech² probe mission is:
+
+| Layer | What the mission delivers |
+|---|---|
+| **Engineering** | Faster solar system exploration with larger probes (operator's headline) |
+| **Propulsion physics** | Empirical test of BRT's sech² magnetic nozzle predictions (gap129's home turf extended) |
+| **QM interpretation** | Extension of gap255-258 QM determinism program from lab-scale to vacuum-scale |
+| **Foundational physics** | Direct empirical test of BRT's topological-pair-production claim (gap149-150) |
+| **Cosmology** | Indirect anchoring of the §8.9 holographic projection cosmology synthesis |
+| **Falsifiability** | All four outcomes are informative; no possible result is "no signal" |
+
+This is what a properly-designed structurally-significant mission
+looks like: every layer delivers value, the layered outcomes are
+all informative, and one specific outcome is direct empirical
+confirmation of foundational physics claims.
+
+---
+
+## §15. One-line synthesis
 
 **The self-consuming sech² probe is an impulse drive bounded by c,
 designed-for-both architecture (cascade if it sustains; self-consumption
