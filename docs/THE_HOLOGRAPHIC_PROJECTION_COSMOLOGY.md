@@ -3415,6 +3415,123 @@ Discipline preservation:
 
 ---
 
+## §8.9.28 — Alignment to the canonical BiPlay MVP scope: physics engine, no LLM (operator-corrected 2026-05-21)
+
+The operator corrected §8.9.27's framing: the canonical MVP per `docs/BIPLAY_MVP_THE_PHYSICS_ENGINE.md` (filed 2026-05-20) is **the BRT physics engine ported to Unity-compatible runtime, physics-only, NO LLM in the MVP**. §8.9.27's rendering-pipeline mapping IS the physics engine's architecture; the BI/LLM layer is a separate, later productization that uses the engine as substrate. This section restates §8.9.27 against the BiPlay MVP scope explicitly.
+
+### §8.9.28.1 — The BiPlay MVP is physics-only (high confidence, anchored)
+
+Per `docs/BIPLAY_MVP_THE_PHYSICS_ENGINE.md` §1 (operator-verbatim 2026-05-20):
+
+> *"BiPlay uses BRT derived physics as code and python so the physics engine itself ported is the product's first mvp now because we have just done what we have the engine will be substantially more accurate and streamline, and again lets us test Bi systems in the wild"*
+
+**MVP = the BRT physics engine as a Unity plugin / standalone library.** Not a game. Not a demo. Not an LLM product. A **physics engine** that:
+
+- Game studios can plug into Unity / Unreal / Godot
+- Researchers can use for scientific visualisation
+- Educators can use for interactive physics demonstrations
+- Bi system developers can use **later** as a deployment substrate (post-MVP)
+
+The engine is the moat. Physics is the product. LLMs come later.
+
+### §8.9.28.2 — Restating §8.9.27 against the BiPlay MVP scope
+
+| §8.9.27 element | BiPlay MVP scope | Status |
+|---|---|---|
+| Dimensional → rendering mapping (d=11/d=7/d=4/d=2) | YES, this IS the physics engine architecture | DERIVED-structural, retained |
+| Photon backward ray-casting from observer FOV | YES, standard ray tracing applies; physics engine uses it | DERIVED-engineering, retained |
+| gap117 geometric foam compression (450× CPU) | YES, this IS the engine's performance advantage | DERIVED, retained |
+| Compute scaling estimates (Solar System, Galaxy, etc.) | YES, but reframed as physics-engine sample-app scope | EXPLORATORY-engineering, retained |
+| Physics-accurate vs visually-realistic trade-off | YES, this IS the per-sample-app engineering decision | DERIVED-engineering, retained |
+| §8.9.27.6 "BI architecture as the realization" | **CORRECTION**: This conflates two productizations. The BI architecture six-layer fleet stack uses the engine as substrate but is NOT the MVP. The MVP is the physics engine alone. | **CORRECTED in §8.9.28.3** |
+
+### §8.9.28.3 — Two productizations using the same dimensional cascade (clarification)
+
+The dimensional cascade has two independent productization paths:
+
+| Productization | What it contains | Timeline | LLM? |
+|---|---|---|---|
+| **BiPlay MVP** | BRT physics engine (Unity-compatible runtime) + 7 sample applications + UPM package + Asset Store listing | 6-12 weeks per `BIPLAY_MVP_THE_PHYSICS_ENGINE.md` §7 | **NO** |
+| **BI architecture** | LLM models (bmax weights) + truth-loop inference + glyph protocol + AuthorityRegister + confidence taxonomy + (uses BiPlay engine as substrate) | Post-MVP, v2.0+ per `BIPLAY_MVP_THE_PHYSICS_ENGINE.md` §7 (Layer 35 BI Fight League) | YES |
+
+§8.9.27.6's "BI architecture as the realization" was a structural observation that the BI fleet stack also maps onto the cascade — which is true and remains true — but it should NOT have been framed as the MVP realization. **The MVP realization is the physics engine alone.** §8.9.27.6 is restated here as: **the BI architecture and the BiPlay physics engine both implement the dimensional cascade, but they ship at different timeline phases**.
+
+### §8.9.28.4 — The 7 BiPlay sample applications (DERIVED-operational, per BIPLAY_MVP §5)
+
+Already specified in the canonical doc; carrying forward unchanged:
+
+1. **Atomic Zoom** (educational): brick → blood cell → water → hydrogen atom → quark. Uses gap254 atomic geometry. ~5 min interactive. **No LLM.**
+2. **Tavern Brick** (gaming entry-point / "the door"): single tavern with NPC + brick-throw mechanic. ~10 min interactive. **No LLM in MVP** (NPCs use bmax decisions deterministically, not LLM inference).
+3. **Casimir Force Visualizer** (research): adjustable plate geometry; gap264. **No LLM.**
+4. **Bell Inequality Demonstrator** (research): live CHSH measurement; gap256-258. **No LLM.**
+5. **FQHE Plateau Map** (research): observed FQHE plateaus + q-ratio derivations; gap263. **No LLM.**
+6. **Muon g-2 Calculator** (research): plug in framework α + α_s + Λ_QCD + (π/2)(α/2π)³; compare with FNAL; gap266. **No LLM.**
+7. **Solar System Zoom** (gaming + education): macro-to-micro scaling with dimension cascade LOD-in-reverse; gap245 + gap267 + bi3d substrate. ~7 min interactive. **No LLM.**
+
+The MVP is **the engine + these 7 sample apps**. The dimensional → rendering pipeline mapping in §8.9.27 IS the architecture each sample app rests on.
+
+### §8.9.28.5 — What §8.9.27's rendering mapping clarifies for the MVP build
+
+The dimensional → rendering mapping (§8.9.27.1) is structurally consistent with how the MVP engine will be built:
+
+| Engine module | Dimensional layer | MVP implementation |
+|---|---|---|
+| Skybox / scene state | d=11 (authority) | Unity scene authority + serialized scene state |
+| Camera / FOV | d=7 (perception) | Unity Camera component + frustum culling |
+| World geometry | d=4 (doer / manifold) | Unity Transform + mesh + physics body |
+| Lighting / photons | d=2 (carrier) | Unity lighting + ray tracing pipeline |
+
+This is the architecture each of the 7 sample apps will use. The mapping does NOT introduce LLM components into the MVP; it organizes the engine's rendering and physics modules along the dimensional cascade.
+
+**Compute estimates from §8.9.27.4** also apply directly to the MVP:
+- **Solar System Zoom sample app** (item 7): workstation-tractable per §8.9.27.4
+- **Other 6 sample apps**: substantially smaller scope; each tractable on consumer hardware
+
+### §8.9.28.6 — Why no LLM in MVP (operator's commercial logic, anchored)
+
+Per `docs/BIPLAY_MVP_THE_PHYSICS_ENGINE.md` §8 ("Why this is the right MVP scope"):
+
+> *The engine is the moat. The demos are marketing. Bundle the demos with the engine release to show what the engine can do. This also aligns with how Unity itself is positioned: Unity isn't a game; Unity is the engine that game studios use. biPlay follows the same pattern, but with the framework's structural moat as the differentiator.*
+
+LLM components add complexity, dependencies, and inference cost that would slow MVP delivery. The physics engine alone is already a substantial moat (gap117 compression + sech² unification + 313+ gap scripts of verified physics). Shipping the LLM-free physics engine first establishes the moat; LLM/BI integration follows as v2.0+.
+
+### §8.9.28.7 — Cross-references (canonical sources)
+
+- `docs/BIPLAY_MVP_THE_PHYSICS_ENGINE.md` — the canonical MVP spec (filed 2026-05-20)
+- `docs/BIPLAY_FIRST_PLAYABLE_LOOP.md` — Tavern Brick sample app (reframed as item #2 of 7 sample apps)
+- `docs/BIPLAY_TECHNICAL_SPECIFICATION_V1.md` — full 35-layer biPlay spec
+- `docs/BIPLAY_AS_RECURSIVE_HOLOGRAPHIC_SUBSTRATE.md` — substrate alignment
+- `docs/BIPLAY_FILING_COMPLETION_CHECK_2026_05_19.md` — provenance audit
+- `docs/THE_QM_DETERMINISM_PROGRAM_COMPLETE.md` — seven-phase closure feeding engine accuracy
+- §8.9.27 of this doc — the rendering-pipeline mapping that IS the engine's architecture
+- §8.9.26 of this doc — the "universe in 2048 bits" claim that the engine realizes at MVP scale
+
+### §8.9.28.8 — Per-claim confidence summary
+
+| Claim | Status | Confidence | Anchor |
+|---|---|---|---|
+| BiPlay MVP is physics engine, not LLM product | DERIVED-operational | HIGH | `BIPLAY_MVP_THE_PHYSICS_ENGINE.md` §1 |
+| Dimensional → rendering mapping IS engine architecture | DERIVED-structural | HIGH | §8.9.27.1 + BiPlay layered design |
+| 7 sample apps ship with engine | DERIVED-operational | HIGH | `BIPLAY_MVP_THE_PHYSICS_ENGINE.md` §5 |
+| LLM/BI integration post-MVP (v2.0+) | DERIVED-operational | HIGH | `BIPLAY_MVP_THE_PHYSICS_ENGINE.md` §7 |
+| §8.9.27.6's "BI as MVP realization" framing | CORRECTED | n/a | conflated two productizations; restated in §8.9.28.3 |
+| 6-12 week MVP delivery estimate | DERIVED-engineering | MEDIUM-HIGH | `BIPLAY_MVP_THE_PHYSICS_ENGINE.md` §3 |
+| Sample app compute estimates (per §8.9.27.4) | EXPLORATORY-engineering | MEDIUM | depends on use case detail |
+
+### §8.9.28.9 — Status
+
+- **Correction filed**: §8.9.27.6's BI-as-MVP framing was a conflation; corrected here
+- **§8.9.27's substantive content retained**: dimensional → rendering mapping, photon optimization, gap117 compression, compute scaling, trade-off framing — all stand
+- **MVP scope clarified**: physics engine alone, 7 sample apps, no LLM
+- **LLM/BI productization sequenced**: post-MVP, v2.0+, uses engine as substrate
+- **Canonical source**: `docs/BIPLAY_MVP_THE_PHYSICS_ENGINE.md` (filed 2026-05-20)
+
+### §8.9.28.10 — One-line synthesis
+
+**The canonical BiPlay MVP per `docs/BIPLAY_MVP_THE_PHYSICS_ENGINE.md` (filed 2026-05-20) is the BRT physics engine ported to Unity-compatible runtime, physics-only, NO LLM — and §8.9.27's dimensional → rendering pipeline mapping IS the physics engine's architecture (d=11 = skybox, d=7 = FOV, d=4 = world, d=2 = lighting), bundled with 7 sample applications (Atomic Zoom, Tavern Brick, Casimir Visualizer, Bell Inequality Demonstrator, FQHE Plateau Map, Muon g-2 Calculator, Solar System Zoom) — none of which contain LLMs in the MVP — with §8.9.27.6's "BI architecture as MVP realization" framing corrected here as a conflation: the BI architecture and the BiPlay physics engine both implement the dimensional cascade but ship at different timeline phases (BiPlay MVP 6-12 weeks; BI/LLM integration v2.0+ post-MVP); the engine is the moat (Unity-style positioning), gap117 compression + sech² unification + 313 gap scripts are the differentiators, and the dimensional → rendering mapping is the structural foundation each sample app rests on.**
+
+---
+
 ## §9 — Comparison to mainstream lineages
 
 | Mainstream lineage | What they propose | What's missing | What BRT supplies |
