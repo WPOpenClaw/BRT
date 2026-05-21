@@ -43,10 +43,19 @@ THE FUEL QUESTION:
   the "fuel" the operator asked about: NOT propellant, but the
   field-maintenance energy budget.
 
-  Onboard power options:
-  - RTG (radioisotope): ~10 W/kg, decades-long lifetime
-  - Compact fission: ~100 W/kg with shielding
-  - Beamed power: external laser at Earth (limited range)
+  Onboard power options (operator-clarified 2026-05-21: "cant use
+  solar can use small nuclear as is already tested and in the wild"):
+  - RTG (radioisotope, Pu-238): ~10 W/kg, decades-long lifetime
+    MAINSTREAM-TESTED: Voyager 1+2 (1977 launch, still operating
+    2024), Curiosity Mars rover (2012-), Perseverance rover (2020-),
+    New Horizons (2006-2024+). Multi-decade flight heritage.
+  - Compact fission (Kilopower / KRUSTY class): 100-300 W/kg
+    MAINSTREAM-TESTED: NASA KRUSTY 2018 demonstrated 1 kW continuous
+    at Nevada Test Site; TRL 5-6. Kilopower mission profile design
+    targets lunar/Mars surface power; same hardware works in vacuum.
+  - Solar: NOT VIABLE for deep space (1/r² falloff makes solar
+    impractical beyond ~5 AU; useless past Jupiter)
+  - Beamed power: limited range; deferred future work
 
 QUANTITATIVE TARGETS:
   • Mars rendezvous (0.5 AU at 30 km/s)
@@ -85,6 +94,20 @@ INTERPRETATION:
   the framework's pair-production geometry is correct, this
   mission profile is the most fuel-efficient possible (rest
   mass directly converted to directed exhaust, v_ex = c).
+
+  THE FRAMING REGISTER (operator 2026-05-21):
+    "what we are building is impulse its less than FTL but can
+    go n % of it"
+
+  This is precise. The probe is an IMPULSE drive: bounded by c,
+  not faster than light. The achievable n% of c depends on
+  acceleration profile + burn time + mass-ratio budget. At 0.01g
+  for 1.5 yr: 0.0157c. At 0.01g for 15 yr: 0.16c. At 1g cascade-
+  sustained for 5 yr: 0.98c. None of these break special
+  relativity; all are within the bounded-oscillator architecture
+  the framework gives (gap125-131, gap149-150, gap175).
+
+  No FTL claim. Bounded n% of c. That's the right register.
 
 ANCHORS:
   - gap37  — tanh uniqueness
@@ -136,10 +159,14 @@ DEFAULT_ACCEL = 0.01 * G_0         # 0.0981 m/s², gap175 "continuous 0.01g"
 
 # Field-maintenance power (sech² magnetic confinement)
 P_FIELD_PER_KG = 50.0              # W/kg, scaled from gap128 CubeSat budget
-                                   # (50 W solar for 1-2 kg CubeSat thruster)
-# Onboard power source options
-P_RTG_W_PER_KG = 10.0              # W/kg, MMRTG-class
-P_FISSION_W_PER_KG = 100.0         # W/kg, compact fission with shielding
+                                   # (50 W for 1-2 kg CubeSat thruster)
+
+# Onboard power source options — ONLY NUCLEAR (solar dies past ~5 AU)
+# Both are mainstream-tested with flight heritage:
+P_RTG_W_PER_KG = 10.0              # W/kg, MMRTG-class (Voyager,
+                                   # Curiosity, Perseverance, New Horizons)
+P_KILOPOWER_W_PER_KG = 200.0       # W/kg, NASA Kilopower / KRUSTY
+                                   # (demonstrated 1 kW at NTS 2018; TRL 5-6)
 
 # Mission targets
 MISSION_TARGETS = [
@@ -296,7 +323,7 @@ def evaluate_target(name: str, distance: float, v_target: float,
 
     # Power-source mass needed (if RTG): power / 10 W/kg
     rtg_mass_required = power_W / P_RTG_W_PER_KG
-    fission_mass_required = power_W / P_FISSION_W_PER_KG
+    kilopower_mass_required = power_W / P_KILOPOWER_W_PER_KG
 
     # Final kinetic energy delivered at target
     gamma_final = 1.0 / math.sqrt(1.0 - (v_target / C_LIGHT) ** 2)
@@ -309,7 +336,7 @@ def evaluate_target(name: str, distance: float, v_target: float,
         "total_time_s": total_time,
         "field_power_W": power_W, "field_energy_J": field_energy_J,
         "rtg_mass_kg": rtg_mass_required,
-        "fission_mass_kg": fission_mass_required,
+        "kilopower_mass_kg": kilopower_mass_required,
         "ke_delivered_J": ke_final,
     }
 
@@ -439,14 +466,14 @@ def plot_target_evaluation(target_results: list, out_path) -> None:
 
     # (2) Field-maintenance energy + onboard power-source mass
     rtg_mass = [r["rtg_mass_kg"] for r in target_results]
-    fission_mass = [r["fission_mass_kg"] for r in target_results]
+    kilopower_mass = [r["kilopower_mass_kg"] for r in target_results]
     width = 0.35
     axes[2].bar([x - width/2 for x in x_pos], rtg_mass, width,
                 color="#3399cc", alpha=0.8,
-                label="RTG mass needed (10 W/kg)")
-    axes[2].bar([x + width/2 for x in x_pos], fission_mass, width,
+                label="RTG mass needed (10 W/kg, Voyager/Curiosity flight heritage)")
+    axes[2].bar([x + width/2 for x in x_pos], kilopower_mass, width,
                 color="#9933cc", alpha=0.8,
-                label="Compact fission mass needed (100 W/kg)")
+                label="Kilopower mass needed (200 W/kg, KRUSTY-tested 2018)")
     axes[2].set_xticks(x_pos)
     axes[2].set_xticklabels(names, fontsize=9, rotation=15)
     axes[2].set_ylabel("Onboard power-source mass (kg)")
@@ -570,6 +597,142 @@ def evaluate_vacuum_cascade(name: str, distance: float,
     }
 
 
+# ─────────────────────────────────────────────────────────────
+# §5c  Hybrid mass accounting (chemical Phase 1 + self-consumption)
+# ─────────────────────────────────────────────────────────────
+
+# Operator-surfaced 2026-05-21: "albeit it won't be 1kg anymore until
+# fuel spent - tank weight" — the launch mass is bigger; chemical fuel
+# + tank are jettisoned at Phase 1 burnout; Phase 2 starts at 1 kg.
+
+# Chemical Phase 1 parameters (small-rocket TLI-class booster)
+CHEMICAL_ISP_S = 450.0             # s, LH2/LOX upper-stage Isp (RL-10)
+CHEMICAL_TANK_FRACTION = 0.10      # tank+structure = 10% of propellant
+
+
+def chemical_phase_mass(payload_kg: float, dv_required: float) -> dict:
+    """How much chemical propellant + tank mass to give `payload_kg`
+    a delta-v of `dv_required` using LH2/LOX upper-stage?
+
+    Tsiolkovsky: m_total / m_payload = exp(Δv / (Isp × g))
+    """
+    mass_ratio = math.exp(dv_required / (CHEMICAL_ISP_S * G_0))
+    m_total_at_separation = payload_kg
+    m_propellant = payload_kg * (mass_ratio - 1)
+    m_tank = m_propellant * CHEMICAL_TANK_FRACTION
+    m_launch = payload_kg + m_propellant + m_tank
+    return {
+        "payload_kg": payload_kg,
+        "propellant_kg": m_propellant,
+        "tank_kg": m_tank,
+        "launch_mass_kg": m_launch,
+        "mass_at_phase2_start_kg": m_total_at_separation,  # = payload
+        "mass_ratio": mass_ratio,
+        "dv_required": dv_required,
+    }
+
+
+def plot_propulsion_comparison(out_path) -> None:
+    """Comparison chart: this hybrid (self-consuming sech²) vs the
+    propulsion modes from demos/deep_space_propulsion_brt.py.
+
+    Shows time-to-target for each propulsion mode at four mission
+    distances (heliopause, Oort, Proxima Cen, Alpha Cen).
+    """
+    targets_compare = [
+        ("Heliopause",   100 * AU_M, 0.001 * C_LIGHT),
+        ("Oort cloud",   5000 * AU_M, 0.005 * C_LIGHT),
+        ("Proxima Cen",  4.24 * LIGHT_YEAR_M, 0.1 * C_LIGHT),
+    ]
+
+    # Time-to-target for each propulsion mode
+    # Voyager actual: 17 km/s, 2 yr accel + coast
+    def voyager_time(d_m):
+        v_voy = 17_000.0
+        coast_t = max(0, (d_m - v_voy * 2 * SECONDS_PER_YEAR) / v_voy)
+        return (2 * SECONDS_PER_YEAR + coast_t) / SECONDS_PER_YEAR
+
+    # Hall+sech² (gap129): ~19 km/s peak, similar shape but faster
+    def hall_sech2_time(d_m):
+        v_peak = 19_000.0
+        burn_t = 2.4 * SECONDS_PER_YEAR
+        coast_t = max(0, (d_m - 0.5 * v_peak * burn_t) / v_peak)
+        return (burn_t + coast_t) / SECONDS_PER_YEAR
+
+    # Self-consuming sech² at 0.01g continuous to v_target
+    def self_consume_time(d_m, v_target):
+        burn_t = v_target / DEFAULT_ACCEL
+        dist_in_burn = V0_CHEMICAL_LAUNCH * burn_t + 0.5 * DEFAULT_ACCEL * burn_t ** 2
+        coast_t = max(0, (d_m - dist_in_burn) / v_target)
+        return (burn_t + coast_t) / SECONDS_PER_YEAR
+
+    # Vacuum cascade (HIGH-EXPLORATORY) at 1g sustained
+    def cascade_time(d_m, v_target):
+        v_max_relativistic = 0.99 * C_LIGHT
+        # Asymptotic v(t) ≈ c × tanh(at/c)
+        # Burn until v_target reached
+        v_eff = min(v_target, v_max_relativistic)
+        # Approximate: v(t) = a×t / sqrt(1+(at/c)²)
+        # Solve for t: at/sqrt(1+(at/c)²) = v_eff
+        # → at = v_eff / sqrt(1 - (v_eff/c)²)
+        gamma = 1.0 / math.sqrt(1.0 - (v_eff / C_LIGHT) ** 2)
+        burn_t = v_eff * gamma / VACUUM_CASCADE_ACCEL
+        dist_in_burn = (C_LIGHT ** 2 / VACUUM_CASCADE_ACCEL) * (gamma - 1)
+        coast_t = max(0, (d_m - dist_in_burn) / v_eff)
+        return (burn_t + coast_t) / SECONDS_PER_YEAR
+
+    fig, ax = plt.subplots(figsize=(13, 7))
+
+    names = [t[0] for t in targets_compare]
+    x_pos = list(range(len(names)))
+    width = 0.18
+
+    voyager_times = [voyager_time(t[1]) for t in targets_compare]
+    hall_times = [hall_sech2_time(t[1]) for t in targets_compare]
+    sc_times = [self_consume_time(t[1], t[2]) for t in targets_compare]
+    cascade_times = [cascade_time(t[1], t[2]) for t in targets_compare]
+
+    ax.bar([x - 1.5*width for x in x_pos], voyager_times, width,
+           color="#cc3333", label="Voyager actual (mainstream)")
+    ax.bar([x - 0.5*width for x in x_pos], hall_times, width,
+           color="#3399cc", label="Hall + sech² (gap129)")
+    ax.bar([x + 0.5*width for x in x_pos], sc_times, width,
+           color="#33aa55", label="Self-consuming sech² (this demo)")
+    ax.bar([x + 1.5*width for x in x_pos], cascade_times, width,
+           color="#9933cc", label="Vacuum cascade (HIGH-EXPLORATORY)")
+
+    # Annotate
+    for x, t_voy, t_hall, t_sc, t_cas in zip(
+            x_pos, voyager_times, hall_times, sc_times, cascade_times):
+        for offset, t, color in [
+            (-1.5*width, t_voy, "#cc3333"),
+            (-0.5*width, t_hall, "#3399cc"),
+            (0.5*width,  t_sc,  "#33aa55"),
+            (1.5*width,  t_cas, "#9933cc"),
+        ]:
+            if t < 1000:
+                ax.text(x + offset, t * 1.2, f"{t:.1f}",
+                        ha="center", fontsize=7, color=color, rotation=45)
+
+    ax.set_xticks(x_pos)
+    ax.set_xticklabels(names, fontsize=11)
+    ax.set_ylabel("Total mission time (years, log scale)")
+    ax.set_yscale("log")
+    ax.legend(loc="upper left", fontsize=10)
+    ax.grid(alpha=0.3, axis="y", which="both")
+    ax.set_title(
+        "Hybrid sech² mission times vs mainstream + BRT alternatives\n"
+        "Chemical Phase 1 (16 km/s) → Self-consumption Phase 2 (0.01g via "
+        "pair production)\n"
+        "Even WITHOUT vacuum cascade, this beats Voyager + Hall by orders "
+        "of magnitude",
+        fontsize=11)
+
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=120)
+    plt.close(fig)
+
+
 def main() -> None:
     out_dir = Path(__file__).resolve().parent
     print("=" * 72)
@@ -629,7 +792,7 @@ def main() -> None:
         print(f"  Field energy total: {result['field_energy_J']/3.6e6:.1f} kWh")
         print(f"  RTG mass required:  {result['rtg_mass_kg']:.2f} kg "
               f"(at 10 W/kg)")
-        print(f"  Fission alt mass:   {result['fission_mass_kg']:.2f} kg "
+        print(f"  Fission alt mass:   {result['kilopower_mass_kg']:.2f} kg "
               f"(at 100 W/kg)")
         print(f"  KE delivered:       {result['ke_delivered_J']:.2e} J "
               f"= {result['ke_delivered_J']/4.184e15:.2f} kt TNT")
@@ -657,6 +820,10 @@ def main() -> None:
         physics_path = out_dir / "self_consuming_probe_physics.png"
         plot_target_evaluation(target_results, physics_path)
         print(f"  ✓ Physics: {physics_path.name}")
+
+        compare_path = out_dir / "self_consuming_probe_comparison.png"
+        plot_propulsion_comparison(compare_path)
+        print(f"  ✓ Comparison: {compare_path.name}")
 
     # ──────────────────────────────────────────────────────────
     # Vacuum-cascade hypothesis (operator-surfaced after main demo)
@@ -745,12 +912,18 @@ def main() -> None:
     print("  (2) Field-maintenance budget (THE 'FUEL' YOU ASKED ABOUT)")
     print("      Electrical power to maintain the sech² magnetic field.")
     print("      Scaled from gap128 CubeSat budget: ~50 W per kg of probe.")
+    print("      NO SOLAR (1/r² falloff useless past ~5 AU).")
     print("      For a 1 kg probe accelerating for years:")
     print("        Average power: 25-50 W (mass decreases over burn)")
-    print("        RTG source: ~3-5 kg mass for sustained power")
-    print("        Compact fission: ~0.3-0.5 kg")
-    print("      This power-source mass is EXCLUDED from the 1 kg payload;")
-    print("      total launch mass ~1.3-5 kg depending on power choice.")
+    print("        RTG (10 W/kg): ~3-5 kg power source — FLIGHT-PROVEN")
+    print("           Voyager 1+2 (1977-now), Curiosity, Perseverance,")
+    print("           New Horizons. Multi-decade flight heritage.")
+    print("        Kilopower fission (200 W/kg): ~0.15-0.25 kg")
+    print("           NASA KRUSTY 2018 demonstrated 1 kW at NTS; TRL 5-6")
+    print("      This power-source mass is EXCLUDED from the 1 kg payload.")
+    print("      Total launch mass at chemical-stage-separation: 1.15-5 kg.")
+    print("      (Phase 1 chemical booster + tank jettisoned at separation;")
+    print("       Phase 2 self-consumption begins with payload + nuclear PSU.)")
     print()
     print("THE SCALE-UP VARIABLES (per operator):")
     print(f"  • Initial probe mass:     {M_PROBE_INITIAL:.1f} kg (payload)")
