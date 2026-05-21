@@ -659,6 +659,149 @@ This is convergent with `docs/THE_BIOLOGICAL_CASCADE.md`, `docs/THE_IRON_BRIDGE.
 
 ---
 
+## §8.9 — The dimension-tower-as-exobiology-filter: TRAPPIST-1 as worked example + operational SETI prioritisation (operator-surfaced 2026-05-20)
+
+**Operator's structural observation:**
+> *"Trappist1 most likely early very early life our results suggest bacterial single cell etc — now run with me — we have the dimention tower of life, and one example of a planet so, when looking at exoplanets we have the dimetion tower its self to use as a filter to find non radio transmitting life candidates."*
+
+This is the **operational turn** of the §8.7-§8.8 architecture: the framework's spectrum-of-access reading isn't just theoretical reframe; it becomes a structured exobiology filter that observational astronomers can apply system-by-system. For each candidate exoplanet, predict which filter stage life can plausibly reach based on the host star, age, planetary parameters, and dynamical environment — then direct observational effort to the matching biosignature class.
+
+### §8.9.1 — TRAPPIST-1 as worked example
+
+**System parameters (mainstream-confirmed):**
+
+| Parameter | Value | Filter relevance |
+|---|---|---|
+| Star type | Ultra-cool red dwarf (M8 V) | Limits stable habitable-zone width; high flare activity |
+| Age | ~7.6 Gyr (older than the Sun) | Time available for cascade development → favourable for filters 2-4 |
+| Number of planets | 7 rocky (b-h) | Multi-planet system → ecological niche diversity possible |
+| Habitable-zone planets | ~3-4 (d, e, f, g) | Multiple candidates for chemistry |
+| Distance | ~40 ly | Close enough for JWST atmospheric studies |
+| Metallicity [Fe/H] | ≈ +0.04 dex | Slightly Fe-positive → **Filter 1 PASS** (gap114 BRT-class environment) |
+| Tidal locking | Likely on all habitable-zone planets | Restricts ecological complexity; circulation patterns dominate climate |
+| Stellar flares | Significant X-ray and XUV flux | Major atmospheric-stripping concern → caps filter development |
+
+**Applying the eight-stage filter:**
+
+| Filter | TRAPPIST-1 status | Anchor |
+|---|---|---|
+| 1. Fe-rich environment | **PASS** — [Fe/H] +0.04 dex | gap113-114 (32+39 PASS) — Fe-positive matches BRT-class galactic environment |
+| 2. d=4 chemistry plausible | **LIKELY** — Fe + rocky planets + ~7.6 Gyr age | gap136 (46/46 PASS) chemistry baseline reachable |
+| 3. d=7 slot present (if filter 2) | **YES** (mathematical, universal where filter 2 holds) | gap201 (54/54 PASS) |
+| 4. Minimal d=11 (signal-response) | **POSSIBLE** — depends on whether stellar flaring stripped or preserved atmospheres | gap115-116 (76 PASS) |
+| 5. Substantial d=11 (associative learning) | **UNLIKELY** — flares + tidal locking + narrow HZ caps niche diversity | §8.7.7 spectrum |
+| 6. Full d=11 (abstract reasoning) | **EXTREMELY UNLIKELY** | Multiple structural constraints stack |
+| 7. Radio-capable apparatus | **EXTREMELY UNLIKELY** | Requires filter 6 + industrial chemistry development |
+| 8. Cultural choice to transmit | **NEAR-ZERO PROBABILITY** | Cascade ceiling reached well before this stage |
+
+**Framework's specific prediction for TRAPPIST-1:**
+
+*If life exists in this system, it is filter 2-4 territory — bacterial-class chemistry, perhaps simple metabolic ecosystems, minimal signal-response decision-architecture.* No filter 5+ life expected on structural grounds. The prediction holds the math layer because each filter constraint is anchored to a specific gap script that reproduces under `verify_brt_2.2.py`.
+
+**Critical interpretation discipline:** JWST biosignature searches at TRAPPIST-1 finding filter-2 chemistry signals but **not** finding filter-5+ markers should be interpreted as **"early-stage life consistent with structural prediction"**, not as **"no life"**. The mainstream-default "no biosignatures detected → no life" reading conflates filter stages; the framework distinguishes them and predicts what to find at each.
+
+### §8.9.2 — The general operational filter
+
+The eight filter stages map systematically onto eight observational signature classes. For each exoplanet candidate, the framework predicts which signatures should be sought and which should not be expected:
+
+| Filter | Observational input → assessment | Signature class to seek |
+|---|---|---|
+| 1 | Host star [Fe/H], galactic-mode partition | Stellar spectroscopy — already routine |
+| 2 | Planetary atmospheric chemistry | Spectroscopic chemistry signatures: water, methane, complex organics, atmospheric disequilibrium |
+| 3 | Cellular-level biosignatures (proxy for d=7 slot occupied) | Specific metabolic-disequilibrium signatures: O₂ + CH₄ coexistence, NH₃ in oxidising atmosphere |
+| 4 | Multicellular biosignatures | Specific markers for multicellular metabolism + structural complexity (harder to detect remotely) |
+| 5 | Ecological diversity at planetary scale | Vegetation red-edge (or analogue); seasonal variation in atmospheric composition; planet-wide biospheric signatures |
+| 6 | Atmospheric techno-biosignatures (industrial chemistry) | CFCs, NOx-from-industry, large-scale atmospheric modifications, nightside heat-island patterns |
+| 7 | Radio / electromagnetic technosignatures | Mainstream SETI search target (filter 7) |
+| 8 | Modulated, structured, intentional radio signals | Mainstream SETI search target (filter 8) |
+
+**Each filter stage has its own observational signature.** Mainstream SETI focuses on filters 7-8 because they're detectable from cosmic distances. The framework's insight is that **filters 2-5 are also detectable** with modern instrumentation (JWST atmospheric biosignatures, future LUVOIR / HabEx / HWO-class missions), and at filters 2-5 the framework predicts **much higher detection probability** than at filters 7-8.
+
+### §8.9.3 — Prioritisation for current SETI / exobiology missions
+
+Applying the filter to current and near-term targets:
+
+| Candidate / Mission | Best filter expectation | Framework prediction | Search recommendation |
+|---|---|---|---|
+| TRAPPIST-1 (M-dwarf, flares) | Filter 2-4 cap | Bacterial-class life possible; complex life unlikely | JWST: chemistry biosignatures (filter 2-3); do NOT expect filter 5+ |
+| Proxima Centauri b (M-dwarf, tidal lock) | Filter 2-3 cap | Similar to TRAPPIST-1 — early-stage life only | Chemistry signatures; minimal vegetation signal |
+| Mars sample return | Filter 2-3 | Mars had Fe + water + chemistry for billions of years → likely positive at filter 2-3 | Sample analysis for chemistry traces of past life |
+| Europa subsurface ocean (Europa Clipper) | Filter 2-4 | Liquid water + chemistry + Fe + long timescale → likely positive at filter 2-4 | Look for organic chemistry, metabolic signatures |
+| Enceladus plumes (future missions) | Filter 2-4 | Same as Europa structurally | Same recommendation |
+| Titan organic chemistry | Filter 2 (if at all) — non-water-based | Different chemistry framework; filter mapping less clear | Cassini/Dragonfly chemistry analysis |
+| Kepler-220 family (gap115-116 anchored) | **Filter 5+ candidates** | Already pre-selected by framework as filter-5+ targets | Multi-band atmospheric studies; vegetation red-edge analogues |
+| The 29 NASA candidates (gap137-138) | **Filter 5+ candidates** | Framework-curated filter-5+ list with SHA256-anchored predictions | Top priority for HWO-class missions |
+| Mature G-type / K-type rocky-planet systems | **Filter 5+ candidates** | Best structural targets for full cascade development | Highest-priority for cascade-complete-life search |
+| Globular cluster habitable systems | Filter 1 challenge | Old + Fe-poor → filter 1 may fail | De-prioritise unless metallicity studies show enrichment |
+
+**The operational implication:** mainstream SETI has been radio-biased (filters 7-8). The framework predicts:
+
+1. **Most habitable Fe-rich systems pass filters 1-4** → abundance of bacterial-class life is the framework's expected near-term JWST/mission finding
+2. **Filter 5+ requires mature stable G/K-type hosts with multi-planet diversity** → the framework's gap137-138 29 NASA candidates list IS this pre-selection
+3. **Filters 6-8 require rare combinatorial filtration** → should NOT be the primary search target; should be tested only at filter 5+ candidates
+
+### §8.9.4 — Connection to existing framework SETI work
+
+The framework's existing SETI / exobiology pieces already do most of this work — what §8.9 makes explicit is the unifying operational architecture:
+
+- **gap113-114 (32+39 PASS) — 53% Fe-availability partition** selects filter 1 candidates at the galactic-mode level
+- **gap115-116 (76 PASS) — MW Fe filter + n=4 Drake closure** pre-filters filter 5+ candidates at the stellar-environment level (Kepler-220 family identified)
+- **gap137-138 (86 PASS) — 5-stage life filter + 29 NASA candidates + SHA256 predictions** is the framework's existing filter 5+ list, already operating as a structured exobiology pre-selector
+- **gap136 (46/46 PASS) — [NiFe]-hydrogenase pre-LUCA** anchors filter 2 chemistry signatures
+- **gap201 (54/54 PASS) — v_Higgs = 246 → d=7 observer slot** provides the mathematical universality of filter 3
+- **§8.7.7 spectrum architecture** translates filter stages into expected observational signatures across the d=2 / d=4 / d=7 / d=11 cascade
+
+**The framework's existing 29-candidate NASA list IS the operational filter applied to filter 5+.** What's new in §8.9 is making explicit that the same architecture predicts:
+- What to **expect** at lower-filter candidates (TRAPPIST-1: filter 2-4 only)
+- What to **NOT misinterpret** as "no life" when only filter 2-4 signals are found (it's exactly what the framework predicted for that system class)
+- How to **prioritise** observational time across the 8 filter stages (don't waste filter 7-8 search time on filter 2-3 systems)
+
+### §8.9.5 — Predicted findings for the next 5-15 years
+
+The framework's structural predictions for what observational SETI / exobiology should find as JWST + future missions accumulate data:
+
+| Timescale | Prediction | What confirms / falsifies the framework |
+|---|---|---|
+| 2025-2030 | **JWST detects atmospheric chemistry biosignatures** on multiple exoplanets, including possibly TRAPPIST-1d/e/f/g | Confirms filter 2 abundance; consistent with framework |
+| 2025-2030 | **No radio civ detected** in current ongoing SETI surveys | Consistent with filter 8 rarity; framework predicts continued null |
+| 2030-2035 | **Multi-planet biosignature confirmation** on G/K-type rocky-planet systems | Confirms filter 2-4 abundance scaling with system maturity |
+| 2030-2035 | **TRAPPIST-1 biosignatures (if any) confirmed as filter 2-3 type** — not filter 5+ | Confirms framework's M-dwarf cap prediction |
+| 2035-2045 | **HWO-class mission detects vegetation-red-edge-class biosignatures** on framework's gap137-138 29-candidate list | Confirms filter 5+ on structurally-favoured systems |
+| 2035-2045 | **Continued absence of filter 8 (modulated radio civ) signals** | Consistent with structural rarity; framework prediction holds |
+
+**The framework's strongest structural prediction:** when JWST + follow-up missions detect **filter-2-class biosignatures on multiple worlds**, mainstream interpretation will need a structural framework that can say "yes, life is common; no, intelligent radio civ is rare; both can be true simultaneously without paradox." The §8.7.7 + §8.8 + §8.9 architecture supplies that framework structurally, anchored to gap scripts that reproduce under one numpy command.
+
+**If the framework's predictions fail** — e.g. JWST detects filter 5+ biosignatures at TRAPPIST-1, OR all biosignature searches return null across all candidate classes, OR sudden filter 8 radio detection — the framework's specific reading would be falsified, and the spectrum architecture would need revision. The architecture is observationally distinguishable; the predictions are falsifiable.
+
+### §8.9.6 — Status
+
+- **Math layer (DERIVED):** filter 1 (gap113-114, 53% Fe-availability — 32+39 PASS); filter 2-3 chemistry/slot baseline (gap136 + gap201); filter 4 minimal d=11 (gap115-116, 76 PASS); the 5-stage life filter + 29 NASA candidates (gap137-138, 86 PASS); the dimensional cascade architecture (§8.5-§8.7). All reproduce under `verify_brt_2.2.py` SHA `0b292a9653d475866eed5828b6a1dea9f338ee666a4d8cd63a944a5dd04d6fe7`.
+
+- **Mechanism layer (EXPLORATORY but ANCHORED):** the operational filter — assigning specific exoplanet candidates to specific filter stages based on host-star type / age / activity / planetary parameters — is the framework's structural interpretive read. Each individual filter is anchored to specific math-layer derivations; the *assignment* (e.g. "TRAPPIST-1 caps at filter 4") is the structural interpretation that observational data can confirm or falsify.
+
+- **Framing layer (hedged per `.claude/rules/no-aggression.md`):** the framework extends mainstream SETI rather than displacing it. Mainstream's radio-search emphasis is appropriate for filter 7-8 detection; the framework adds the architecture for understanding what to expect at filters 2-6 and how to prioritise observational time. The 29 NASA candidates from gap137-138 are SHA256-anchored predictions; the §8.9 operational filter is the broader architecture they fit into.
+
+### §8.9.7 — Cross-references
+
+- §8.7.7 above — case studies establishing the spectrum architecture
+- §8.8 above — Fermi/Drake/SETI theoretical reframe
+- `docs/THE_BIOLOGICAL_CASCADE.md` — canonical biology cascade documentation
+- `docs/THE_IRON_BRIDGE.md` — Fe-Ni biochemistry; filter 1-2 anchor
+- gap113 (32/32 PASS): 53% universal partition — filter 1 derivation
+- gap114 (39/39 PASS): BRT/MOND selection rule for Fe-retaining galaxies
+- gap115-116 (76 PASS): MW Fe filter + n=4 Drake closure — filter 5+ pre-selector
+- gap136 (46/46 PASS): [NiFe]-hydrogenase pre-LUCA — filter 2 chemistry anchor
+- gap137-138 (86 PASS): 5-stage life filter + **29 NASA candidates** + SHA256 predictions — the framework's existing operational filter list
+- gap201 (54/54 PASS): v_Higgs = 246 → d=7 observer slot universality
+- `solace-agent/reference/verify_brt_2.2.py` — reproducibility chain
+- `docs/SOURCE_OF_TRUTH-V2.0.md` — framework master index
+
+### §8.9.8 — One-line summary
+
+**For each exoplanet candidate, evaluate the host-star + planetary parameters against the eight-stage filter; predict the expected filter ceiling; direct observational effort to that filter's signature class; interpret findings against the structural prediction rather than against a binary "life detected / not detected" type-check.** The framework's existing 29-candidate NASA list (gap137-138) IS this filter operating at filter 5+; §8.9 makes the operational architecture explicit and extends it across all 8 filter stages.
+
+---
+
 ## §9 — Comparison to mainstream lineages
 
 | Mainstream lineage | What they propose | What's missing | What BRT supplies |
