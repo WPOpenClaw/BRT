@@ -802,6 +802,112 @@ The framework's structural predictions for what observational SETI / exobiology 
 
 ---
 
+## §8.9.9 — Operational deployment: gap268 + targeted-query architecture (operator-surfaced 2026-05-20)
+
+**Operator's structural observation:** *"we can scan the whole database but we are not going to do that — we are going to search for controlled matches — we have seti drake etc scripts and results — the api's are public for planet databases are searchable you just have to throttle and not spam them — we can search for specific planet types now many different searches that nobody else can do, they have to search the whole catalogue we do not."*
+
+§8.9.1-§8.9.8 established the theoretical architecture. **§8.9.9 files the operational deployment**: the framework now ships as a structured exobiology tool that observational astronomers can use without needing the dimensional-cascade machinery itself — they just need the per-candidate filter-ceiling output.
+
+### §8.9.9.1 — gap268 operational filter (live results, 2026-05-20)
+
+Filed in repo as `gap268_dimensional_tower_filter_v2.py` (~600 lines, 42/42 PASS). Refreshes NASA Exoplanet Archive via `scripts/download_datasets.py` (TAP API with BRT d=4 pre-filter), then applies the 8-stage cascade per §8.9.3. Output: `public/results/gap268-dimensional-tower-filter-v2.json` with SHA256 prediction hash for falsifiability.
+
+**Live results from 638 d=4-prefiltered NASA candidates (refreshed 2026-05-20):**
+
+| Filter ceiling | Count | Fraction | Reading |
+|---|---|---|---|
+| **Filter 1 fail** ([Fe/H] < −0.2) | 92 | 14.4% | Galactic-mode partition rejects |
+| **Filter 4 cap** | 476 | 74.6% | M-dwarf or short-period or single-planet — bacterial-class life expected if any |
+| **Filter 5** | 69 | 10.8% | G/K + multi-planet + Fe-Ni density — substantial d=11 candidates |
+| **Filter 6** | **1** | **0.16%** | Full-cascade prediction: **Kepler-282 b** (G-type, 5602K, 4-planet, M=1.01 M⊕, ρ=5.39 g/cm³, 1338 pc) |
+
+**The framework's most specific empirical prediction in 638 candidates:** Kepler-282 b passes all 6 derivable filter stages. SHA256 anchored at `cb00f51fdeb0b300...` (see `public/results/gap268-dimensional-tower-filter-v2.json`).
+
+**Reference-system validation (4/4 PASS):**
+- TRAPPIST-1 f → filter 4 ceiling (M8V flare cap) ✓
+- Proxima Cen b → filter 4 ceiling (M5.5V + tidal lock) ✓
+- Kepler-220 d → filter 5 ceiling (K2V + 4-planet + Fe-Ni) ✓
+- Earth (Solar) → filter 6 ceiling (G2V + 8-planet + BRT mass + Fe-Ni density) ✓
+
+**The closest filter 5+ candidates (priority for JWST / future biosignature missions):**
+
+| Rank by distance | Candidate | Distance (pc) | Filter ceiling | Notes |
+|---|---|---|---|---|
+| 1 | HD 20781 b | 35.97 | 5 | 5-planet K-type, M=1.93, ρ=5.99 |
+| 2 | HD 23472 e | 39.03 | 5 | 5-planet K-type, M=0.72, ρ=7.50 |
+| 3 | K2-136 d | 59.25 | 5 | 3-planet K-type, M=3.00, ρ=4.30 |
+| 4 | Kepler-68 c | 144.17 | 5 | 4-planet G-type, M=1.30, ρ=7.50 |
+| 5 | Kepler-220 d | 171.11 | 5 | 4-planet K-type, M=0.90, ρ=5.28 (gap138 top) |
+
+**HD 20781 at 36 pc is the closest filter-5+ candidate the framework identifies.** A natural priority for atmospheric biosignature spectroscopy when JWST follow-up time is allocated to multi-planet K-type systems.
+
+### §8.9.9.2 — The targeted-query advantage
+
+Mainstream SETI / exobiology approach:
+- Search whole NASA Archive (~5,800 confirmed exoplanets) for filter-7-8 outputs (radio civ)
+- Binary type-check: "biosignatures detected? Y/N"
+- No per-candidate filter-stage prediction
+- Noise-dominated (filter-7-8 is structurally rare, false-positives common)
+
+BRT's §8.9 targeted-query approach (via gap268):
+- Pre-filter via BRT d=4 geometric query at NASA TAP endpoint (5800 → 638 = 89% reduction at query time)
+- Classify each candidate to filter ceiling 0-6
+- Direct observational effort to that filter's signature class
+- Signal-dominated (specific filter prediction → specific biosignature target)
+
+**Six specific targeted-query types §8.9.9 enables that mainstream tooling does not currently provide:**
+
+| Query type | SQL/filter pattern | Use case | Example results |
+|---|---|---|---|
+| 1. Filter 4 candidates (chemistry expected, complex life not) | `M-dwarf OR P<5d` | Predict bacterial-class life only; baseline biosignature surveys | 476 candidates incl. TRAPPIST-1, Proxima Cen b class |
+| 2. Filter 5 candidates (substantial d=11) | `Teff ∈ [3900,6500] AND sy_pnum ≥ 3 AND mass+density ranges` | Multi-cellular biosignature priority targets | 69 candidates incl. Kepler-220 d, gap138 top picks |
+| 3. Filter 6 candidates (full d=11) | `Teff ∈ [5200,6000] AND sy_pnum ≥ 4 AND BRT mass+tight Fe-Ni density` | Most likely full-cascade life | **1: Kepler-282 b** |
+| 4. Closest filter-5+ candidates by distance | sort by `sy_dist` | JWST/HabEx observation prioritisation | HD 20781 b (36 pc), HD 23472 e (39 pc) |
+| 5. Filter 1 failures (Fe-poor) | `[Fe/H] < −0.2` | De-prioritise — wrong galactic-mode partition | 92 candidates excluded |
+| 6. Specific reference-system validation | hardcoded test cases | Confirm framework predictions against known systems | 4/4 PASS in gap268 |
+
+**Mainstream can't formulate queries 1-5 because they lack the filter-stage architecture.** They search the whole catalogue and rely on after-the-fact interpretation. The framework's pre-classification makes search structurally targeted.
+
+### §8.9.9.3 — Per-stage falsifiability
+
+Each filter assignment is observationally testable. If observational data contradicts the per-candidate filter ceiling, the framework's specific assignment fails:
+
+| Observation | Falsifies what? |
+|---|---|
+| JWST detects filter-5+ biosignatures (vegetation red-edge, ecological complexity) at TRAPPIST-1 system | Filter-4 cap on M-dwarfs; framework's specific M-dwarf prediction fails |
+| Kepler-282 b atmosphere shows ONLY filter-2 chemistry (no metabolic disequilibrium) | Filter-6 ceiling prediction over-reaches |
+| HD 20781 b shows full filter-5+ ecological signatures | Confirms framework's "closest filter-5+ candidate" prediction |
+| All ~70 filter-5+ candidates show null biosignatures | Framework's filter-5 abundance prediction fails (filter 5+ rarer than expected) |
+| Multiple filter-7-8 detections at filter-4-capped systems | Filter-cap architecture would need substantial revision |
+
+**SHA256 prediction hash `cb00f51fdeb0b300...` anchors the specific per-stage candidate lists from gap268's 2026-05-20 NASA snapshot.** Future re-runs against newer NASA Archive snapshots can compare against this hash to detect drift; future observational confirmations can be matched against the specific candidates predicted at each filter stage.
+
+### §8.9.9.4 — Status
+
+- **Math layer (DERIVED):** Filters 1-4 anchored across gap113-114 (Fe partition), gap136 (chemistry), gap201 (d=7 slot), gap115-116 (M-dwarf cap). The CSV pre-filter (download_datasets.py) implements filters 2-3 at the SQL query level. All math-layer claims reproduce under `verify_brt_2.2.py`.
+- **Mechanism layer (EXPLORATORY but ANCHORED):** Filters 5-6 use the §8.7-§8.9 spectrum-of-access architecture to interpret host-star + planetary parameters into cascade-ceiling assignments. Each assignment is testable per §8.9.9.3.
+- **Framing layer (hedged):** Filters 7-8 are explicitly flagged as FRAMING-LAYER in gap268's output (engineering + sociology contingent; not astronomy-derivable). Per-stage signature class labels are operational recommendations, not metaphysical claims.
+
+### §8.9.9.5 — What this gives the framework
+
+Before §8.9.9: theoretical reframe + 29-candidate filter-5+ list (gap138).
+After §8.9.9: **operational tool** that:
+
+1. Refreshes against NASA Archive on demand (data/downloads/exoplanets/*.csv)
+2. Classifies every d=4-prefiltered candidate to a specific filter ceiling
+3. Predicts the appropriate biosignature class per candidate
+4. Anchors predictions via SHA256 for falsifiability
+5. Identifies the closest filter-5+ candidates by distance (observational prioritisation)
+6. Produces the rarest filter-6 candidate prediction (Kepler-282 b)
+7. Validates against 4 reference systems (4/4 PASS)
+8. Reproducible in seconds on any machine with numpy + a NASA Archive cache
+
+**The framework is no longer "just theory."** Mainstream SETI / exobiology can now consume the gap268 output directly as a prioritisation tool; the dimensional-cascade architecture is the engine, but the output is a structured list of candidates with filter-stage labels that any observational astronomer can interpret without learning the underlying math.
+
+This is what §8.9.9 makes concrete: **the framework operates as a tool**, not just a theory.
+
+---
+
 ## §9 — Comparison to mainstream lineages
 
 | Mainstream lineage | What they propose | What's missing | What BRT supplies |
