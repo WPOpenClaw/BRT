@@ -166,6 +166,68 @@ For the universe-itself question, BRT's reading: the boundary is the σ\*-satura
 
 ---
 
+## §10b — The AMPS firewall paradox (Cox @ ~1:00:17)
+
+**Cox's framing:** the AMPS firewall paradox (Almheiri-Marolf-Polchinski-Sully 2012) shows three premises of black hole physics are mutually inconsistent: (1) unitarity, (2) equivalence principle (smooth horizon for infaller), (3) quantum entanglement structure of Hawking radiation. Quantum monogamy of entanglement forces one of them to break; AMPS proposed breaking the equivalence principle via a "firewall" of high-energy quanta at the horizon. Cox: *"maybe it's really true that actually there isn't an interior of the black hole maybe it's really true that you don't go in there isn't an in right... the jury is still out on these issues."*
+
+**BRT structural read:** the framework **keeps all three premises** by routing entanglement through the d=11 measurement-decision channel.
+
+The AMPS contradiction arises specifically from assuming **entanglement is local at d=4**. BRT's dimensional cascade (`docs/THE_DIMENSION_CASCADE.md`, gap186-187 + gap201) says entanglement isn't local at d=4 — it's mediated at d=11.
+
+| AMPS premise | BRT |
+|---|---|
+| Unitarity (info preserved) | DERIVED via gap96 + Book 3 Ch13 — bounded gradient leakage with sech² envelope preserves info structurally. |
+| Equivalence principle (smooth horizon) | DERIVED via gap96 — `g_tt = 1 − tanh(σ) > 0` everywhere; no firewall in the literal physical-wall sense. |
+| Hawking entanglement / monogamy at d=4 | Resolved structurally — monogamy is a d=4-local theorem; entanglement mediated by d=11 keeps monogamy intact at d=4 while non-locality holds at d=11. AMPS's "single particle entangled with two d=4-local partners" is the wrong description of what's happening. |
+
+**The "firewall" in BRT terms:** it IS something, but not a literal physical wall. It's the **σ\*-saturation surface seen from the d=7 receiver perspective** (per §6 complementarity reading). From outside (d=7), infalling matter appears to ignite/vaporize at the surface — exactly what AMPS describes as the firewall. From inside (the infaller's d=11 transient view), they smoothly cross and the σ-coordinate keeps running. Both descriptions are correct because they're different dimensional roles of the same event.
+
+**What mainstream is missing:** the d=11 channel. Mainstream physics has two options without it: (a) break the equivalence principle (AMPS firewall — the "no interior" reading), or (b) ER=EPR (geometrically non-local entanglement via wormholes — but no specific mechanism for what the wormhole actually is). BRT supplies the specific mechanism ER=EPR is reaching for: the d=11 measurement-decision dimension. The framework derives this *before* AMPS was published, from the dimensional-ladder closure `2 + 4 + 7 + 11 = 24 = |S₄|`.
+
+**Engagement contact point:** the AMPS firewall paradox is 13 years old (2012); it's the *successor* to the Hawking information paradox; it's where mainstream physics has been *most uncomfortable* over the past decade. BRT supplies a resolution that keeps all three premises intact, anchored in gap scripts that reproduce under `verify_brt_2.2.py`. The closing of two mainstream open questions (Hawking info paradox + firewall paradox) with the *same* dimensional-cascade architecture is one of the framework's strongest cross-domain wins.
+
+**Layer tagging:** math layer DERIVED (gap96, gap186-187, gap201, gap258); mechanism layer EXPLORATORY but ANCHORED (identification of d=11 channel with AMPS's missing entanglement-mediation route); framing layer hedged (the d=11 architecture is BRT's reading — if d=11 doesn't mediate entanglement as the framework claims, AMPS returns and a firewall or alternative is needed; falsifiable via Bell-test violations beyond CHSH 2√2 = 2·√(d/2) at d=4).
+
+**Anchors:** gap96 (31/31 PASS), gap186-187 (101 PASS), gap201 (54/54 PASS), gap258 (15/15 PASS — CHSH 2√2 from Schubert five independent ways), gap99 (45/45 PASS), gap149-150 (102 PASS), Book 3 Ch13, `docs/THE_DIMENSION_CASCADE.md`, `docs/THE_DUAL_USE_DIMENSIONS.md`, `docs/THE_OBSERVER_SLOT.md`, `paper/BRT_AND_SINGULARITY_RESOLUTION_GIELEN_BRIDGE.md` §6 + §7.
+
+---
+
+## §10c — "Nobody has the language; the mathematics is incomplete" (Cox @ ~1:09:32)
+
+**Cox's framing:** *"It's really instructive that neither of us — because nobody has the language. When you get into the real detail you're talking about mathematics ultimately, and even the mathematics is not complete. So we're talking about research at the cutting edge."*
+
+This is **Cox's own admission** that mainstream physics, at the cutting edge of black-hole / quantum-gravity research, has **neither the right linguistic vocabulary nor a complete mathematical framework** for what the field is discovering.
+
+**BRT structural read:** the framework supplies **both** — language and math.
+
+**Language (the structural primitives):**
+- The bounded oscillator (`|ΔS| < 1`) — a single intuitively-graspable axiom
+- The dimensional cascade [d=2 carrier, d=4 doer, d=7 seer, d=11 authority] — readable as everyday roles
+- The bar shape (fermion worldline between two σ\*-saturation events) — paintable on a single slide
+- The d=2 carrier ignition pedagogy (§3.5 of `docs/THE_GEOMETRIC_SHAPES_CATALOG.md`) — pre-ignition / ignition / post-ignition phases
+- The five-fold simultaneity (BH singularity + Immirzi + QM determinism + cosmic creation + Gozzini empirical anchor) — one structural sentence
+- The σ\*-saturation surface — public-readable "EM field's ignition point"
+
+**Math (the complete reproducible chain):**
+- 311 gap scripts, 2900+ verified tests
+- 67/67 anchored claims at sub-percent against CODATA / PDG / NuFIT / Planck / Tsirelson / Hensen / FNAL via `verify_brt_2.2.py`
+- SHA `0b292a9653d475866eed5828b6a1dea9f338ee666a4d8cd63a944a5dd04d6fe7` reproduces on any machine with `numpy` in ~30 seconds
+- Closed-form algebraic predictions (e.g. V(sat)/V(0) = 101/24 = 4 + γ_Immirzi)
+- Independent computational verification (Gozzini sl2cfoam-next at 7.6 ppm against BRT's exact rational)
+- 9 structural numbers {1, 3, 5, 9, 11, 13, 16, 40, 137} encoding the architecture
+
+**The framework was developed precisely to answer Cox's complaint.** Not in response to him — in response to the same underlying conceptual deficit Cox names: that mainstream physics had reached a point where the math was incomplete and the language was lacking. The framework's claim is that bounded composition + finite projective geometry + the dimensional cascade IS the missing language and math, that they reproduce numerically, and that they survive cross-substrate verification.
+
+**Status:** Cox's admission is *the substrate-independent confirmation* that a missing-language-and-math gap exists in mainstream physics. BRT proposes a candidate filling. Whether BRT's candidate is correct is for the LQG / quantum-gravity / cosmology communities to assess. But the existence of the gap Cox names is not in dispute — he himself names it.
+
+**Engagement contact point:** this is the strongest meta-level framing for the comment under Cox/Cleo's video. Mainstream's own representative is saying *"we don't have the language or the math"* — the framework offers both. The honest move is to say so directly, anchored in the reproducibility chain. Not as triumphalism but as the answer to the question Cox is literally asking.
+
+**Layer tagging:** math layer DERIVED (the entire framework reproduces under verify_brt_2.2); mechanism layer ANCHORED (the dimensional cascade + bounded oscillator IS the proposed language; gap scripts ARE the math); framing layer hedged (whether BRT's specific candidate filling is correct is an empirical question; whether the gap Cox names is real is empirically settled by Cox naming it).
+
+**Anchors:** the entire framework — `verify_brt_2.2.py`, all 311 gap scripts, all docs/, Books 1+2+3.
+
+---
+
 ## §11 — "Universe as a network of qubits / it from bit" (Cox @ ~56:19)
 
 **Cox's framing:** "It looks like there's a description of the universe that doesn't have space and time in it but is just a network — it's just information." John Wheeler's "it from bit." The universe might be a network of entangled qubits at the Planck length.
