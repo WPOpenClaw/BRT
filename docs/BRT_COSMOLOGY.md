@@ -64,10 +64,18 @@ diverges.
 
 ## Pre-Bounce — The Other Side of S¹
 
-The antimatter universe. ΔS ∈ (−1, 0). A mirror of us at infinite Poincaré
-distance (gap49). Total baryon number of the full S¹ manifold = 0. CPT exact.
-We can never reach it, but it's entangled through the bounce (ER=EPR at
-cosmological scale).
+The antimatter universe. ΔS ∈ (−1, 0). **Forward-running in its own time, with
+its own causal history, its own d=7 observer slot, and its own anti-chemistry**
+— NOT a mirror of us, not a temporal reverse, not a copy whose events
+correspond to ours. CPT-isometric to us in the substrate's algebra (gap49) but
+with independent causal history rooted in its own σ\*-saturation event. Total
+baryon number of the full S¹ manifold = 0. CPT exact. We can never reach it,
+but it's entangled through the bounce (ER=EPR at cosmological scale).
+
+See `docs/THE_COSMOLOGICAL_ARC.md` §6.5 (EM-barrier unification, antimatter
+twin reading) + `paper/BRT_AND_SINGULARITY_RESOLUTION_GIELEN_BRIDGE.md` §6 +
+`docs/THE_GEOMETRIC_SHAPES_CATALOG.md` (matter-as-bars) for the canonical
+framing this section refers to.
 
 ---
 
