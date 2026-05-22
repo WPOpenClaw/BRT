@@ -74,8 +74,10 @@ but it's entangled through the bounce (ER=EPR at cosmological scale).
 
 See `docs/THE_COSMOLOGICAL_ARC.md` §6.5 (EM-barrier unification, antimatter
 twin reading) + `paper/BRT_AND_SINGULARITY_RESOLUTION_GIELEN_BRIDGE.md` §6 +
-`docs/THE_GEOMETRIC_SHAPES_CATALOG.md` (matter-as-bars) for the canonical
-framing this section refers to.
+`docs/THE_GEOMETRIC_SHAPES_CATALOG.md` (matter-as-bars) +
+`docs/THE_ONE_SHOT_CAUSALITY_THEOREM.md` (the structural prohibition of
+mirror-correspondence between sectors, applied to antimatter) for the
+canonical framing this section refers to.
 
 ---
 

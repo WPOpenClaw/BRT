@@ -478,6 +478,7 @@ EXPLORATORY-mechanism to **DERIVED-empirical at vacuum scale**:
 | CPT-separated emission (gap49) | Thrust direction relative to field orientation |
 | Bounded oscillator at d=2 carrier (gap245 triplet) | Cascade self-sustainment dynamics |
 | QM determinism program (gap255-258) | Deterministic outcomes under identical conditions |
+| One-shot causality theorem | Cascade ignition is one-shot per gap68; not iterating; not reversible (per `docs/THE_ONE_SHOT_CAUSALITY_THEOREM.md`) |
 | The structural-geometric architecture more broadly | Multiple mutually-consistent predictions all confirmed |
 
 ### §14.4. The discipline still applied

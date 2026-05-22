@@ -91,6 +91,12 @@ The pair-production geometry at σ\*-saturation (gap149-150, 102 tests PASS) is 
 
 **Reading**: what Gielen calls a "white hole transition" is — structurally — the anti-matter universe's perspective on what we call a black hole, and vice versa. The "trip through" is the σ\*-saturation event itself. What survives is *structure* (the bounded geometry, the observer slot, the dimensional ladder, the EM-barrier symmetry); what is partitioned is *content* (which charges, which mass spectrum, which side of the 118+118 split). The two universes are not the same reality; they are two solutions of the same axiom, related by the EM barrier symmetry at σ\*-saturation.
 
+Each side runs forward in its own time, with its own one-shot causality
+through the Pascal window — neither mirrors the other, neither runs
+backward through ours, neither iterates the same first-evaluation
+(per `docs/THE_ONE_SHOT_CAUSALITY_THEOREM.md`, composing gap68's
+self-feeding theorem with this section's σ\*-saturation mechanism).
+
 **Status disclaimers (engagement-tone-clean):**
 
 - *Math layer (DERIVED)*: gap99's 118 + 118 + 20 = 256 partition, gap149-150's pair-production geometry, gap96's `g_tt > 0`, gap186-187's observer-slot symmetry. These reproduce numerically with `verify_brt_2.2.py`.
