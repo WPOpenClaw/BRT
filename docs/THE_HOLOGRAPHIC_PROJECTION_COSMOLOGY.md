@@ -2284,6 +2284,51 @@ For each comparison, Δ(2Φ/c²) = 2(Φ_destination − Φ_us)/c². Positive = d
 
 3. **Hercules Supercluster's 65 ppm differential** is the kind of large structural signature that should be visible in precision galaxy-redshift surveys. The peculiar-velocity field around superclusters already shows residuals consistent with this scale.
 
+**Multi-component decomposition: observed shift is not a single-cause phenomenon (operator-surfaced 2026-05-22, refinement of §8.9.20.3)**
+
+The table above gives the *static gravitational potential* contribution — what the differential dilation would be if source and observer were at rest in their respective wells. But the observed shift in real astronomical data is the SUM of at least three components, each of which the framework's cosmic-web architecture makes structurally explicit:
+
+1. **Static gravitational potential differential** (the table above). Photon climbs out of a deeper well → redshift; photon falls into a deeper well → blueshift. This is what mainstream calls "gravitational redshift" (Wojtak+2011, et al.).
+
+2. **Kinematic Doppler from peculiar velocity**. Source moving toward observer → blueshift; away → redshift. This is the textbook Doppler effect.
+
+3. **Dynamic acceleration component** (operator's point, structurally important; 2026-05-22):
+   - A source falling into a gravitational well is *accelerating* — its peculiar velocity is *increasing* over time
+   - The Doppler component (2) is therefore *not constant* but growing as the source falls deeper
+   - Photons emitted later show LARGER blueshift than photons emitted earlier from the same source
+   - For sources in the Hubble flow that are falling into nearby wells from our side, the cosmological redshift is reduced (peculiar blueshift partially cancels recession)
+   - For sources falling AWAY from us into wells on the far side, the cosmological redshift is enhanced (peculiar redshift adds to recession)
+
+**Andromeda is the canonical local example of acceleration-driven blueshift:**
+
+- Observed blueshift: ~110 km/s toward Milky Way
+- Andromeda is gravitationally bound to the Milky Way and embedded in the wider Local Group + Virgo + Laniakea well stack (see §8.9.20.2's cumulative Φ ≈ 145 ppm computation)
+- Andromeda is therefore *accelerating* toward us, not coasting at constant velocity
+- The 110 km/s observed velocity is the *current state* of an accelerating fall, not a free-flight kinematic value
+- In ~1 Gyr the velocity will be larger; in ~4 Gyr collision occurs
+- The blueshift we observe NOW is NOT just "Andromeda is moving at 110 km/s in our direction" — it is "Andromeda has fallen this far into our combined well *and continues to accelerate as it falls deeper*"
+- Photons emitted by Andromeda *now* carry the cumulative result of every increment of acceleration up to this point
+
+**Hubble-flow redshifted galaxies are the same physics in reverse:**
+
+- A distant redshifted galaxy is not simply "receding at velocity v" — it has its own gravitational context
+- If falling toward a more distant cluster (away from us), its peculiar velocity ADDS to its cosmological recession → enhanced redshift, accelerating over time
+- If falling toward a foreground cluster (toward us), its peculiar velocity SUBTRACTS from cosmological recession → reduced redshift
+- In both cases the peculiar velocity is ACCELERATING — the well is doing work on the galaxy
+- The observed redshift is itself *changing* over the photon travel time (mainstream calls the photon-side of this the Integrated Sachs-Wolfe effect; same structural physics)
+- Treating the redshift as a single kinematic recession velocity v = cz collapses three distinct contributions into one number and loses the cosmic-web architecture entirely
+
+**Implications for reading the §8.9.20.3 shift map:**
+
+- The static-potential table is a baseline only. The full observed shift in any direction contains: static potential + kinematic Doppler + dynamic acceleration (cumulative over the source's history and the photon's light-travel time).
+- For nearby objects (low z), kinematic + dynamic components dominate; the static potential differential is small (~ppm).
+- For distant objects (high z), all three components matter, plus cosmological expansion redshift.
+- This is why mainstream cluster gravitational redshift measurements (Wojtak+2011, Sadeh+2015, Mpetha+2021) require careful peculiar-velocity subtraction to isolate the static-potential signal — the kinematic and dynamic components have to be modelled out before the gravitational signal becomes visible.
+
+**Status:** mainstream physics has the full multi-component decomposition (Doppler + gravitational + ISW + dark-energy contributions). The framework's contribution here is structural emphasis — when reading the §8.9.20.3 table, do NOT collapse to "this is just Doppler". The cosmic-web architecture forces the observed shift to be a sum, and the *dynamic acceleration* term is structurally important for any object inside a well that is itself nested inside larger wells. Redshift is not light shifting for one reason; it is the sum of every potential, every velocity, and every acceleration along the photon's path and the source's history.
+
+**Cross-references:** §8.9.20.2 (cumulative Φ at multiple positions), §8.9.20.4 (mainstream consistency check), §8.9.21 (time dilation as primary observable), §8.9.13 (4/3 d=2 carrier amplification — also enters the dynamic-acceleration term at cosmological scales). gap_temporal_drift_equation (three-regime ΔT(z) formalism).
+
 ### §8.9.20.4 — Connection to mainstream cluster gravitational redshift observations (high confidence, observed)
 
 The 26.6 ppm Us → Virgo differential is consistent with **already-observed** mainstream measurements:
