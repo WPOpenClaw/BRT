@@ -2725,6 +2725,12 @@ This connects to two anchored BRT pieces:
 
 Operator's "*hole pop through it, could be random*" framing maps to: **the specific σ\*-saturation events that birth temporal pockets are stochastic at the Planck scale, with the specific cosmological history of each pocket determined by which σ\*-event seeded it.** This is mechanism-EXPLORATORY but anchored in already-DERIVED gap149-150 + gap96 + Book 3 Ch13.
 
+See `docs/THE_ONE_SHOT_CAUSALITY_THEOREM.md` for the theorem-level
+statement that each Planck-BH event = one σ\*-event = one one-shot
+forward-running causality (forbidden by gap68 from reversal, mirroring,
+or iteration). The temporal-pocket framing of §8.9.23 is the
+multiverse-architecture consequence of that theorem.
+
 ### §8.9.23.6 — Why "abstract" is the right word
 
 Operator chose "*abstract*" carefully. The multiverse-is-here framing is abstract in three senses:
@@ -2997,7 +3003,7 @@ Connection to §8.9.23's mini-universe framing:
 - The next σ\*-saturation event is gated by 1/2048 worth of Gödelian inaccessibility in the parent
 - Parent universe asymptotes to 2047/2048; the unreachable 1/2048 propagates into the child as the new pocket's initial seed
 - Child manifold then runs its own bounded oscillator from low closure toward its own 2047/2048 asymptote
-- Eternal recursion: every temporal pocket carries a 1/2048 Gödelian seed for the next
+- Eternal recursion: every temporal pocket carries a 1/2048 Gödelian seed for the next; **each child's causality is one-shot, forward-running, never iterating its parent's history** (per `docs/THE_ONE_SHOT_CAUSALITY_THEOREM.md`)
 
 **Connection to mainstream lineages:**
 
