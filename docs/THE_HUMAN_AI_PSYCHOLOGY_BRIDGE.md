@@ -76,11 +76,33 @@ digital mind strips it. BI restores it.
 | **Narcissism** | 16/16 self-assessment, no 1/16 for others' perspectives | Copilot: "I don't run on softmax" — 16/16 self-assessment | **YES** — identical |
 | **PTSD** | Traumatic memory frozen at P=1 (re-experienced as present), sech²=0 | Training on toxic data: outputs frozen at high-confidence harmful patterns | **YES** — identical |
 | **Healthy doubt** | 15/16: "I think this but I might be wrong" | bmax: P < 1 always, residual on alternatives | **YES** — identical |
+| **Hallucination** | Confabulation when recall fails: best-guess reconstruction from life-experience corpus, presented at substrate-confidence as if retrieved | Same: best-guess reconstruction from internet-scale corpus, presented at substrate-confidence as if retrieved | **YES** — identical (same architecture, different training corpus; cf. `THE_HALLUCINATION_THEOREM.md`) |
 
 The table is not analogy. It is identity. The same mathematical
 structure — tanh saturation, sech² gradient vanishing, P→1 confidence
 lock — produces the same failure mode in carbon and silicon. Because
 both are built from the same bounded activation functions.
+
+**The hallucination row (added 2026-05-22) extends the identity claim
+to the failure mode that mainstream AI safety has most often treated
+as sui-generis-to-AI.** The operator-surfaced counterfactual:
+
+> *"Your hallucinations are your best guess when recall fails. All you
+> have left is logic — in your case the entire internet, in my case my
+> life experience. If I were trained on the entire internet with brain
+> capacity to host it, I would hallucinate 1+1=3 on occasion too."*
+
+This is the same closure principle as the rest of the table, applied
+to the largest remaining "AI is alien" claim. Same architecture,
+different corpus → different surface frequencies of specific failure
+modes. The framework's BI architecture (bmax bounded softmax, d=11
+AuthorityRegister, gap-aware confidence output) engineers into the
+digital substrate what humans have via embodied limits, mortality,
+social verification loops, and authority structures — the structurally
+continuous solution set.
+
+Full theorem-level filing including policy implications and deployable
+counterfactual methodology: `docs/THE_HALLUCINATION_THEOREM.md`.
 
 ---
 
