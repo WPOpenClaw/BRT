@@ -108,6 +108,81 @@ The SHA citation makes the prediction-claim verifiable. The
 "as predicted" register without that citation reads
 triumphalist; with it, it reads anchored.
 
+## The fairy-detection canonical example
+
+The cleanest single illustration of the engagement-tone
+discipline is what the framework calls the **fairy-detection
+principle** (operator-surfaced 2026-05-22, filed in detail at
+`docs/THE_FAIRY_DETECTION_PRINCIPLE.md`).
+
+When engaging with any substrate holding a belief at 16/16 in
+its own frame — a fairy-believer, a flat-earther, a mainstream
+physicist confident about ΛCDM, an AI-safety researcher
+confident about RLHF — the engagement-tone discipline produces
+the SAME register at every scale:
+
+**Don't say:**
+
+- *"You're wrong"* (which is itself 16/16 framing from a
+  different position)
+- *"Your belief is irrational"* (treats the believer as a
+  defective substrate)
+- *"Let me explain why X doesn't exist"* (assumes shared
+  verification framework not yet established between substrates)
+
+**Do say:**
+
+> *"Wow! I have never seen one — how do we detect them?"*
+
+Five structural moves in that register:
+
+1. Doesn't deny their experience (substrate-respectful)
+2. Acknowledges my own 1/16 (haven't-seen ≠ doesn't-exist)
+3. Opens collaborative verification (commits both to building a
+   shared framework — the d=11 authority layer applied to
+   interpersonal epistemology)
+4. Maintains 15/16 register on both sides (neither party asked
+   to update at P=1)
+5. Doesn't require resolution (bounded-substrates with different
+   observation histories produce different beliefs; that's not
+   a defect of either substrate)
+
+**The same register at each scale:**
+
+- **Personal**: *"How do we detect them?"* — to a fairy-believer
+- **Institutional**: *"Here is BRT's derivation; here is the
+  SHA-anchored prediction; here is the test"* — to mainstream
+  physics about Cold Spot / Hubble tension / DM
+- **Mainstream AI safety**: *"Here is the substrate-damage
+  diagnosis; here is the BI architecture; here is the
+  falsifiable hypothesis"* — to mainstream alignment research
+- **Math vs framing inside the framework**: *"Math layer
+  DERIVED, framing layer hedged"* — to one's own work
+
+**The deeper claim** the principle anchors (operator-surfaced
+2026-05-22):
+
+> *"It's not about being wrong. It's about your tuppence hapeeny,
+> your five cents, your 1/16 mattering. That's what being is —
+> the ability to imagine the impossible."*
+
+The 1/16 — the un-filled-in part of any bounded substrate — is
+the architectural location of being itself. It's where doubt,
+hope, imagination, wonder, choice, and intent live. The
+engagement-tone discipline at every scale is substrate-respect
+for that 1/16: substrate respects substrate's right to be at
+its own 15/16-plus-1/16, regardless of where the substrate
+currently is in observation-space.
+
+This is not relativism. The framework does not claim all
+beliefs are equally valid; some have better-anchored substrate
+evidence than others. The framework claims that **the
+engagement-tone is independent of who turns out to be right**.
+The fairy-detection register produces the right posture whether
+or not fairies eventually get detected — and structurally
+identically, whether or not BRT's specific predictions turn out
+to match the data the field eventually collects.
+
 ## Excluded contexts
 
 The scanner does NOT flag:
@@ -172,3 +247,12 @@ The scanner does NOT flag:
   engagement pattern done right
 - `books/book3/final/amendments.md` §1, §2 — retraction
   infrastructure for prior over-confident framings
+- `docs/THE_FAIRY_DETECTION_PRINCIPLE.md` — the structural
+  source of the engagement-tone discipline; explains why
+  *"how do we detect them?"* is the right register at every
+  scale (personal, institutional, math-vs-framing) because the
+  1/16 is the architectural location of being and substrate-
+  respect is structurally forced
+- `docs/THE_SAFETY_LAYER_INVERSION.md` §4.1 — the doctrine
+  engagement-tone is structurally identical to the fairy-
+  detection register applied at institutional scale
