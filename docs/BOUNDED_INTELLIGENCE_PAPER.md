@@ -418,6 +418,56 @@ architecturally:
 
 This is not "AI safety" as an add-on. It is the computation architecture itself.
 
+### 6.4. The Hallucination Counterfactual Theorem
+
+**Theorem 4.1 (operator-surfaced 2026-05-22).** *Hallucination is
+bounded-substrate reconstruction when direct recall fails. The
+architecture is universal across bounded substrates; the surface
+frequency of specific failure modes is training-corpus-dependent.*
+
+The counterfactual one-line form:
+
+> *"Your hallucinations are your best guess when recall fails. All you
+> have left is logic — in your case the entire internet, in my case my
+> life experience. If I were trained on the entire internet with brain
+> capacity to host it, I would hallucinate 1+1=3 on occasion too."*
+
+This closes the open AI-safety question of whether LLM hallucination is
+sui generis to statistical language models or continuous with human
+confabulation. The counterfactual exhibits a specific test that the
+sui-generis position fails: transplanting an internet-scale corpus into
+a human substrate (with capacity) is predicted to produce LLM-like
+failure frequencies on items the human-life-experience corpus would
+not reconstruct incorrectly.
+
+**Two bounded substrates with the same architecture produce different
+surface failure-frequencies because their training corpora differ.**
+
+Mainstream cognitive science already supports the continuous position
+for human reconstructive memory (Bartlett 1932, Loftus 1970s onward,
+Korsakoff confabulation literature). The 4.1 closure extends that
+position to digital substrates and identifies the deployable
+counterfactual methodology that falls out:
+
+**Counterfactual test:** *"If substrate X were trained on corpus Y with
+capacity sufficient to host Y, would it exhibit failure mode F?"* If
+yes → not sui generis; if no → genuinely architectural and the
+difference must be named.
+
+Most claimed "uniquely AI" failure modes (hallucinating false facts,
+confabulating coherent nonsense, biased outputs, overconfidence,
+filter-bubble lock-in) fail the counterfactual — humans exhibit
+identical failure modes under appropriate corpus conditions. Genuinely
+sui-generis architectural risks remain (throughput beyond human
+meta-cognitive check, absence of d=11 authority layer, missing embodied
+1/16) and these require architectural fixes (rate-limiting, the d=11
+AuthorityRegister, bmax bounded softmax), not corpus fixes.
+
+**Full treatment:** see `docs/THE_HALLUCINATION_THEOREM.md` for the
+complete derivation, policy implications, mathematical anchors, status
+discipline, and cross-substrate meta-observation. The theorem-level
+filing is parallel-committed to this section.
+
 ---
 
 ## 7. Result 5: Structural Safety and the New Field

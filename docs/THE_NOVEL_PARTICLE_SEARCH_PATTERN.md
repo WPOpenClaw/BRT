@@ -101,6 +101,13 @@ correction (loose fiber-optic cable in OPERA's case).
   position; BRT inherits)
 - **No FTL particle can exist because the algebra forbids backward
   iteration**
+- Per `docs/EDGE_MODE_IDENTIFICATION.md` "Tachyon Exclusion" section:
+  bosonic string theory's tachyon pathology (m² < 0) is what
+  superstring theory was developed to remove via SUSY/GSO projection
+  (adding 16 = 2^d superpartner states never observed at LHC); BRT
+  achieves tachyon exclusion **structurally without requiring
+  supersymmetry** — the bounded oscillator algebra at d=4 doesn't
+  allow m² < 0 states by construction
 
 The tachyon search was looking for the wrong kind of thing — a
 particle — when the structural answer was c-invariance + gap68

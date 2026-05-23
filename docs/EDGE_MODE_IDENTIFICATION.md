@@ -173,6 +173,13 @@ The breathing mode (GMR) = time: the universe's expansion/contraction IS the mon
 
 The most consequential implication of the dimensional identification is **tachyon exclusion without supersymmetry**.
 
+(See `docs/THE_NOVEL_PARTICLE_SEARCH_PATTERN.md` §2.1 for the broader
+methodological context: tachyons are the historical precedent for the
+"novel particle to fill observational gap" pattern that has consistently
+failed empirically; BRT's structural exclusion here is the same epistemic
+move that gives the framework its dark-sector reframe, magnetic-monopole
+non-prediction, and WIMP-as-bounded-oscillator-hidden-phase reading.)
+
 ### The Problem
 
 Bosonic string theory (26D) contains a **tachyon** — a state with m² < 0 that propagates faster than light. This renders the vacuum unstable and violates causality (closed timelike curves → time travel). The tachyon is string theory's central pathology.
