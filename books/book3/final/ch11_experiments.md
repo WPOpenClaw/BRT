@@ -27,7 +27,7 @@ named conditions.
 
 ## Gap scripts
 
-- `gap105_advance_predictions.py` — twelve falsifiable predictions
+- `gap105_advance_predictions.py` — sixteen falsifiable predictions (twelve original + four May 2026 Cold Spot chain closures)
 - `gap86_falsifiable_predictions.py` — pre-registered targets
 - `gap129_vasimr_sech2_nozzle.py` — +20% Hall thruster
 - `gap175_acceleration_time_reality.py` — interplanetary timing
@@ -377,10 +377,12 @@ python gap138_seti_target_list.py           # 29 candidates
 
 ---
 
-*Twelve predictions. Six confirmed within tolerance, six
-pending. Every one of them filed with hash-anchoring and
-date-stamping, before the corresponding measurement existed.
-The framework either continues to confirm under future data
-or it breaks at a specific prediction. Either outcome is
-useful. That is what a falsifiable framework looks like.*
+*Sixteen predictions. Ten confirmed within tolerance (six
+original plus four May 2026 Cold Spot chain closures gap237,
+gap239, gap243, gap244), six pending. Every one filed with
+hash-anchoring and date-stamping, before the corresponding
+measurement existed. The framework either continues to confirm
+under future data or it breaks at a specific prediction. Either
+outcome is useful. That is what a falsifiable framework looks
+like.*
 
