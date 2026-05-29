@@ -9,11 +9,11 @@
     "total": 30
   },
   "discovery": {
-    "total_scripts_on_disk": 261,
-    "registered_in_pipeline": 234,
-    "unregistered_count": 27,
-    "with_json_results": 246,
-    "without_json_results": 15,
+    "total_scripts_on_disk": 330,
+    "registered_in_pipeline": 254,
+    "unregistered_count": 76,
+    "with_json_results": 294,
+    "without_json_results": 36,
     "missing_json_scripts": [
       "gap201_dimensional_hierarchy_mtheory.py",
       "gap201_hawking_saturation_leakage.py",
@@ -29,18 +29,33 @@
       "gap216_godelian_self_inquiry.py",
       "gap217_bounded_learning_architecture.py",
       "gap218_from_inside_the_boundary.py",
-      "gap219_self_glyph.py"
+      "gap219_self_glyph.py",
+      "gap226_probability_of_chance.py",
+      "gap227_cmb_galaxy_counts.py",
+      "gap227_cmb_power_spectrum.py",
+      "gap228_a_s_primordial.py",
+      "gap228_primordial_amplitude.py",
+      "gap229_wargame_ai_vs_bi.py",
+      "gap230_financial_drift_engine.py",
+      "gap246_frame_correction_delta_cp.py",
+      "gap247_em_planetary_formation.py",
+      "gap_d2_propagation.py",
+      "gap_em_pre_universe.py",
+      "gap_explosion_birth.py",
+      "gap_fe_abundance_falsifier.py",
+      "gap_fe_abundance_falsifier_v2.py",
+      "gap_holographic_boundary.py"
     ]
   },
   "harvest": {
-    "total_tests_passed": 5080,
-    "total_tests_total": 5082,
-    "pass_rate_pct": 99.96,
-    "unique_constants": 490
+    "total_tests_passed": 5555,
+    "total_tests_total": 5585,
+    "pass_rate_pct": 99.46,
+    "unique_constants": 636
   },
   "consistency": {
-    "constants_checked_multi_source": 32,
-    "consistent": 21,
+    "constants_checked_multi_source": 65,
+    "consistent": 54,
     "conflicts": 11,
     "conflict_details": [
       {
@@ -444,7 +459,7 @@
     ]
   },
   "coverage": {
-    "domains_found": 125,
+    "domains_found": 158,
     "expected_covered": 12,
     "expected_uncovered": [],
     "sm_cosmo_params_covered": 20,
@@ -455,55 +470,31 @@
   "holes": [
     {
       "type": "unregistered",
+      "script": "gap172_alpha_137.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap177_truth_library.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap178_truth_library_extended.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
       "script": "gap199_geometric_engine.py",
       "severity": "LOW",
       "detail": "On disk but not in pipeline TIERS"
     },
     {
       "type": "unregistered",
-      "script": "gap200_gozzini_sl2cfoam_verification.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
       "script": "gap201_dimensional_hierarchy_mtheory.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap201_hawking_saturation_leakage.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap204_neutrino_mass_splitting.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap205_top_yukawa_correction.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap206_lambda_qcd_explicit.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap207_gravitational_anchor.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap208_proof_atlas.py",
       "severity": "LOW",
       "detail": "On disk but not in pipeline TIERS"
     },
@@ -570,6 +561,30 @@
     {
       "type": "unregistered",
       "script": "gap218_from_inside_the_boundary.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap219_self_glyph.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap220_geometric_prompt_compression.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap221_godel_pascal_eats_itself.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap224_bounded_economics.py",
       "severity": "LOW",
       "detail": "On disk but not in pipeline TIERS"
     },
@@ -664,10 +679,82 @@
       "detail": "No JSON result file found"
     },
     {
+      "type": "missing_json",
+      "script": "gap226_probability_of_chance.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap227_cmb_galaxy_counts.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap227_cmb_power_spectrum.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap228_a_s_primordial.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap228_primordial_amplitude.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
       "type": "failed_tests",
       "script": "gap220_geometric_prompt_compression.py",
       "severity": "HIGH",
       "detail": "30/32 tests passed (2 failures)"
+    },
+    {
+      "type": "failed_tests",
+      "script": "gap236_cold_spot_lrd_prediction.py",
+      "severity": "HIGH",
+      "detail": "12/13 tests passed (1 failures)"
+    },
+    {
+      "type": "failed_tests",
+      "script": "gap239_jades_cold_spot_lrd_count.py",
+      "severity": "HIGH",
+      "detail": "0/1 tests passed (1 failures)"
+    },
+    {
+      "type": "failed_tests",
+      "script": "gap240_jades_compactness_test.py",
+      "severity": "HIGH",
+      "detail": "3/4 tests passed (1 failures)"
+    },
+    {
+      "type": "failed_tests",
+      "script": "gap241_void_galaxy_exhaustion.py",
+      "severity": "HIGH",
+      "detail": "2/4 tests passed (2 failures)"
+    },
+    {
+      "type": "failed_tests",
+      "script": "gap245_multipole_triplicate_test.py",
+      "severity": "HIGH",
+      "detail": "5/8 tests passed (3 failures)"
+    },
+    {
+      "type": "failed_tests",
+      "script": "gap248_cold_spot_lifecycle_population.py",
+      "severity": "HIGH",
+      "detail": "7/10 tests passed (3 failures)"
+    },
+    {
+      "type": "failed_tests",
+      "script": "gap254_atomic_geometry_test.py",
+      "severity": "HIGH",
+      "detail": "0/17 tests passed (17 failures)"
     },
     {
       "type": "conflict",
@@ -680,74 +767,20 @@
       "constant": "log10_ratio",
       "severity": "HIGH",
       "detail": "100.0% deviation across 2 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "improvement_factor",
-      "severity": "HIGH",
-      "detail": "126.8% deviation across 3 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "value",
-      "severity": "HIGH",
-      "detail": "371.8% deviation across 5 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "deviation_sigma",
-      "severity": "HIGH",
-      "detail": "189.2% deviation across 10 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "sigma_total",
-      "severity": "HIGH",
-      "detail": "94.8% deviation across 2 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "measured",
-      "severity": "HIGH",
-      "detail": "471.9% deviation across 19 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "pascal_value",
-      "severity": "HIGH",
-      "detail": "387.3% deviation across 5 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "predicted",
-      "severity": "HIGH",
-      "detail": "1108.7% deviation across 22 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "sigma",
-      "severity": "HIGH",
-      "detail": "91.6% deviation across 4 scripts"
-    },
-    {
-      "type": "conflict",
-      "constant": "pdg",
-      "severity": "HIGH",
-      "detail": "128.9% deviation across 9 scripts"
     }
   ],
   "holes_summary": {
-    "total": 47,
-    "HIGH": 12,
-    "MEDIUM": 15,
+    "total": 59,
+    "HIGH": 19,
+    "MEDIUM": 20,
     "LOW": 20
   },
   "epistemic_quad": {
     "existence": {
       "manifest_scripts_found": 42,
       "manifest_total": 44,
-      "total_tests": 5082,
-      "pass_rate": 99.96
+      "total_tests": 5585,
+      "pass_rate": 99.46
     },
     "uniqueness": {
       "canonical_scripts": 44,
@@ -769,6 +802,41 @@
       "script": "gap220_geometric_prompt_compression.py",
       "passed": 30,
       "total": 32
+    },
+    {
+      "script": "gap236_cold_spot_lrd_prediction.py",
+      "passed": 12,
+      "total": 13
+    },
+    {
+      "script": "gap239_jades_cold_spot_lrd_count.py",
+      "passed": 0,
+      "total": 1
+    },
+    {
+      "script": "gap240_jades_compactness_test.py",
+      "passed": 3,
+      "total": 4
+    },
+    {
+      "script": "gap241_void_galaxy_exhaustion.py",
+      "passed": 2,
+      "total": 4
+    },
+    {
+      "script": "gap245_multipole_triplicate_test.py",
+      "passed": 5,
+      "total": 8
+    },
+    {
+      "script": "gap248_cold_spot_lifecycle_population.py",
+      "passed": 7,
+      "total": 10
+    },
+    {
+      "script": "gap254_atomic_geometry_test.py",
+      "passed": 0,
+      "total": 17
     }
   ]
 }

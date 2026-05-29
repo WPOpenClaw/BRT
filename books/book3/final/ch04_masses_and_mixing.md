@@ -62,7 +62,7 @@ the orchestrator (`gap133`):
 | m_s/m_d | 20 = C(6,3) | ≈ 20 | central Pascal |
 | m_τ/m_μ | 16 = 2^d | ≈ 16.8 | the axiom itself |
 | m_t/m_c | 137 = 1/α | ≈ 136 | fine-structure floor |
-| m_μ/m_e | 207 ≈ C(13,2)+1 | 206.77 | extended C(\|PG\|,2)+1 |
+| m_μ/m_e | N_gen × (1/α)/2 = 205.5 | 206.77 | gauge generations × fine-structure floor (gap72) |
 
 These are not seven separate fits. They are the projection of one
 finite geometry onto the mass spectrum. The Schubert filtration

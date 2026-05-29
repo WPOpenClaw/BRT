@@ -4,8 +4,8 @@
   "status": "EXPLORATORY \u2014 FALSIFIABLE PREDICTIONS",
   "tests": {
     "total": 13,
-    "passed": 13,
-    "failed": 0
+    "passed": 12,
+    "failed": 1
   },
   "dead_black_hole_hypothesis": {
     "claim": "Eridanus void = first-to-process region, now depleted",
