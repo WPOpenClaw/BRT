@@ -18,8 +18,8 @@ are BRT structural ratios. The δ_CP "12% discrepancy" may be
 the same geometric factor expressing itself in the neutrino
 oscillation extraction.
 
-This script tests multiple models of HOW the bridge toll might
-manifest in the oscillation formula:
+This script tests multiple candidate models of HOW the bridge toll
+manifests in the oscillation formula (EXPLORATORY — mechanism layer):
 
   Model A: multiplicative toll on δ_CP directly
            δ_CP_apparent = δ_CP_true × (1 - 3/26)

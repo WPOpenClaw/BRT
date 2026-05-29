@@ -86,7 +86,7 @@ library — the numerical tool this chapter benchmarks against.
 
 The experimental cost has been comparable:
 
-- **The LHC** (~$10 billion, decades of construction) searched
+- **The LHC** (~\$10 billion, decades of construction) searched
   for supersymmetry and extra dimensions that were hoped to
   bridge the two theories. Neither was found.
 - **LIGO/Virgo** (billions in infrastructure) detected

@@ -305,8 +305,8 @@ matter sector escapes? — is named as future work. The qualitative
 picture is forced by CPT + EM dominance + opposite-charge Lorentz
 response. The numerical rate awaits derivation.
 
-> ![Figure 15.1 — BRT cosmological timeline](figures/fig_15_1_em_to_me_timeline.png)
-> *Figure 15.1: The BRT cosmological timeline from t = 0 (bounce, far
+> **Figure 15.1 — BRT cosmological timeline** *(pending generation; see `docs/OPEN_THREADS.md` §25)*
+> *The BRT cosmological timeline from t = 0 (bounce, far
 > left) through emergence at σ\* = ln(3), the EM barrier, bounce
 > nucleosynthesis to Fe at the binding peak, recombination at
 > z = 1090, the Cold Spot direction, and today's observer at the

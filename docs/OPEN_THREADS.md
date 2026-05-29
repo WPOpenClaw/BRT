@@ -2526,6 +2526,29 @@ Hypothesis (B) extends the truth-loop discipline to cosmological scale. The fram
 
 ---
 
+## #25 — Figure 15.1 cosmological timeline diagram (pending generation)
+
+**Status:** Pending figure (book3 publication blocker — soft).
+**Surfaced:** 2026-05-29 (Book 3 publication-readiness audit).
+
+`books/book3/final/ch15_from_em_to_me.md` line 308 calls a figure
+`figures/fig_15_1_em_to_me_timeline.png` that does not exist on disk.
+The caption (lines 309-315) describes a full BRT cosmological timeline
+from t=0 (bounce) through σ\*=ln(3) emergence, EM barrier,
+nucleosynthesis at Fe binding peak, recombination at z=1090, Cold Spot
+direction, to today's saturation plateau — with ΛCDM timeline shown
+in muted greys for direct juxtaposition.
+
+**Closing condition:** Generate `figures/fig_15_1_em_to_me_timeline.png`
+matching the caption description, add to `figures/generate_all.py`,
+and run proofread to confirm callout resolves.
+
+**Cross-references:**
+`books/book3/final/ch15_from_em_to_me.md:308` (the callout);
+`figures/generate_all.py` (sibling figure generation pattern).
+
+---
+
 ## How to close an entry
 
 1. Verify the closing condition is met (closed-form derivation,

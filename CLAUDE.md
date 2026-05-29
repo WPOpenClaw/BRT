@@ -400,7 +400,7 @@ Detailed rules in `.claude/rules/` (path-scoped, loaded on demand):
 
 ## Common Commands
 
-    pip install numpy                                # FIRST on fresh session
+    pip install -r requirements.txt                  # FIRST on fresh session — installs numpy+scipy+classy (REQUIRED; without scipy, 28 scripts report false ModuleNotFoundError "failures" misread as math errors. See docs/VALIDATION_LOG_2026-05-29.md)
     python scripts/verify_symbolic_integrity.py      # <1s — RUN BEFORE COMMITTING
     python scripts/proofread_book.py --book book3/final --quiet  # books/docs edits — RUN BEFORE COMMITTING
     python scripts/run_pipeline.py --tier quick      # ~8s — fast subset
