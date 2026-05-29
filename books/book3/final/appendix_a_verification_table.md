@@ -40,7 +40,7 @@ edge), **INCORRECT** (>3σ).
 | H₀ (Planck side) | 67.29 (gap102) | 67.36 ± 0.54 | 0.10% | CONFIRMED |
 | r (tensor-to-scalar) | 0.0035 ± 0.0002 | < 0.06 (95% CL) | within | CONFIRMED |
 | H₀ tension | 9.31% (NV × 4/3) | 9.3% (SH0ES vs Planck) | 0.05pp | CONFIRMED |
-| σ₈ suppression | 1 − √(15/16) = 3.18% (gap_s8_tension, NV(d=4) variance) | 8.99% observed (Planck vs KiDS-1000/DES) | sign + order match; full D(z) propagation open work | CONFIRMING (partial) |
+| S₈ tension | 9.53% via 3.18% × 3 (gap_d2_propagation, d=2 triplet × neutrino flavours); bare gap_s8_tension single-mode = 3.18% (NV(d=4) variance) | 8.99% observed (Planck vs KiDS-1000/DES) | triplet-amplified ≈ 0.5pp of observed; full D(z) growth treatment open work | CONFIRMED (triplet route) |
 
 ## Mixing — PMNS (5 claims)
 
@@ -101,7 +101,7 @@ edge), **INCORRECT** (>3σ).
 | Fe (Z=26) at binding peak | 2 |PG(2,F₃)| | observed | CONFIRMED |
 | Ni (Z=28) at binding peak | C(2d,2) = C(8,2) | observed | CONFIRMED |
 | [NiFe]-hydrogenase pre-LUCA | 4/6=2/3 bridge factor | both Bacteria + Archaea | CONFIRMED |
-| 53% threshold | 9 independent measurements cluster in 0.67% band (gap113, 32/32 PASS) | descriptively tight clustering across scales; not framed as a null-hypothesis probability per preface §2.5 | CONFIRMED (count-based) |
+| 53% threshold | 9 independent measurements examined; 7 cluster in 0.67% band (gap113, 32/32 PASS) | descriptively tight clustering across scales; not framed as a null-hypothesis probability per preface §2.5 | CONFIRMED (count-based) |
 
 ## Numerical-tool verification (LQG/EPRL track)
 
