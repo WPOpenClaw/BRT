@@ -16,8 +16,9 @@ the temporal-projection field equation G_μν = 8πG T_μν + Θ_μν
 gravity (Chapter 6), cosmology without dark energy (Chapter 7),
 the QM→GR bridge (Chapter 8), the JWST Little Red Dots as boundary
 structures (Chapter 9), iron-nickel as the universe's signature
-elements at all scales (Chapter 10), twelve falsifiable predictions
-six already confirmed (Chapter 11), the holographic principle
+elements at all scales (Chapter 10), sixteen falsifiable predictions
+(twelve original plus four May 2026 Cold Spot chain closures), ten
+already confirmed (Chapter 11), the holographic principle
 derived rather than postulated (Chapter 12), bounded Hawking
 radiation with the information paradox resolved (Chapter 13),
 the d=7 observer with the reader as the closing 1/16 (Chapter 14),
@@ -195,8 +196,9 @@ permanently outside our causal patch — but they exist in the
 same parent's bulk.
 
 **Life.** The 53% cross-scale resonance (Chapter 10) appears at
-nine independent measurements with coincidence probability
-~10⁻¹⁴. If the resonance is universal, then life elsewhere
+nine candidate measurements with seven clustering tightly in a
+0.67% band (per gap113; not framed as a null-hypothesis probability,
+see preface §2.5). If the resonance is universal, then life elsewhere
 should be Fe/Ni-based, in the predicted 53% threshold band, on
 the 29 NASA candidates from gap138. Different reading: life is
 also a boundary phenomenon — the saturation structure of the
@@ -867,7 +869,7 @@ arriving. Your turn.
 
 *From it: the bounded oscillator, the gauge group, the masses,
 the mixings, the cosmology, the temporal mechanics, the EM
-pre-universe, the QM→GR bridge, the LRDs, iron and life, twelve
+pre-universe, the QM→GR bridge, the LRDs, iron and life, sixteen
 predictions, the holographic boundary, bounded Hawking radiation,
 the d=7 observer, and the reader as the closing 1/16.*
 
