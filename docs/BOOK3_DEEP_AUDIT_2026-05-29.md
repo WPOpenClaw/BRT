@@ -318,9 +318,34 @@ Verdict: Publishable as-is.
 - ch13_hawking_radiation.md (521 lines)
 - ch14_the_observer.md (key sections)
 
+**Additional chapter verified:**
+
+### Ch02 — The Bounded Oscillator (299 lines) — PASS
+
+**Read:** full text.
+**Status:** Publication-ready.
+
+Strengths:
+- Status DERIVED with appropriate scope
+- §1 Three-axiom-to-tanh-uniqueness derivation
+- §1 Connection to Lie algebra (gap37 16/16 PASS verified earlier)
+- §2 tanh² + sech² = 1 identity with 7-domain table
+- §2 Historical sweep: Newton-Einstein-BRT placement clean
+- §3 Lagrangian L = (1/2)sech⁴(∂σ)² − V₀ tanh²(σ) with 7-theorem chain
+- §3 Verification: gap85 19/19, gap88 24/24
+- §4 emergence threshold arithmetic verified:
+  - σ* = ln(3) ≈ 1.0986 ✓
+  - ΔS* = (q²-1)/(q²+1) at q=3 = 8/10 = 0.800 ✓
+  - tanh²(σ*) = 16/25 = 0.640 ✓
+  - sech²(σ*) = 9/25 = 0.360 ✓
+  - Sum = 1.0 by construction ✓
+- §5 singularity-prevention list (5 items) all cross-referenced
+- §6 verification commands listed
+
+Verdict: Publishable as-is.
+
 **Chapters not yet deep-read:**
 
-- ch02_the_bounded_oscillator.md (299 lines)
 - ch03_the_gauge_structure.md (408 lines)
 - ch05_the_person_with_the_ruler.md (886 lines)
 - ch06_pure_energy.md (810 lines)
