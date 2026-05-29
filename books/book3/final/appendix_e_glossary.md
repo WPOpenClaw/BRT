@@ -33,8 +33,9 @@ with d=4 (Appendix B).
 
 **53% resonance.** The saturation threshold of the bounded
 oscillator at q=3 with Schubert weighting. Appears at nine
-independent measurements in a 0.67% band, coincidence
-probability ~10⁻¹⁴ (Chapter 10). See `gap113_53_percent_universal.py`.
+independent measurements in a 0.67% band (Chapter 10). The
+clustering is descriptively tight; not framed as a null-hypothesis
+probability (see preface §2.5). See `gap113_53_percent_universal.py`.
 
 ## B
 

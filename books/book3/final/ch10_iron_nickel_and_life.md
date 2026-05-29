@@ -27,8 +27,10 @@ ppm), and biological (the catalyst that bridged geochemistry
 to life). The chapter closes with the **53% cross-scale
 resonance** — the saturation threshold of the bounded
 oscillator at q=3 that appears at *nine independent
-measurements* in a 0.67% band, with a coincidence probability
-of approximately 10⁻¹⁴.
+measurements* in a 0.67% band. The clustering is descriptively
+tight across nine independent scales; the framework does not
+treat this as a null-hypothesis probability claim (see preface
+§2.5 on the methodology of joint-probability statements).
 
 ## Gap scripts
 
@@ -150,8 +152,13 @@ bridge factor is universal because q=3 is universal.
 single number in BRT: **53%**, the saturation threshold of the
 bounded oscillator at q=3 with the Schubert weighting [1, 3, 9].
 The threshold appears at *nine independent measurements* in a
-0.67% band, with a coincidence probability under the null
-hypothesis of approximately **10⁻¹⁴**.
+**0.67% band**. The clustering across nine independent
+scales is descriptively tight; the framework does not advance
+this as a null-hypothesis probability claim — see the preface
+"Methodology note on the joint-probability statement" (§2.5)
+for why count-based statements about cross-scale clustering
+are the defensible form, and joint-probability figures are
+not.
 
 `docs/THE_53_PERCENT_RESONANCE.md` lists the nine occurrences:
 
@@ -168,7 +175,9 @@ hypothesis of approximately **10⁻¹⁴**.
 | Cosmology | Late-time S₈ vs early-time amplitude | 53% partition | gap_s8_tension |
 
 Nine independent measurements, all in a narrow band around
-53%. The coincidence probability is ~10⁻¹⁴. The BRT explanation:
+53%. The clustering across these nine scales is descriptively
+tight (see preface §2.5 on the methodology of joint-probability
+statements). The BRT explanation:
 53% is the saturation threshold of the bounded oscillator at
 q = 3, weighted by the Schubert decomposition.
 
@@ -616,7 +625,8 @@ structure constant's second-order correction is 1/28, the
 central Pascal coefficient. The oldest enzyme on Earth uses
 both metals as its active site. The 53% threshold at which
 the bounded oscillator saturates appears at nine independent
-scales with coincidence probability ~10⁻¹⁴. None of this is
+scales in a descriptively tight 0.67% band (see preface
+§2.5 on framing). None of this is
 metaphor. It is one geometry operating from quarks to galactic
 dynamics to the chemistry of life, with iron and nickel as its
 signature elements.*
