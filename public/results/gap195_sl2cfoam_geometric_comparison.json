@@ -26,7 +26,7 @@
   },
   "compression": {
     "memory_ratio": 3176751,
-    "time_ratio": 72196953,
+    "time_ratio": 73048786,
     "sl2cfoam_memory_GB": 4.0,
     "geometric_memory_KB": 1.32,
     "geometric_time_ms": 0.37

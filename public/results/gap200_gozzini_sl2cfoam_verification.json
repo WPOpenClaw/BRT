@@ -15,9 +15,9 @@
     "gpu": "none",
     "cuda": "N/A",
     "ram_gb": 15.7,
-    "git_hash": "65b0e9dbd7cc",
+    "git_hash": "8f5c83d96f24",
     "script_sha256": "4e2f41edd945368c",
-    "timestamp": "2026-05-20T13:23:41Z"
+    "timestamp": "2026-05-29T11:27:00Z"
   },
   "compression_identity": {
     "completeness_residual": 3.287893668877623e-15,
@@ -37,13 +37,13 @@
     "Kj1_ppm": 1986
   },
   "runtime": {
-    "brt_median_ms": 0.14,
-    "brt_min_ms": 0.129,
-    "brt_max_ms": 0.629,
+    "brt_median_ms": 0.135,
+    "brt_min_ms": 0.128,
+    "brt_max_ms": 0.21,
     "n_runs": 100,
     "sl2cfoam_next_s": 10.0,
-    "speedup_over_next": 71235,
-    "speedup_over_original": 712354724
+    "speedup_over_next": 73939,
+    "speedup_over_original": 739390668
   },
   "compression": {
     "memory_bytes": 15080,

@@ -27,8 +27,11 @@ ppm), and biological (the catalyst that bridged geochemistry
 to life). The chapter closes with the **53% cross-scale
 resonance** — the saturation threshold of the bounded
 oscillator at q=3 that appears at *nine independent
-measurements* in a 0.67% band, with a coincidence probability
-of approximately 10⁻¹⁴.
+measurements*, **seven of which** cluster in a tight 0.67%
+band (per gap113's own framing). The clustering is descriptively
+tight; the framework does not treat the residual probability
+as a null-hypothesis figure (see preface §2.5 on the methodology
+of joint-probability statements).
 
 ## Gap scripts
 
@@ -149,34 +152,49 @@ bridge factor is universal because q=3 is universal.
 `gap113_53_percent_universal.py` documents the most striking
 single number in BRT: **53%**, the saturation threshold of the
 bounded oscillator at q=3 with the Schubert weighting [1, 3, 9].
-The threshold appears at *nine independent measurements* in a
-0.67% band, with a coincidence probability under the null
-hypothesis of approximately **10⁻¹⁴**.
+gap113 examines nine candidate measurements across diverse
+scales; **seven cluster in a tight 0.67% band** (52.82%–53.49%,
+per gap113's own output), the remaining two sit outside this
+tight band but still in the same general vicinity. The clustering
+of seven of nine independent astrophysical/biological measurements
+is descriptively tight; the framework does not advance this as a
+null-hypothesis probability claim — see the preface
+"Methodology note on the joint-probability statement" (§2.5)
+for why count-based statements about cross-scale clustering
+are the defensible form, and joint-probability figures are
+not.
 
-`docs/THE_53_PERCENT_RESONANCE.md` lists the nine occurrences:
+The seven measurements that fall in gap113's tight band
+(52.82%–53.49%) are predominantly astrophysical/biological:
 
 | Domain | Measurement | Value | Source |
 |---|---|---|---|
-| Propulsion | Hall thruster optimal saturation | 53% | gap129 |
-| Galactic | Fe-poor LSB galaxies (MOND-like) | 53.6% partition at V_flat ≈ 100 km/s | gap114 |
-| Cosmological | DM/baryon transition (27/(27+5))/2 | ≈ 53% | gap174 |
-| Habitability | Liquid-water / habitable-zone partition | 53% | gap137-138 |
-| Biological | [NiFe]-hydrogenase active threshold | 53% Fe/Ni saturation | gap136 |
-| Nuclear | Fe/Ni binding-peak partition | 53% | gap135 |
-| AI training | bmax saturation transition | 53% | gap130_orchestrator_statement |
-| Neural | Gamma-burst emergence threshold | 53% cortical saturation | gap186-187 |
-| Cosmology | Late-time S₈ vs early-time amplitude | 53% partition | gap_s8_tension |
+| Galactic | SPARC density-branch galaxies | 53.49% | gap113 M1 |
+| Stellar | Sun in HabCat R_gal percentile | 53.40% | gap113 M2 |
+| Planetary | Earth in BRT mass window | 53.29% | gap113 M3 |
+| Fundamental | σ_space fraction at R_Sun | 53.05% | gap113 M4 |
+| Stellar (Fe) | Planet hosts with [Fe/H] > +0.005 | 53.30% | gap113 M5 |
+| System | Kepler intrinsic multi-planet fraction | 53.00% | gap113 M7 |
+| Galactic (Fe) | Fe-poor LSB MOND-like partition at V_flat ≈ 100 km/s | 53.6% | gap114 |
 
-Nine independent measurements, all in a narrow band around
-53%. The coincidence probability is ~10⁻¹⁴. The BRT explanation:
+Two further measurements sit outside this tight band but in
+the same general 53% vicinity (gap113 M6 + M8/9 candidates).
+The broader thematic claim — that the 53% threshold recurs at
+related saturation events across nuclear, biological, propulsion,
+AI-training, and neural domains — is an EXPLORATORY extension of
+the seven-measurement core; the specific quantitative match
+varies across these wider domains and is not all sub-percent.
+
+The BRT explanation for the seven-in-tight-band core:
 53% is the saturation threshold of the bounded oscillator at
 q = 3, weighted by the Schubert decomposition.
 
 > ![Figure 10.2 — The 53% resonance](figures/fig_10_2_53_percent.png)
-> *Figure 10.2: Nine independent measurements cluster at
-> 53% ± 0.67%. The 53% threshold (gold dashed) and the 0.67%
-> band are marked. $P \approx 10^{-14}$ under the null
-> hypothesis.* It is the
+> *Figure 10.2: Seven of nine independent measurements cluster
+> in a tight 0.67% band around 53.2%. The 53% threshold (gold
+> dashed) and the 0.67% band are marked. The clustering is
+> descriptively tight across diverse scales; see preface §2.5
+> on the methodology of joint-probability statements.* It is the
 cross-scale signature of the same geometry operating at every
 scale.
 
@@ -616,7 +634,8 @@ structure constant's second-order correction is 1/28, the
 central Pascal coefficient. The oldest enzyme on Earth uses
 both metals as its active site. The 53% threshold at which
 the bounded oscillator saturates appears at nine independent
-scales with coincidence probability ~10⁻¹⁴. None of this is
+scales in a descriptively tight 0.67% band (see preface
+§2.5 on framing). None of this is
 metaphor. It is one geometry operating from quarks to galactic
 dynamics to the chemistry of life, with iron and nickel as its
 signature elements.*

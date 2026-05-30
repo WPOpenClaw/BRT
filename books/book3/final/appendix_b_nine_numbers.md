@@ -18,7 +18,7 @@ the full construction).
 |---|---|---|---|
 | 1 | **1** | trivial Schubert cell |Cell₀ size; identity; U(1) generator count |
 | 2 | **3** | q = 3 (Schubert field parameter) |Cell₁ size; SU(2) generators; spatial triplet; sin²θ_W numerator (3/13) |
-| 3 | **5** | C(4,2)/2 + 1 |Ω_b numerator (5/96, 5/16, 25/512); m/d=4-related |
+| 3 | **5** | (q+1)(q−1)/2 + 1 = 5 at q=3 (see §How each number derives → row "5") |Ω_b numerator (5/96, 5/16, 25/512); m/d=4-related |
 | 4 | **9** | q² = |Cell₂| |SU(3) generator count (9-1=8); 1-loop running Δ(1/α); α_s denominator (1/9) |
 | 5 | **11** | d=11 authority dimension |Ω_Λ numerator (11/16); dimensional ladder rung |
 | 6 | **13** | |PG(2,F₃)| = q²+q+1 |projective plane size; sin²θ_W denominator (3/13); universal correction scale 1/13 |

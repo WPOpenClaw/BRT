@@ -74,28 +74,47 @@ Standard cosmology measures Ω_m ≈ 0.31 (matter, including dark
 matter) and Ω_b ≈ 0.049 (baryons alone). These are also free
 parameters in ΛCDM.
 
-BRT derives both:
+BRT derives the matter content at two orders of precision; the
+table below presents both consistently with their data agreement.
+
+**Leading order (Pascal d=4):**
 
 > **Ω_m = 1 − Ω_Λ = 5/16 = 0.3125**
 >
-> **Ω_b = 25/512 = 0.04883**
+> **Ω_b (bare) = 5/96 = 0.05208**
 >
-> **Ω_DM = Ω_m − Ω_b = 25/96 = 0.2604**
+> **Ω_DM (bare) = Ω_m − Ω_b = 25/96 = 0.2604**
+>
+> **DM / baryon (bare) = C(4,2) − 1 = 5**
 
-The 25/512 = (5²)/(2⁹) for baryons is from `gap174_baryon_dm_precision.py`,
-which corrects the leading-order 5/96 to second order. The
-ratio Ω_DM/Ω_b = 27/5 = 5.4 (Planck: 5.395 ± 0.044, agreement
-0.09%) is also derived from the d=4 Pascal structure.
+**Second-order correction (gap174 §4–§5):**
 
-The corresponding BRT predictions:
+> **Ω_b (corrected) = (5/16)(5/32) = 25/512 = 0.04883**
+>
+> **Ω_DM (corrected) = Ω_m − Ω_b = 135/512 = 0.2637**
+>
+> **DM / baryon (corrected) = 135/25 = 27/5 = 5.400**
 
-| Parameter | BRT | Planck 2018 | Agreement |
+The two tiers trade accuracy across the variables: the leading
+order matches Ω_DM best (25/96 vs Planck 0.2607, 0.12% off); the
+correction matches Ω_b and the DM/baryon ratio best (25/512 vs
+0.0493, 0.96% off; 27/5 vs 5.395, 0.09% off). The internal
+constraint Ω_m = Ω_b + Ω_DM holds exactly within each tier
+(verified: 5/96 + 25/96 = 30/96 = 5/16 ✓; 25/512 + 135/512 =
+160/512 = 5/16 ✓).
+
+The corresponding BRT predictions, separated by tier:
+
+| Parameter | BRT (tier) | Planck 2018 | Agreement |
 |---|---|---|---|
 | Ω_Λ | 11/16 = 0.6875 | 0.6889 ± 0.0056 | 0.20% |
 | Ω_m | 5/16 = 0.3125 | 0.3153 ± 0.0073 | 0.89% |
-| Ω_b | 25/512 = 0.04883 | 0.04930 ± 0.00026 | 0.96% |
-| Ω_DM | 25/96 = 0.2604 | 0.2607 ± 0.0073 | 0.12% |
-| Ω_DM / Ω_b | 27/5 = 5.40 | 5.395 ± 0.044 | 0.09% |
+| Ω_b (bare) | 5/96 = 0.05208 | 0.04930 ± 0.00026 | 5.6% |
+| Ω_b (corrected) | 25/512 = 0.04883 | 0.04930 ± 0.00026 | 0.96% |
+| Ω_DM (bare) | 25/96 = 0.2604 | 0.2607 ± 0.0073 | 0.12% |
+| Ω_DM (corrected) | 135/512 = 0.2637 | 0.2607 ± 0.0073 | 1.15% |
+| Ω_DM / Ω_b (bare) | 5 | 5.395 ± 0.044 | 7.3% |
+| Ω_DM / Ω_b (corrected) | 27/5 = 5.40 | 5.395 ± 0.044 | 0.09% |
 | n_s | 0.9653 (gap104) | 0.9649 ± 0.0042 | 0.04% |
 | r | 0.0035 (gap104) | < 0.06 (95% CL) | within bound |
 | H₀ (Planck side) | 67.29 (gap102) | 67.36 ± 0.54 | 0.10% |

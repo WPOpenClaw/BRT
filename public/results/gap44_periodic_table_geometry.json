@@ -104,13 +104,13 @@
   },
   "block_sims_to_parent": {
     "s": 0.7373517203068174,
-    "p": 0.9487572590899496,
-    "d": 0.9013695328986426,
+    "p": 0.9487572590899493,
+    "d": 0.9013695328986429,
     "f": 0.6998887729223013
   },
   "z118_fraction_of_He": 0.36254341654668654,
   "noble_parent_sim": 0.4962007853940146,
-  "substructure_parent_sim": 0.7454939170418904,
+  "substructure_parent_sim": 0.7454939170418906,
   "key_identities": {
     "p_block_equals_C42": true,
     "d_block_equals_C52": true,

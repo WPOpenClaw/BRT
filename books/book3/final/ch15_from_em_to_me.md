@@ -305,8 +305,8 @@ matter sector escapes? — is named as future work. The qualitative
 picture is forced by CPT + EM dominance + opposite-charge Lorentz
 response. The numerical rate awaits derivation.
 
-> ![Figure 15.1 — BRT cosmological timeline](figures/fig_15_1_em_to_me_timeline.png)
-> *Figure 15.1: The BRT cosmological timeline from t = 0 (bounce, far
+> **Figure 15.1 — BRT cosmological timeline** *(pending generation; see `docs/OPEN_THREADS.md` §25)*
+> *The BRT cosmological timeline from t = 0 (bounce, far
 > left) through emergence at σ\* = ln(3), the EM barrier, bounce
 > nucleosynthesis to Fe at the binding peak, recombination at
 > z = 1090, the Cold Spot direction, and today's observer at the
@@ -492,7 +492,9 @@ gap231 (Fe-ISW, 21% of total) → gap233 (BH-interior + Fe-NV stack,
 gap238 (Pantheon SNe void bin: +0.218 mag at +1.6σ) → gap239b
 (JADES DR5 GOODS-S vs GOODS-N: +45.8% z>7 LRD excess at 29.7σ on
 real FITS catalogues) → gap240b (lifecycle: peak +86% at z = 8-9,
-FWHM ratio = 1.050 ≈ NV(4) = 1/16) → gap243 (the (4/3)^(5/2) =
+GOODS-S FWHM ratio = 1.050 at z > 9, i.e. 5% size excess —
+consistent within 1pp with BRT's prediction (1 + NV(4)) = 17/16 =
+1.0625 from gap174 baryon-mass excess) → gap243 (the (4/3)^(5/2) =
 32√3/27 ≈ 2.0528 ceiling derived from PG(2, F₃) cell-ratio; Eridanus
 measures 1.99, 3% below the geometric maximum) → gap244 (CMB low
 quadrupole C₂ = (2/11) × 1024 = 186 μK² vs Planck 178 ± 130 → 0.06σ).

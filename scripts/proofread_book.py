@@ -119,6 +119,12 @@ def check_cross_references(chapters: dict[str, Path]) -> list[dict]:
         text = chap_path.read_text(encoding="utf-8", errors="replace")
         for line_no, line in enumerate(text.split("\n"), 1):
             for m in CHAPTER_REF_RE.finditer(line):
+                preceding = line[max(0, m.start() - 30):m.start()]
+                following = line[m.end():m.end() + 30]
+                if re.search(r"\bBook\s+\d+\s*,?\s*$", preceding):
+                    continue
+                if re.search(r"^\s*\(\s*Book\s+\d+\s*\)", following):
+                    continue
                 try:
                     ref_num = str(int(m.group(1)))
                 except ValueError:

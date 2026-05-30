@@ -49,7 +49,7 @@ disagree:
 This is the framework's universal account of mainstream-tension:
   - Hubble (CMB vs SH0ES):  143/2048 × 4/3 = 9.31% (gap_temporal_confusion)
   - g-2 HVP (R-ratio vs BMW): ~143 × 10⁻¹¹ absolute (gap261)
-  - Possibly other tensions waiting to be identified
+  - Additional tensions predicted to exhibit the same 143 number (EXPLORATORY)
 
 PREDICTION
 

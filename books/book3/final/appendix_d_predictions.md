@@ -62,7 +62,7 @@ verification table) and `docs/CONVERGENCE_LOG_2026.md`
 | 8 | LHCb pair-production deviation 0.1% | gap150 | filed | LHC Run 4 |
 | 9 | ACT DR6 monotone residual ordering | HYPOTHESIS_TEMPORAL_PROJECTION | partial confirmation | continuing |
 | 10 | Euclid weak-lensing partition V_flat ≈ 100 km/s | gap114 | proposed | Euclid DR1 (2027) |
-| 11 | Proton radius R_p = 0.842 fm | confirmed | continuing |
+| 11 | Proton radius R_p = 0.842 fm | gap86 | confirmed (CODATA 2022: 0.8414 ± 0.0019, 0.07%) | continuing |
 | 12 | α_s(M_Z) = 0.1179 (0.07σ from PDG) | gap173 | confirmed | continuing |
 | 13 | Cold Spot ΔT = (2^d−1)/d_carrier × −20 = −150 μK exact | gap237 (12/12 PASS) | confirmed exact vs Vielva 2004 / Cruz 2005 | DERIVED 2026-05-04 |
 | 14 | JADES GOODS-S/GOODS-N density ratio ≤ (4/3)^(5/2) ≈ 2.053 | gap239 / gap243 (14/14 PASS) | measured 1.99 ± 0.01 (3% below ceiling, +30σ) | DERIVED 2026-05-04 |
@@ -138,8 +138,11 @@ reproducibility proof.
 
 ---
 
-*Twelve predictions. Six confirmed. Six pending. All
-hash-anchored before measurement. The framework will gain data
-points as new measurements arrive — or it will break at a
-specific prediction. Either is the geometry doing what it
-should.*
+*Sixteen predictions in the active registry. Six confirmed (§4),
+four DERIVED-and-matched in May 2026 Cold Spot chain (entries
+13–15 plus DESI dynamic-Λ entry 16), and six pending future
+measurements (NuFIT 7, LiteBIRD, CMB-S4, DESI, JWST cycles 6+,
+LHC Run 4). All hash-anchored at filing time via the gap-script
+SHA-256 chain. The framework will gain data points as new
+measurements arrive — or it will break at a specific prediction.
+Either is the geometry doing what it should.*

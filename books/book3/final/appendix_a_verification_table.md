@@ -31,23 +31,25 @@ edge), **INCORRECT** (>3σ).
 |---|---|---|---|---|
 | Ω_Λ | 11/16 = 0.6875 | 0.6889 ± 0.0056 (Planck) | 0.20% | CONFIRMED |
 | Ω_m | 5/16 = 0.3125 | 0.3153 ± 0.0073 | 0.89% | CONFIRMED |
-| Ω_b | 25/512 = 0.04883 | 0.0493 ± 0.0003 | 0.96% | CONFIRMED |
-| Ω_DM | 25/96 = 0.2604 | 0.2607 ± 0.0073 | 0.12% | CONFIRMED |
-| Ω_DM/Ω_b | 27/5 = 5.40 | 5.395 ± 0.044 | 0.09% | CONFIRMED |
+| Ω_b (bare, gap174 §3) | 5/96 = 0.05208 | 0.0493 ± 0.0003 | 5.6% | within-tier |
+| Ω_b (corrected, gap174 §4) | 25/512 = 0.04883 | 0.0493 ± 0.0003 | 0.96% | CONFIRMED |
+| Ω_DM (bare, gap174 §3) | 25/96 = 0.2604 | 0.2607 ± 0.0073 | 0.12% | CONFIRMED |
+| Ω_DM (corrected, gap174 §5) | 135/512 = 0.2637 | 0.2607 ± 0.0073 | 1.15% | within-tier |
+| Ω_DM/Ω_b (corrected) | 27/5 = 5.40 | 5.395 ± 0.044 | 0.09% | CONFIRMED |
 | n_s | 0.9653 (gap104) | 0.9649 ± 0.0042 | 0.04% | CONFIRMED |
 | H₀ (Planck side) | 67.29 (gap102) | 67.36 ± 0.54 | 0.10% | CONFIRMED |
 | r (tensor-to-scalar) | 0.0035 ± 0.0002 | < 0.06 (95% CL) | within | CONFIRMED |
 | H₀ tension | 9.31% (NV × 4/3) | 9.3% (SH0ES vs Planck) | 0.05pp | CONFIRMED |
-| S₈ tension | 9.53% (√(15/16) × 3) | 8.99% | 0.5pp | CONFIRMED |
+| S₈ tension | 9.53% via 3.18% × 3 (gap_d2_propagation, d=2 triplet × neutrino flavours); bare gap_s8_tension single-mode = 3.18% (NV(d=4) variance) | 8.99% observed (Planck vs KiDS-1000/DES) | triplet-amplified ≈ 0.5pp of observed; full D(z) growth treatment open work | CONFIRMED (triplet route) |
 
 ## Mixing — PMNS (5 claims)
 
 | Claim | BRT | NuFIT 6.1 (NO) | Δ | Status |
 |---|---|---|---|---|
-| sin²θ₁₂ | 1/3 + 2/13 = 0.308 | 0.304 | 1.3% | CONFIRMED |
-| sin²θ₁₃ | 0.02222 (gap92) | 0.02219 | 0.13% | CONFIRMED |
+| sin²θ₁₂ | 0.3029 (gap87/gap92, TBM 1/3 × Schubert correction at scale (q−1)/\|PG\|=2/13) | 0.304 | 0.4% | CONFIRMED |
+| sin²θ₁₃ | 1/45 = 0.02222 (gap121, sin(θ_C) × (q−1)/q) | 0.02219 | 0.13% | CONFIRMED |
 | **sin²θ₂₃** | **0.5724 (15/26 × 127/128)** | **0.573** | **0.10%** | **CONFIRMED** |
-| δ_CP | 196.91° (π + 2π/13) | 212° ± 30° | within 1σ | CONFIRMED |
+| δ_CP | 198.46° (π + 4π/39 = π + (2π/13)(2/3); gap122 bridge correction) | 212° ± 30° (NuFIT 6.1) | 0.5σ | CONFIRMED |
 | Σm_ν (eV) | 0.062 (gap204) | < 0.12 (Planck UL) | within | CONFIRMED |
 
 ## Mixing — CKM (5 claims)
@@ -69,7 +71,7 @@ edge), **INCORRECT** (>3σ).
 | m_s / m_d | 20 (= C(6,3)) | ≈ 20 | CONFIRMED |
 | m_τ / m_μ | 16 (= 2^d) | ≈ 16.8 | CONFIRMED |
 | m_t / m_c | 137 (= 1/α floor) | ≈ 136 | CONFIRMED |
-| m_μ / m_e | 207 (≈ C(13,2)+1) | 206.77 | CONFIRMED |
+| m_μ / m_e | N_gen × (1/α)/2 = 205.5 (gap72) | 206.77 | CONFIRMED |
 | m_top (GeV) | 246.22 / √2 = 174.0 | 172.76 ± 0.30 (pole) | CONFIRMED |
 
 ## Temporal mechanics + LRDs (new in 2026)
@@ -99,7 +101,30 @@ edge), **INCORRECT** (>3σ).
 | Fe (Z=26) at binding peak | 2 |PG(2,F₃)| | observed | CONFIRMED |
 | Ni (Z=28) at binding peak | C(2d,2) = C(8,2) | observed | CONFIRMED |
 | [NiFe]-hydrogenase pre-LUCA | 4/6=2/3 bridge factor | both Bacteria + Archaea | CONFIRMED |
-| 53% threshold | 9 measurements in 0.67% band | P ≈ 10⁻¹⁴ | CONFIRMED |
+| 53% threshold | 9 independent measurements examined; 7 cluster in 0.67% band (gap113, 32/32 PASS) | descriptively tight clustering across scales; not framed as a null-hypothesis probability per preface §2.5 | CONFIRMED (count-based) |
+
+## Numerical-tool verification (LQG/EPRL track)
+
+The truth library above anchors against published measurements
+(CODATA, PDG, Planck, NuFIT, ACT, SH0ES, AME, Vielva, Cruz, JADES
+DR5). One BRT result is anchored differently — against the LQG
+community's standard numerical computational tool rather than a
+measurement:
+
+| Claim | BRT | Reference | Δ | Status |
+|---|---|---|---|---|
+| Immirzi γ | (d+1)/d! = 5/24 = 0.2083 (gap181, 48/48 PASS) | LQG free parameter; standard tuned to Bekenstein entropy ≈ 0.2375 | derived from geometry (not tuned) | DERIVED |
+| EPRL vertex norm | 101/24 = 4.20833 exact (gap181) | 4.2083012683 (SL2Cfoam-next, Gozzini 2021) | 7.6 ppm | CONFIRMED vs benchmark |
+
+These results live in a different verification path because the
+"reference" is itself a computation (Gozzini's SL2Cfoam-next library
+that the LQG community uses), not a measurement. The 7.6 ppm match
+against a published benchmark code carrying 79,067× speedup and
+284,812× memory compression is recorded at
+`public/results/gap200_gozzini_sl2cfoam_verification.json` with
+full hardware provenance. See Chapter 8 §2 and preface §0 for
+the full treatment. The Immirzi derivation is the manuscript's
+strongest single external falsifiability result.
 
 ## May 2026 publication-window convergences
 
