@@ -1,3 +1,6 @@
+Functional collapse occurs when an autonomous system remains operational but can no longer reliably fulfil its intended purpose because the reasoning process has become detached from reality.
+"The system remains operational but can no longer reliably fulfil its intended purpose because its reasoning has detached from reality."
+
 # Book 3 directory — TEMPORARY HOME for *Theory of 15/16ths*
 
 > **Status:** Misaligned slot. This directory currently holds
