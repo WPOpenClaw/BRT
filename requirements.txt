@@ -12,7 +12,7 @@ emcee>=3.1
 # CMB Boltzmann solver — required for gap227 (CMB TT power spectrum + galaxy counts)
 # classy is the Python wrapper for CLASS; compiles C code (build-essential already
 # installed by installer.sh line 187). On Ubuntu 24.04 pip-install completes cleanly.
-classy>=3.2
+classy>=3.3.4.0
 
 # Dev tools (matches pyproject.toml [project.optional-dependencies.dev])
 jupyterlab>=4.0
